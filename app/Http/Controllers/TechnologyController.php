@@ -22,7 +22,7 @@ class TechnologyController extends Controller
     {
         $data = $request->validated();
         if ($request->hasFile('icon')) {
-            $data['icon'] = $request->file('icon')->store('technologies', 'public');
+            $data['icon'] = app(\App\Services\ImageOptimizerService::class)->optimizeAndStoreUploadedFile($request->file('icon'), 'technologies', 'public');
         }
         Technology::create($data);
         return redirect()->route('admin.technologies.index')->with('success', 'Technology added successfully.');
@@ -37,7 +37,7 @@ class TechnologyController extends Controller
     {
         $data = $request->validated();
         if ($request->hasFile('icon')) {
-            $data['icon'] = $request->file('icon')->store('technologies', 'public');
+            $data['icon'] = app(\App\Services\ImageOptimizerService::class)->optimizeAndStoreUploadedFile($request->file('icon'), 'technologies', 'public');
         }
         $technology->update($data);
         return redirect()->route('admin.technologies.index')->with('success', 'Technology updated successfully.');

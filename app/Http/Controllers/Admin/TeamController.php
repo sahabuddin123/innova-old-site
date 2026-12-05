@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Services\ImageOptimizerService;
 use Illuminate\Http\Request;
 use App\Models\Team;
 
@@ -24,13 +25,13 @@ class TeamController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'designation' => 'required|string|max:255',
-            'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
             'bio_bn' => 'nullable|string',
             'order' => 'nullable|integer',
         ]);
 
         if ($request->hasFile('photo')) {
-            $data['photo'] = $request->file('photo')->store('teams', 'public');
+            $data['photo'] = app(ImageOptimizerService::class)->optimizeAndStoreUploadedFile($request->file('photo'), 'teams', 'public');
         }
 
         Team::create($data);
@@ -48,13 +49,13 @@ class TeamController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'designation' => 'required|string|max:255',
-            'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
             'bio_bn' => 'nullable|string',
             'order' => 'nullable|integer',
         ]);
 
         if ($request->hasFile('photo')) {
-            $data['photo'] = $request->file('photo')->store('teams', 'public');
+            $data['photo'] = app(ImageOptimizerService::class)->optimizeAndStoreUploadedFile($request->file('photo'), 'teams', 'public');
         }
 
         $team->update($data);

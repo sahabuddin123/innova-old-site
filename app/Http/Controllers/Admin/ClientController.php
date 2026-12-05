@@ -41,7 +41,7 @@ class ClientController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('logo')) {
-            $data['logo'] = $request->file('logo')->store('clients', 'public');
+            $data['logo'] = app(\App\Services\ImageOptimizerService::class)->optimizeAndStoreUploadedFile($request->file('logo'), 'clients', 'public');
         }
 
         Client::create($data);
@@ -83,7 +83,7 @@ class ClientController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('logo')) {
-            $data['logo'] = $request->file('logo')->store('clients', 'public');
+            $data['logo'] = app(\App\Services\ImageOptimizerService::class)->optimizeAndStoreUploadedFile($request->file('logo'), 'clients', 'public');
         }
 
         $client->update($data);

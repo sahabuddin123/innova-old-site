@@ -44,21 +44,13 @@ if (!function_exists('save_base64_image')) {
             return null;
         }
 
-        $info = @getimagesizefromstring($decoded);
-        $allowedMimes = [
-            'image/png' => 'png',
-            'image/jpeg' => 'jpg',
-            'image/gif' => 'gif',
-            'image/webp' => 'webp',
-        ];
-
-        if (!$info || empty($info['mime']) || !isset($allowedMimes[$info['mime']])) {
+        $optimized = app(\App\Services\ImageOptimizerService::class)->optimizeRawImageBytes($decoded);
+        if (!$optimized) {
             return null;
         }
 
-        $ext = $allowedMimes[$info['mime']];
-        $relativePath = trim($folder, '/') . '/' . \Illuminate\Support\Str::random(25) . '.' . $ext;
-        \Illuminate\Support\Facades\Storage::disk('public')->put($relativePath, $decoded);
+        $relativePath = trim($folder, '/') . '/' . \Illuminate\Support\Str::random(25) . '.' . $optimized['ext'];
+        \Illuminate\Support\Facades\Storage::disk('public')->put($relativePath, $optimized['bytes']);
 
         return $relativePath;
     }
