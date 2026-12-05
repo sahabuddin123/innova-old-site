@@ -5,17 +5,17 @@
 @section('content')
     <!-- ==================== Breadcrumb Start Here ==================== -->
     <section class="breadcrumb py-120 bg-main-25 position-relative z-1 overflow-hidden mb-0">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape1.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape1.png') }}" alt=""
             class="shape one animation-rotation d-md-block d-none">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape2.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape2.png') }}" alt=""
             class="shape two animation-scalation d-md-block d-none">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape3.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape3.png') }}" alt=""
             class="shape eight animation-walking d-md-block d-none">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape5.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape5.png') }}" alt=""
             class="shape six animation-walking d-md-block d-none">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape4.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape4.png') }}" alt=""
             class="shape four animation-scalation">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape4.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape4.png') }}" alt=""
             class="shape nine animation-scalation">
 
         <div class="container">
@@ -98,7 +98,7 @@
                             @if ($item->type == 0)
                                 <div class="col-md-4">
                                     <a href="{{ storage_asset($item->image) }}" title="{{ $item->title }}">
-                                        <img src="{{ storage_asset($item->image) }}" alt="!"
+                                        <img loading="lazy" decoding="async" src="{{ storage_asset($item->image) }}" alt="!"
                                             class="img-fluid rounded-50">
                                     </a>
                                 </div>
@@ -113,7 +113,7 @@
                             @if ($item->type == 1)
                                 <div class="col-md-4">
                                     <a href="{{ storage_asset($item->image) }}" title="{{ $item->title }}">
-                                        <img src="{{ storage_asset($item->image) }}" alt="!"
+                                        <img loading="lazy" decoding="async" src="{{ storage_asset($item->image) }}" alt="!"
                                             class="img-fluid rounded-50">
                                     </a>
                                 </div>
@@ -128,7 +128,7 @@
                             @if ($item->type == 2)
                                 <div class="col-md-4">
                                     <a href="{{ storage_asset($item->image) }}" title="{{ $item->title }}">
-                                        <img src="{{ storage_asset($item->image) }}" alt="!"
+                                        <img loading="lazy" decoding="async" src="{{ storage_asset($item->image) }}" alt="!"
                                             class="img-fluid rounded-50">
                                     </a>
                                 </div>

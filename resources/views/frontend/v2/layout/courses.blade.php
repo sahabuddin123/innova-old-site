@@ -5,17 +5,17 @@
 @section('content')
     <!-- ==================== Breadcrumb Start Here ==================== -->
     <section class="breadcrumb py-120 bg-main-25 position-relative z-1 overflow-hidden mb-0">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape1.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape1.png') }}" alt=""
             class="shape one animation-rotation d-md-block d-none">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape2.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape2.png') }}" alt=""
             class="shape two animation-scalation d-md-block d-none">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape3.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape3.png') }}" alt=""
             class="shape eight animation-walking d-md-block d-none">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape5.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape5.png') }}" alt=""
             class="shape six animation-walking d-md-block d-none">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape4.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape4.png') }}" alt=""
             class="shape four animation-scalation">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape4.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape4.png') }}" alt=""
             class="shape nine animation-scalation">
 
         <div class="container">
@@ -84,7 +84,7 @@
                         <div class="course-item bg-white rounded-16 p-12 h-100 box-shadow-md">
                             <div class="course-item__thumb rounded-12 overflow-hidden position-relative">
                                 <a href="{{ route('frontend.course.details', $item->id) }}" class="w-100 h-100">
-                                    <img src="{{ storage_asset($item->image) }}" alt="Course Image"
+                                    <img loading="lazy" decoding="async" src="{{ storage_asset($item->image) }}" alt="Course Image"
                                         class="course-item__img rounded-12 cover-img transition-2">
                                 </a>
                                 <div
@@ -133,7 +133,7 @@
                                                         ->first();
                                                 @endphp
                                                 <span class="text-neutral-700 text-2xl d-flex">
-                                                    <img src="{{ storage_asset($teaher->image) }}"
+                                                    <img loading="lazy" decoding="async" src="{{ storage_asset($teaher->image) }}"
                                                         alt="User Image" class="w-32 h-32 object-fit-cover rounded-circle">
                                                 </span>
                                                 <span class="text-neutral-700 text-lg fw-medium"

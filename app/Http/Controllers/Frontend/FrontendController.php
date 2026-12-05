@@ -36,32 +36,33 @@ class FrontendController extends BaseController
 {
     public function index()
     {
-        $sessions = Session::where('deleted_at', null)->get();
-        $FeaturecourseCategory  = CourseCategory::where('deleted_at', null)->where('isFeature', '!=', 0)->where('IsActive', '!=', 0)->get();
-        $courseCategory = CourseCategory::where('deleted_at', null)->where('IsActive', '!=', 0)->get();
-        $EnglishCourses = Courses::where('deleted_at', null)->where('category_id', 7)->where('IsActive', '!=', 0)->where('featured', '!=', 0)->get();
-        $BasicCourses = Courses::where('deleted_at', null)->where('category_id', 8)->where('IsActive', '!=', 0)->where('featured', '!=', 0)->get();
-        $digitalCourses = Courses::where('deleted_at', null)->where('category_id', 2)->where('IsActive', '!=', 0)->where('featured', '!=', 0)->get();
-        $GraphicCourses = Courses::where('deleted_at', null)->where('category_id', 10)->where('IsActive', '!=', 0)->where('featured', '!=', 0)->get();
-        $Webcourses = Courses::where('deleted_at', null)->where('category_id', 1)->where('IsActive', '!=', 0)->where('featured', '!=', 0)->get();
-        $courses = Courses::where('deleted_at', null)->where('IsActive', '!=', 0)->where('featured', '!=', 0)->get();
-        $teacher = Teachers::where('deleted_at', null)->where('IsActive', '!=', 3)->where('IsFeatured', '!=', 1)->where('isTeacher', '!=', 1)->orderBy('stuffid', 'asc')->get();
-        $blogs = Blog::where('deleted_at', null)->where('IsActive', '!=', 0)->where('featured', '!=', 0)->orderBy('id', 'desc')->get();
-        $slider = Slider::where('deleted_at', null)->where('IsActive', '!=', 0)->get();
-        $story = SuccessStory::where('deleted_at', null)->where('IsActive', '!=', 0)->orderBy('id', 'asc')->first();
-        $cmsAbout = cmsAbout::where('deleted_at', null)->where('IsActive', '!=', 0)->orderBy('id', 'desc')->get();
-        $Review = Review::where('deleted_at', null)->where('IsActive', '!=', 0)->orderBy('id', 'desc')->get();
-        
-        // Fetch dynamic modules for homepage
-        $services = Service::where('status', 1)->latest()->get();
-        $products = Product::where('status', 1)->latest()->get();
-        $workflows = Workflow::where('status', 1)->orderBy('step')->get();
-        $clients = Client::where('is_active', 1)->get();
-        
-        $technologies = Technology::where('is_active', 1)->get();
-        
+        $homeData = \Illuminate\Support\Facades\Cache::remember('home_page_data_v1', 300, function () {
+            return [
+                'sessions' => Session::where('deleted_at', null)->get(),
+                'FeaturecourseCategory' => CourseCategory::where('deleted_at', null)->where('isFeature', '!=', 0)->where('IsActive', '!=', 0)->get(),
+                'courseCategory' => CourseCategory::where('deleted_at', null)->where('IsActive', '!=', 0)->get(),
+                'EnglishCourses' => Courses::where('deleted_at', null)->where('category_id', 7)->where('IsActive', '!=', 0)->where('featured', '!=', 0)->get(),
+                'BasicCourses' => Courses::where('deleted_at', null)->where('category_id', 8)->where('IsActive', '!=', 0)->where('featured', '!=', 0)->get(),
+                'digitalCourses' => Courses::where('deleted_at', null)->where('category_id', 2)->where('IsActive', '!=', 0)->where('featured', '!=', 0)->get(),
+                'GraphicCourses' => Courses::where('deleted_at', null)->where('category_id', 10)->where('IsActive', '!=', 0)->where('featured', '!=', 0)->get(),
+                'Webcourses' => Courses::where('deleted_at', null)->where('category_id', 1)->where('IsActive', '!=', 0)->where('featured', '!=', 0)->get(),
+                'courses' => Courses::where('deleted_at', null)->where('IsActive', '!=', 0)->where('featured', '!=', 0)->get(),
+                'teacher' => Teachers::where('deleted_at', null)->where('IsActive', '!=', 3)->where('IsFeatured', '!=', 1)->where('isTeacher', '!=', 1)->orderBy('stuffid', 'asc')->get(),
+                'blogs' => Blog::where('deleted_at', null)->where('IsActive', '!=', 0)->where('featured', '!=', 0)->orderBy('id', 'desc')->get(),
+                'slider' => Slider::where('deleted_at', null)->where('IsActive', '!=', 0)->get(),
+                'story' => SuccessStory::where('deleted_at', null)->where('IsActive', '!=', 0)->orderBy('id', 'asc')->first(),
+                'cmsAbout' => cmsAbout::where('deleted_at', null)->where('IsActive', '!=', 0)->orderBy('id', 'desc')->get(),
+                'Review' => Review::where('deleted_at', null)->where('IsActive', '!=', 0)->orderBy('id', 'desc')->get(),
+                'services' => Service::where('status', 1)->latest()->get(),
+                'products' => Product::where('status', 1)->latest()->get(),
+                'workflows' => Workflow::where('status', 1)->orderBy('step')->get(),
+                'clients' => Client::where('is_active', 1)->get(),
+                'technologies' => Technology::where('is_active', 1)->get(),
+            ];
+        });
+
         $this->setPageTitle('Home', 'INNOVA Computers BD');
-        return view('frontend.v2.layout.index', compact('sessions', 'teacher', 'courses', 'slider', 'story', 'courseCategory', 'FeaturecourseCategory', 'EnglishCourses', 'BasicCourses', 'digitalCourses', 'GraphicCourses', 'Webcourses', 'Review', 'blogs', 'cmsAbout', 'services', 'products', 'workflows', 'clients', 'technologies'));
+        return view('frontend.v2.layout.index', $homeData);
     }
 
     public function Seminors()

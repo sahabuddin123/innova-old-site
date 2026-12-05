@@ -31,7 +31,7 @@
     <link rel="stylesheet" href="{{ asset('frontend/v2/assets/css/aos.css') }}">
     <!-- Main css -->
     <link rel="stylesheet" href="{{ asset('frontend/v2/assets/css/main.css') }}">
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10" defer></script>
         <!-- Include script -->
    {!! htmlScriptTagJsApi() !!}
     <style>
@@ -166,11 +166,18 @@
         }
     </style>
     <script>
-        window.addEventListener('load', function() {
-            setTimeout(function() {
-                document.getElementById('modern-preloader').classList.add('hide');
-            }, 400);
-        });
+        (function() {
+            var hidePreloader = function() {
+                var el = document.getElementById('modern-preloader');
+                if (el) el.classList.add('hide');
+            };
+            if (document.readyState === 'interactive' || document.readyState === 'complete') {
+                hidePreloader();
+            } else {
+                document.addEventListener('DOMContentLoaded', hidePreloader);
+            }
+            window.addEventListener('load', hidePreloader);
+        })();
     </script>
     @stack('scripts')
 

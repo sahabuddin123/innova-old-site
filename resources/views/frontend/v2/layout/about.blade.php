@@ -5,17 +5,17 @@
 @section('content')
     <!-- ==================== Breadcrumb Start Here ==================== -->
     <section class="breadcrumb py-120 bg-main-25 position-relative z-1 overflow-hidden mb-0">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape1.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape1.png') }}" alt=""
             class="shape one animation-rotation d-md-block d-none">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape2.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape2.png') }}" alt=""
             class="shape two animation-scalation d-md-block d-none">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape3.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape3.png') }}" alt=""
             class="shape eight animation-walking d-md-block d-none">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape5.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape5.png') }}" alt=""
             class="shape six animation-walking d-md-block d-none">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape4.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape4.png') }}" alt=""
             class="shape four animation-scalation">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape4.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape4.png') }}" alt=""
             class="shape nine animation-scalation">
 
         <div class="container">
@@ -48,9 +48,9 @@
     <!-- ==================== Breadcrumb End Here ==================== -->
     <!-- ================================ About Section Start ==================================== -->
     <section class="about py-120 position-relative z-1 mash-bg-main mash-bg-main-two">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape2.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape2.png') }}" alt=""
             class="shape one animation-scalation">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape6.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape6.png') }}" alt=""
             class="shape four animation-scalation">
 
         <div class="position-relative">
@@ -58,7 +58,7 @@
                 <div class="row gy-xl-0 gy-5 flex-wrap-reverse align-items-center">
                     <div class="col-xl-6">
                         <div class="about-thumbs position-relative pe-lg-5">
-                            <img src="{{ asset('frontend/v2/assets/images/shapes/shape7.png') }}" alt=""
+                            <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape7.png') }}" alt=""
                                 class="shape seven animation-scalation">
 
                             <div
@@ -73,7 +73,7 @@
                             </div>
                             <div class="row gy-4">
                                 <div class="col-sm-6">
-                                    <img src="{{ asset('frontend/v2/assets/images/thumbs/about-img1.jpg') }}"
+                                    <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/thumbs/about-img1.jpg') }}"
                                         alt="" class="rounded-12 w-100" data-tilt data-tilt-max="15"
                                         data-tilt-speed="500" data-tilt-perspective="5000" data-tilt-full-page-listening>
                                 </div>
@@ -90,7 +90,7 @@
                                             <span class="text-white">সফল শিক্ষারথী</span>
                                         </div>
                                     </div>
-                                    <img src="{{ asset('frontend/v2/assets/images/thumbs/about-img2.jpg') }}"
+                                    <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/thumbs/about-img2.jpg') }}"
                                         alt="" class="rounded-12 w-100" data-tilt data-tilt-max="20"
                                         data-tilt-speed="500" data-tilt-perspective="5000" data-tilt-full-page-listening>
                                 </div>
@@ -114,7 +114,7 @@
                                 data-aos-duration="200">
                                 <span
                                     class="w-80 h-80 bg-main-25 border border-neutral-30 flex-center rounded-circle flex-shrink-0">
-                                    <img src="{{ asset('frontend/v2/assets/images/icons/about-img1.png') }}"
+                                    <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/icons/about-img1.png') }}"
                                         alt="">
                                 </span>
                                 <div class="flex-grow-1">
@@ -128,7 +128,7 @@
                                 data-aos-duration="400">
                                 <span
                                     class="w-80 h-80 bg-main-25 border border-neutral-30 flex-center rounded-circle flex-shrink-0">
-                                    <img src="{{ asset('frontend/v2/assets/images/icons/about-img2.png') }}"
+                                    <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/icons/about-img2.png') }}"
                                         alt="">
                                 </span>
                                 <div class="flex-grow-1">
@@ -146,11 +146,11 @@
                                     <i class="ph-bold ph-arrow-up-right d-flex text-lg"></i>
                                 </a>
                                 <div class="flex-align gap-20">
-                                    <img src="{{ asset('frontend/v2/assets/images/thumbs/ceo-img.png') }}"
+                                    <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/thumbs/ceo-img.png') }}"
                                         alt="" class="w-52 h-52 rounded-circle object-fit-cover flex-shrink-0">
                                     <div class="flex-grow-1">
                                         <span class="mb-4">
-                                            <img src="{{ asset('frontend/v2/assets/images/thumbs/signature.png') }}"
+                                            <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/thumbs/signature.png') }}"
                                                 alt="">
                                         </span>
                                         <span class="text-sm d-block">নির্বাহি পরিচালক, ইনোভা কম্পিটার্স বিডি।</span>
@@ -167,9 +167,9 @@
 
     <!-- ================================ Instructor Section Start ==================================== -->
     <section class="instructor py-120 bg-main-25 position-relative z-1">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape2.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape2.png') }}" alt=""
             class="shape one animation-scalation">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape6.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape6.png') }}" alt=""
             class="shape six animation-scalation">
 
         <div class="container">
@@ -185,7 +185,7 @@
                         data-aos="fade-up" data-aos-duration="200">
                         <div class="rounded-12 overflow-hidden position-relative bg-dark-yellow">
                             <a href="#" class="w-100 h-100 d-flex align-items-end">
-                                <img src="{{ storage_asset($item->image) }}" alt="Course Image"
+                                <img loading="lazy" decoding="async" src="{{ storage_asset($item->image) }}" alt="Course Image"
                                     class="scale-hover-item__img rounded-12 cover-img transition-2">
                             </a>
                         </div>
@@ -280,9 +280,9 @@
     @foreach ($cmsAbout as $item)
     <!-- =========================== CHoose Us Section Start ================================ -->
     <section class="choose-us pt-120 position-relative z-1 mash-bg-main mash-bg-main-two">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape2.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape2.png') }}" alt=""
             class="shape one animation-scalation">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape2.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape2.png') }}" alt=""
             class="shape six animation-scalation">
 
         <div class="container">
@@ -332,7 +332,7 @@
                             class="offer-message style-two px-24 py-12 rounded-12 bg-white fw-medium flex-align d-inline-flex gap-16 box-shadow-lg animation-upDown">
                             <span
                                 class="flex-shrink-0 w-48 h-48 bg-dark-yellow text-white text-2xl flex-center rounded-circle">
-                                <img src="{{ asset('frontend/v2/assets/images/icons/stars.png') }}" alt="">
+                                <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/icons/stars.png') }}" alt="">
                             </span>
                             <div>
                                 <span class="text-lg text-neutral-700 d-block">
@@ -355,7 +355,7 @@
                                         @php
                                             $student = DB::table('students')->where('id', $val)->first();
                                         @endphp
-                                        <img src="{{ storage_asset($student->image) }}" alt=""
+                                        <img loading="lazy" decoding="async" src="{{ storage_asset($student->image) }}" alt=""
                                             class="w-48 h-48 rounded-circle object-fit-cover">
                                     @endforeach
                                
@@ -364,17 +364,17 @@
 
                         <div class="text-end" data-aos="zoom-out">
                             <div class="d-sm-inline-block d-block position-relative">
-                                <img src="{{ storage_asset($item->bgimg1) }}" alt=""
+                                <img loading="lazy" decoding="async" src="{{ storage_asset($item->bgimg1) }}" alt=""
                                     class="choose-us__img rounded-12" data-tilt data-tilt-max="16" data-tilt-speed="500"
                                     data-tilt-perspective="5000" data-tilt-full-page-listening>
                                 <span
                                     class="shadow-main-two w-80 h-80 flex-center bg-main-two-600 rounded-circle position-absolute inset-block-start-0 inset-inline-start-0 mt-40 ms--40 animation-upDown">
-                                    <img src="{{ asset('frontend/v2/assets/images/icons/book.png') }}" alt="">
+                                    <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/icons/book.png') }}" alt="">
                                 </span>
                             </div>
                         </div>
                         <div class="animation-video" data-aos="zoom-in">
-                            <img src="{{ storage_asset($item->bgimg2) }}" alt=""
+                            <img loading="lazy" decoding="async" src="{{ storage_asset($item->bgimg2) }}" alt=""
                                 class="border border-white rounded-circle border-3" data-tilt>
                             <a href="{{$item->video}}"
                                 class="play-button w-48 h-48 flex-center bg-main-600 text-white rounded-circle text-xl position-absolute top-50 start-50 translate-middle">
@@ -447,8 +447,8 @@
 
     <!-- ================================= testimonials Section Start ========================================= -->
     <section class="testimonials py-120 position-relative z-1 bg-main-25">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape2.png' )}}" alt="" class="shape six animation-scalation">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape3.png' )}}" alt="" class="shape four animation-rotation">
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape2.png' )}}" alt="" class="shape six animation-scalation">
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape3.png' )}}" alt="" class="shape four animation-rotation">
 
         <div class="container">
             <div class="row gy-5">
@@ -456,11 +456,11 @@
                     <div class="testimonials__thumbs-slider pe-lg-5 me-xxl-5">
                         <div class="testimonials__thumbs wow bounceIn" data-tilt data-tilt-max="15" data-tilt-speed="500"
                             data-tilt-perspective="5000" data-tilt-full-page-listening>
-                            <img src="{{ asset('frontend/v2/assets/images/thumbs/review-1.jpg')}}" alt="">
+                            <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/thumbs/review-1.jpg')}}" alt="">
                         </div>
                         <div class="testimonials__thumbs wow bounceIn" data-tilt data-tilt-max="15" data-tilt-speed="500"
                             data-tilt-perspective="5000" data-tilt-full-page-listening>
-                            <img src="{{ asset('frontend/v2/assets/images/thumbs/review-1.jpg')}}" alt="">
+                            <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/thumbs/review-1.jpg')}}" alt="">
                         </div>
                     </div>
                 </div>
@@ -508,7 +508,7 @@
                                     
                                 </ul>
                                 <p class="text-neutral-700" data-aos="fade-left" data-aos-duration="1200">"{{ $item->msg}}”</p>
-                                <h4 class="mt-48 mb-8" data-aos="fade-left"> <img src="{{ storage_asset($item->image) }}" alt="{{ $item->stdName}}" class="w-48 h-48 rounded-circle object-fit-cover d-inline-block"> &nbsp;{{ $item->stdName}}</h4>
+                                <h4 class="mt-48 mb-8" data-aos="fade-left"> <img loading="lazy" decoding="async" src="{{ storage_asset($item->image) }}" alt="{{ $item->stdName}}" class="w-48 h-48 rounded-circle object-fit-cover d-inline-block"> &nbsp;{{ $item->stdName}}</h4>
                                 <span class="text-neutral-700" data-aos="fade-left">{{ $item->course}}</span>
                             </div>
                             @endforeach

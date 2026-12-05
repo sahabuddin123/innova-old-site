@@ -5,17 +5,17 @@
 @section('content')
     <!-- ==================== Breadcrumb Start Here ==================== -->
     <section class="breadcrumb py-120 bg-main-25 position-relative z-1 overflow-hidden mb-0">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape1.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape1.png') }}" alt=""
             class="shape one animation-rotation d-md-block d-none">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape2.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape2.png') }}" alt=""
             class="shape two animation-scalation d-md-block d-none">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape3.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape3.png') }}" alt=""
             class="shape eight animation-walking d-md-block d-none">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape5.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape5.png') }}" alt=""
             class="shape six animation-walking d-md-block d-none">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape4.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape4.png') }}" alt=""
             class="shape four animation-scalation">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape4.png') }}" alt=""
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape4.png') }}" alt=""
             class="shape nine animation-scalation">
 
         <div class="container">
@@ -48,8 +48,8 @@
     <!-- ==================== Breadcrumb End Here ==================== -->
     <!-- ================================ Instructor Section Start ==================================== -->
     <section class="instructor py-120 position-relative z-1">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape2.png') }}" alt="" class="shape one animation-scalation">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape6.png') }}" alt="" class="shape six animation-scalation">
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape2.png') }}" alt="" class="shape one animation-scalation">
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape6.png') }}" alt="" class="shape six animation-scalation">
 
         <div class="container">
             <div class="section-heading text-center">
@@ -64,7 +64,7 @@
                             data-aos="fade-up" data-aos-duration="200">
                             <div class="rounded-12 overflow-hidden position-relative bg-dark-yellow">
                                 <a href="#" class="w-100 h-100 d-flex align-items-end">
-                                    <img src="{{ storage_asset($item->image) }}" alt="Course Image"
+                                    <img loading="lazy" decoding="async" src="{{ storage_asset($item->image) }}" alt="Course Image"
                                         class="scale-hover-item__img rounded-12 cover-img transition-2">
                                 </a>
                             </div>

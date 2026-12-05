@@ -5,12 +5,12 @@
 @section('content')
     <!-- ==================== Breadcrumb Start Here ==================== -->
     <section class="breadcrumb py-120 bg-main-25 position-relative z-1 overflow-hidden mb-0">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape1.png') }}" alt="" class="shape one animation-rotation d-md-block d-none">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape2.png') }}" alt="" class="shape two animation-scalation d-md-block d-none">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape3.png') }}" alt="" class="shape eight animation-walking d-md-block d-none">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape5.png') }}" alt="" class="shape six animation-walking d-md-block d-none">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape4.png') }}" alt="" class="shape four animation-scalation">
-        <img src="{{ asset('frontend/v2/assets/images/shapes/shape4.png') }}" alt="" class="shape nine animation-scalation">
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape1.png') }}" alt="" class="shape one animation-rotation d-md-block d-none">
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape2.png') }}" alt="" class="shape two animation-scalation d-md-block d-none">
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape3.png') }}" alt="" class="shape eight animation-walking d-md-block d-none">
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape5.png') }}" alt="" class="shape six animation-walking d-md-block d-none">
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape4.png') }}" alt="" class="shape four animation-scalation">
+        <img loading="lazy" decoding="async" src="{{ asset('frontend/v2/assets/images/shapes/shape4.png') }}" alt="" class="shape nine animation-scalation">
 
         <div class="container">
             <div class="row justify-content-center">
@@ -71,7 +71,7 @@
                         <div class="scale-hover-item bg-main-25 rounded-16 p-12 h-100 border border-neutral-30">
                             <div class="course-item__thumb rounded-12 overflow-hidden position-relative">
                                 <a href="{{ route('frontend.blogs.read', ['id' => $blog->id]) }}" class="w-100 h-100">
-                                    <img src="{{ storage_asset($blog->image) }}" alt="{{ $blog->heading }}" class="scale-hover-item__img rounded-12 cover-img transition-2">
+                                    <img loading="lazy" decoding="async" src="{{ storage_asset($blog->image) }}" alt="{{ $blog->heading }}" class="scale-hover-item__img rounded-12 cover-img transition-2">
                                 </a>
                                 <div class="position-absolute inset-inline-end-0 inset-block-end-0 me-16 mb-16 py-12 px-24 rounded-8 bg-main-three-600 text-white fw-medium">
                                     <h3 class="mb-0 text-white fw-medium">{{ Carbon::parse($blog->postDate)->format('d') }}</h3>
