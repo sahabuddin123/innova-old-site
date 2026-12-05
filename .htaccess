@@ -1,0 +1,37 @@
+Options -Indexes
+
+# Block direct access to sensitive root files
+<FilesMatch "^(\.env|\.env\..*|\.git.*|\.htaccess|\.editorconfig|\.styleci\.yml|composer\.(json|lock)|package(-lock)?\.json|artisan|server\.php|phpunit\.xml|php\.ini|readme\.md|webpack\.mix\.js)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Allow Let's Encrypt / ACME challenges
+    RewriteRule ^\.well-known/ - [L]
+
+    # Block hidden files and directories (e.g. .env, .git)
+    RewriteRule (^|/)\. - [F,L]
+
+    # Block internal storage subdirectories (logs, framework, private app)
+    RewriteRule ^storage/(app|framework|logs)(/|$) - [F,L]
+
+    # Serve public assets cleanly when DocumentRoot is project root
+    RewriteCond %{REQUEST_URI} !/public/
+    RewriteRule ^(backend|frontend|css|js|storage|fonts|verified\.png|favicon\.ico|robots\.txt)(/.*)?$ public/$1$2 [L]
+
+    # Block direct HTTP access to internal Laravel directories
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|tests|vendor)(/|$) - [F,L]
+
+    RewriteRule ^index\.php$ - [L]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule . index.php [L]
+</IfModule>
