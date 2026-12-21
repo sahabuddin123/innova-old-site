@@ -1,0 +1,2106 @@
+/* ============================================================================
+ * P13 — Frosted Glass Admin Design System (Light + Dark via CSS Variables)
+ * Fonts: Plus Jakarta Sans (headings/numbers) + Hind Siliguri (Bangla) + Inter
+ * Print pages ALWAYS force light mode.
+ * ============================================================================ */
+
+:root,
+html[data-admin-theme="light"] {
+  --p13-font-sans: var(--font-jakarta), var(--font-hind), var(--font-inter), "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  --p13-bg: #f5f7fb;
+  --p13-surface: #ffffff;
+  --p13-surface-strong: #ffffff;
+  --p13-surface-subtle: #f4f6fa;
+  --p13-surface-solid: #ffffff;
+  --p13-border: #e3e8f0;
+  --p13-border-subtle: #e3e8f0;
+  --p13-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --p13-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+
+  --p13-text: #16213a;
+  --p13-text-secondary: #43506a;
+  --p13-muted: #5c687e; /* >= 4.5:1 on white */
+
+  --p13-primary: #2e7cf6;
+  --p13-primary-hover: #1e6ae2;
+  --p13-primary-soft: rgba(46, 124, 246, 0.12);
+  --p13-primary-shadow: none;
+
+  --p13-success: #22b573;
+  --p13-success-bg: rgba(34, 181, 115, 0.14);
+  --p13-success-text: #0f7648;
+
+  --p13-danger: #f2596b;
+  --p13-danger-bg: rgba(242, 89, 107, 0.14);
+  --p13-danger-text: #b42336;
+
+  --p13-amber: #f5a623;
+  --p13-amber-bg: rgba(245, 166, 35, 0.16);
+  --p13-amber-text: #945d04;
+
+  --p13-chart-grid: #e6eaf3;
+  --p13-tooltip-bg: #ffffff;
+  --p13-radius-card: 12px;
+  --p13-radius-ctrl: 8px;
+  --p13-radius-pill: 9999px;
+}
+
+html[data-admin-theme="dark"] {
+  --p13-bg: #0b1220;
+  --p13-surface: #111a2c;
+  --p13-surface-strong: #111a2c;
+  --p13-surface-subtle: #162136;
+  --p13-surface-solid: #111a2c;
+  --p13-border: #22304a;
+  --p13-border-subtle: #22304a;
+  --p13-shadow: 0 1px 3px rgba(2, 6, 23, 0.35);
+  --p13-shadow-sm: 0 1px 2px rgba(2, 6, 23, 0.25);
+
+  --p13-text: #e8eef9;
+  --p13-text-secondary: #c2cfe5;
+  --p13-muted: #93a3be;
+
+  --p13-primary: #4c93ff;
+  --p13-primary-hover: #3b82f6;
+  --p13-primary-soft: rgba(76, 147, 255, 0.18);
+  --p13-primary-shadow: none;
+
+  --p13-success: #34d399;
+  --p13-success-bg: rgba(52, 211, 153, 0.16);
+  --p13-success-text: #6ee7b7;
+
+  --p13-danger: #fb7185;
+  --p13-danger-bg: rgba(251, 113, 133, 0.16);
+  --p13-danger-text: #fda4af;
+
+  --p13-amber: #fbbf24;
+  --p13-amber-bg: rgba(251, 191, 36, 0.16);
+  --p13-amber-text: #fcd34d;
+
+  --p13-chart-grid: #22304d;
+  --p13-tooltip-bg: #151f35;
+}
+
+/* Always force light tokens when printing */
+@media print {
+  html,
+  html[data-admin-theme="dark"],
+  html[data-admin-theme="light"] {
+    --p13-bg: #ffffff !important;
+    --p13-surface: #ffffff !important;
+    --p13-surface-strong: #ffffff !important;
+    --p13-surface-solid: #ffffff !important;
+    --p13-border: #dee2e6 !important;
+    --p13-text: #111827 !important;
+    --p13-muted: #4b5563 !important;
+  }
+  .innova-admin-shell {
+    background: #ffffff !important;
+  }
+}
+
+/* Always paint flat root background so dark/light extends full scrollable height */
+html[data-admin-theme="light"],
+html[data-admin-theme="light"] body {
+  background: #f5f7fb !important;
+  min-height: 100%;
+}
+
+html[data-admin-theme="dark"],
+html[data-admin-theme="dark"] body {
+  background: #0b1220 !important;
+  min-height: 100%;
+}
+
+/* Shell Frame */
+.innova-admin-shell.p13-shell {
+  min-height: 100vh;
+  display: flex;
+  background: var(--p13-bg);
+  color: var(--p13-text);
+  font-family: var(--p13-font-sans);
+  line-height: 1.5;
+}
+
+.innova-admin-shell.p13-shell :lang(bn),
+.innova-admin-shell.p13-shell .bn-text {
+  line-height: 1.7;
+}
+
+.p13-num {
+  font-family: var(--font-jakarta), var(--font-hind), var(--font-inter), sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .innova-admin-shell.p13-shell *,
+  .innova-admin-shell.p13-shell *::before,
+  .innova-admin-shell.p13-shell *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Focus rings */
+.innova-admin-shell.p13-shell :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--p13-primary);
+  outline-offset: 2px;
+}
+
+/* P23 Sidebar: 264px, item 36px, icon slot 24px @x23, parent+sub+group text @x54 */
+.innova-admin-shell.p13-shell .p13-sidebar {
+  width: 264px;
+  flex-shrink: 0;
+  background: var(--p13-surface-solid);
+  border-right: 1px solid var(--p13-border-subtle);
+  box-shadow: none;
+  color: var(--p13-text-secondary);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+  position: sticky;
+  top: 0;
+  z-index: 1040;
+  padding: 14px 12px 12px;
+  gap: 6px;
+  transition: width 0.2s ease, padding 0.2s ease;
+}
+
+.innova-admin-shell.p13-shell .p13-sidebar.collapsed {
+  width: 72px;
+  padding: 16px 10px 14px;
+}
+
+.p13-sidebar-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 4px 10px;
+  border-bottom: 1px solid var(--p13-border-subtle);
+  margin-bottom: 4px;
+}
+
+.p13-sidebar.collapsed .p13-sidebar-brand {
+  justify-content: center;
+  padding: 4px 0 10px;
+}
+
+.p13-sidebar-brand-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  color: var(--p13-text);
+  text-align: left;
+  min-width: 0;
+}
+
+.p13-brand-logo-box {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: #ffffff;
+  border: 1px solid var(--p13-border-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  padding: 2px;
+}
+
+.p13-brand-logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.p13-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;
+}
+
+.p13-brand-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--p13-text);
+  letter-spacing: -0.01em;
+}
+
+.p13-brand-sub {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--p13-muted);
+}
+
+.p13-rail-toggle {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--p13-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.p13-rail-toggle:hover {
+  background: rgba(46, 124, 246, 0.08);
+  color: var(--p13-primary);
+}
+
+/* Scrollable nav region ending cleanly above pinned bottom block, with visible affordance */
+.p13-nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 2px 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(122, 134, 153, 0.32) transparent;
+}
+
+.p13-nav:hover {
+  scrollbar-color: rgba(122, 134, 153, 0.58) transparent;
+}
+
+.p13-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.p13-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.p13-nav::-webkit-scrollbar-thumb {
+  background: rgba(122, 134, 153, 0.28);
+  border-radius: 9999px;
+}
+
+.p13-nav:hover::-webkit-scrollbar-thumb {
+  background: rgba(122, 134, 153, 0.55);
+}
+
+.p13-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.p13-nav-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--p13-muted);
+  margin: 16px 12px 6px 42px;
+  padding: 0;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.p13-sidebar.collapsed .p13-nav-label {
+  display: none;
+}
+
+/* Exact P23 geometry: 36px height, icon slot 24px @x23 (12+11), text @x54 (12+11+24+7) */
+.innova-admin-shell.p13-shell .p13-nav-btn {
+  width: 100%;
+  min-height: 36px;
+  height: auto;
+  padding: 6px 10px 6px 11px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--p13-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  cursor: pointer;
+  text-decoration: none;
+  box-sizing: border-box;
+  margin: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.p13-nav-btn-lead {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+}
+
+.p13-nav-btn-lead > span:not(.p14-icon-slot-nav) {
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.p13-nav-btn-tail {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.p13-sidebar.collapsed .p13-nav-btn {
+  padding: 0;
+  justify-content: center;
+}
+
+.p13-sidebar.collapsed .p13-nav-btn-lead {
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+/* Hover clearly distinct (neutral subtle glass wash) from solid primary active pill */
+.innova-admin-shell.p13-shell .p13-nav-btn:hover {
+  background: rgba(22, 33, 58, 0.06);
+  color: var(--p13-text);
+}
+
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .p13-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+/* Solid primary pill — NO gradient pills */
+.innova-admin-shell.p13-shell .p13-nav-btn.active {
+  background: var(--p13-primary);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.innova-admin-shell.p13-shell .p13-nav-btn.active:hover {
+  background: var(--p13-primary-hover);
+  color: #ffffff;
+}
+
+.p13-nav-badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 9999px;
+  background: var(--p13-amber-bg);
+  color: var(--p13-amber-text);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.p13-nav-btn.active .p13-nav-badge {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.p13-submenu {
+  position: relative;
+  margin: 2px 0 6px 0;
+  padding: 0;
+  border-left: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.p13-submenu::before {
+  content: "";
+  position: absolute;
+  left: 23px;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: var(--p13-border-subtle);
+}
+
+.innova-admin-shell.p13-shell .p13-subbtn {
+  width: 100%;
+  min-height: 34px;
+  padding: 5px 10px 5px 42px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--p13-muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  white-space: normal;
+  word-break: normal;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.innova-admin-shell.p13-shell .p13-subbtn:hover {
+  background: rgba(22, 33, 58, 0.055);
+  color: var(--p13-text);
+}
+
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .p13-subbtn:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+
+.innova-admin-shell.p13-shell .p13-subbtn.active {
+  background: var(--p13-primary-soft);
+  color: var(--p13-primary);
+  font-weight: 600;
+}
+
+/* Bottom block pinned cleanly above viewport edge, separated by hairline */
+.p13-sidebar-footer {
+  flex-shrink: 0;
+  border-top: 1px solid var(--p13-border-subtle);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+  z-index: 2;
+}
+
+.p13-theme-row {
+  height: 36px;
+  min-height: 36px;
+  padding: 0 10px 0 11px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--p13-text-secondary);
+}
+
+.p13-sidebar.collapsed .p13-theme-row {
+  padding: 0;
+  justify-content: center;
+}
+
+.p13-user-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--p13-surface-subtle);
+  border: 1px solid var(--p13-border-subtle);
+  margin-top: 4px;
+}
+
+.p13-sidebar.collapsed .p13-user-card {
+  padding: 6px;
+  justify-content: center;
+}
+
+.p13-user-card-avatar {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--p13-primary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.p13-user-card-logout {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--p13-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.p13-user-card-logout:hover {
+  background: var(--p13-danger-bg);
+  color: var(--p13-danger-text);
+}
+
+.p13-switch {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  border-radius: 9999px;
+  border: none;
+  background: rgba(122, 134, 153, 0.35);
+  cursor: pointer;
+  padding: 2px;
+  transition: background-color 0.2s ease;
+}
+
+.p13-switch[aria-checked="true"] {
+  background: var(--p13-primary);
+}
+
+.p13-switch-knob {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transform: translateX(0);
+  transition: transform 0.2s ease;
+}
+
+.p13-switch[aria-checked="true"] .p13-switch-knob {
+  transform: translateX(18px);
+}
+
+.p13-user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--p13-radius-ctrl);
+  background: var(--p13-surface-subtle);
+  border: 1px solid var(--p13-border-subtle);
+  margin-top: 4px;
+}
+
+.p13-user-chip .btn {
+  color: var(--p13-text-secondary) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+.p13-user-chip .btn:hover {
+  background: var(--p13-danger-bg) !important;
+  color: var(--p13-danger-text) !important;
+}
+
+.p13-avatar {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--p13-primary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* Main Area & Topbar */
+.p13-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.p13-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  height: 64px;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 24px;
+  background: var(--p13-surface-solid);
+  border-bottom: 1px solid var(--p13-border-subtle);
+}
+
+.p13-topbar-greeting h1,
+.p13-topbar-greeting .p13-greeting-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--p13-text);
+  margin: 0;
+  line-height: 1.25;
+}
+
+.p13-topbar-greeting p {
+  font-size: 13px;
+  color: var(--p13-muted);
+  margin: 2px 0 0;
+}
+
+.p13-icon-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--p13-border-subtle);
+  background: var(--p13-surface-solid);
+  color: var(--p13-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.p13-icon-btn:hover {
+  border-color: var(--p13-primary);
+  color: var(--p13-primary);
+}
+
+.p13-bell-dot {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--p13-danger);
+  border: 2px solid var(--p13-surface-solid);
+}
+
+.p13-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid var(--p13-border-subtle);
+  background: var(--p13-surface-solid);
+  color: var(--p13-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.p13-btn-outline:hover {
+  border-color: var(--p13-primary);
+  color: var(--p13-primary);
+}
+
+.p13-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: none;
+  background: var(--p13-primary);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: none;
+  transition: background-color 0.15s ease;
+}
+
+.p13-btn-primary:hover {
+  background: var(--p13-primary-hover);
+  color: #ffffff;
+}
+
+.p13-content {
+  padding: 0 24px 32px;
+  flex: 1;
+}
+
+/* Flat Crisp Card (P23: padding 20px, radius 12px, 1px border, title 15px/600) */
+.p13-card {
+  background: var(--p13-surface-solid);
+  border: 1px solid var(--p13-border-subtle);
+  border-radius: 12px;
+  box-shadow: var(--p13-shadow);
+  padding: 20px;
+  color: var(--p13-text);
+}
+
+.p13-card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--p13-text);
+  margin: 0;
+}
+
+.p13-kpi-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--p13-muted);
+  margin: 0;
+}
+
+.p13-kpi-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--p13-text);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.p13-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.p13-delta.up {
+  color: var(--p13-success-text);
+}
+
+.p13-delta.down {
+  color: var(--p13-danger-text);
+}
+
+/* Status pills (P23: 22px height, 11px text) */
+.p13-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  min-height: 22px;
+  padding: 0 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.p13-pill-success {
+  background: var(--p13-success-bg);
+  color: var(--p13-success-text);
+}
+
+.p13-pill-danger {
+  background: var(--p13-danger-bg);
+  color: var(--p13-danger-text);
+}
+
+.p13-pill-amber {
+  background: var(--p13-amber-bg);
+  color: var(--p13-amber-text);
+}
+
+.p13-pill-primary {
+  background: var(--p13-primary-soft);
+  color: var(--p13-primary);
+}
+
+/* Range Tabs (P23: 32px / 12px) */
+.p13-range-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--p13-surface-subtle);
+  border: 1px solid var(--p13-border-subtle);
+}
+
+.p13-range-tab {
+  border: none;
+  background: transparent;
+  color: var(--p13-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.p13-range-tab.active {
+  background: var(--p13-surface-solid);
+  color: var(--p13-text);
+  box-shadow: var(--p13-shadow-sm);
+}
+
+/* P23 Table: header 44px 12px/600 plain + bottom border, NO vertical dividers, row min 56px, pad 12px 16px */
+.p13-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.p13-table thead th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--p13-muted);
+  height: 44px;
+  padding: 0 16px;
+  background: var(--p13-surface-solid);
+  border: none;
+  border-bottom: 1px solid var(--p13-border-subtle);
+  white-space: nowrap;
+}
+
+.p13-table tbody td {
+  min-height: 56px;
+  height: 56px;
+  padding: 12px 16px;
+  border: none;
+  border-bottom: 1px solid var(--p13-border-subtle);
+  color: var(--p13-text);
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.p13-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Inherited tokens for existing Bootstrap pages (.tile, inputs, tables, buttons) */
+.innova-admin-shell.p13-shell .tile {
+  background: var(--p13-surface-solid) !important;
+  border: 1px solid var(--p13-border-subtle) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--p13-shadow) !important;
+  color: var(--p13-text) !important;
+}
+
+.innova-admin-shell.p13-shell .tile .tile-title,
+.innova-admin-shell.p13-shell h1,
+.innova-admin-shell.p13-shell h2,
+.innova-admin-shell.p13-shell h3,
+.innova-admin-shell.p13-shell h4,
+.innova-admin-shell.p13-shell h5,
+.innova-admin-shell.p13-shell h6,
+.innova-admin-shell.p13-shell .text-gray-800 {
+  color: var(--p13-text) !important;
+}
+
+.innova-admin-shell.p13-shell .text-muted,
+.innova-admin-shell.p13-shell .form-text {
+  color: var(--p13-muted) !important;
+}
+
+.innova-admin-shell.p13-shell h1 > svg,
+.innova-admin-shell.p13-shell h2 > svg,
+.innova-admin-shell.p13-shell h3 > svg,
+.innova-admin-shell.p13-shell .nav-link > svg {
+  margin-right: 8px;
+}
+
+.innova-admin-shell.p13-shell .btn-primary,
+.innova-admin-shell.p13-shell .btn-dark {
+  background-color: var(--p13-primary) !important;
+  border-color: var(--p13-primary) !important;
+  border-radius: var(--p13-radius-ctrl) !important;
+  color: #ffffff !important;
+}
+
+.innova-admin-shell.p13-shell .btn-primary:hover,
+.innova-admin-shell.p13-shell .btn-dark:hover {
+  background-color: var(--p13-primary-hover) !important;
+  border-color: var(--p13-primary-hover) !important;
+}
+
+.innova-admin-shell.p13-shell .btn-outline-secondary,
+.innova-admin-shell.p13-shell .btn-outline-dark,
+.innova-admin-shell.p13-shell .btn-secondary {
+  border-radius: var(--p13-radius-ctrl) !important;
+}
+
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .btn-outline-secondary,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .btn-outline-dark {
+  color: var(--p13-text) !important;
+  background-color: var(--p13-surface-strong) !important;
+  border-color: var(--p13-border) !important;
+}
+
+.innova-admin-shell.p13-shell .form-control,
+.innova-admin-shell.p13-shell .form-select {
+  border-radius: 8px !important;
+  border-color: var(--p13-border-subtle) !important;
+  background-color: var(--p13-surface-solid) !important;
+  color: var(--p13-text) !important;
+  font-size: 13px !important;
+}
+
+.innova-admin-shell.p13-shell input.form-control:not(.form-control-sm),
+.innova-admin-shell.p13-shell select.form-select:not(.form-select-sm) {
+  height: 40px;
+  min-height: 40px;
+}
+
+.innova-admin-shell.p13-shell input.form-control.form-control-sm,
+.innova-admin-shell.p13-shell select.form-select.form-select-sm,
+.innova-admin-shell.p13-shell input.form-control.rounded-pill {
+  height: 36px;
+  min-height: 36px;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+}
+
+.innova-admin-shell.p13-shell .form-label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--p13-text);
+}
+
+.innova-admin-shell.p13-shell .form-text {
+  font-size: 12px;
+}
+
+.innova-admin-shell.p13-shell .table {
+  color: var(--p13-text) !important;
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--p13-text);
+  --bs-table-border-color: var(--p13-border-subtle);
+  font-size: 13px;
+}
+
+.innova-admin-shell.p13-shell .table-bordered > :not(caption) > * > *,
+.innova-admin-shell.p13-shell .table > :not(caption) > * > * {
+  border-left: none !important;
+  border-right: none !important;
+}
+
+.innova-admin-shell.p13-shell .table thead,
+.innova-admin-shell.p13-shell .table-light {
+  --bs-table-bg: var(--p13-surface-solid);
+  --bs-table-color: var(--p13-muted);
+}
+
+.innova-admin-shell.p13-shell .innova-admin-modal {
+  background: var(--p13-surface-strong) !important;
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--p13-border) !important;
+  border-radius: var(--p13-radius-card) !important;
+  box-shadow: var(--p13-shadow) !important;
+  color: var(--p13-text) !important;
+}
+
+/* ============================================================================
+ * P16 — End-to-End Device Responsive Layer (375px / 390px / 768px / 1024px / 1280px / 1440px)
+ * Uses overflow-x: clip (never hidden) so position: sticky continues working cleanly.
+ * ============================================================================ */
+html,
+body,
+.innova-admin-shell.p13-shell,
+.p13-main {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.innova-admin-shell.p13-shell .table-responsive {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+/* Mobile & Tablet blurred drawer backdrop */
+.innova-sidebar-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(15, 23, 42, 0.48) !important;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 1039 !important;
+}
+
+/* Ensure sticky Actions header + body are 100% opaque on desktop */
+@media (min-width: 992px) {
+  .innova-admin-shell.p13-shell .table-sticky-actions thead th:last-child,
+  .innova-admin-shell.p13-shell .table-sticky-actions tbody td:last-child {
+    background: var(--p13-surface-solid) !important;
+  }
+}
+
+/* Tablet & Mobile (< 992px): Slide-in native drawer, disable sticky right Actions so tables scroll cleanly */
+@media (max-width: 991.98px) {
+  .innova-admin-shell.p13-shell .p13-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: min(84vw, 280px);
+    height: 100dvh;
+    max-height: 100dvh;
+    transform: translateX(-100%);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+    box-shadow: none;
+    z-index: 1050;
+  }
+  .innova-admin-shell.p13-shell .p13-sidebar.open {
+    transform: translateX(0);
+    background: var(--p13-surface-solid) !important;
+    box-shadow: 0 20px 50px rgba(3, 8, 22, 0.32);
+  }
+  .innova-admin-shell.p13-shell .p13-sidebar.collapsed {
+    width: min(84vw, 280px);
+    padding: 16px 12px 14px;
+  }
+  .p13-topbar {
+    padding: 12px 16px;
+    gap: 10px;
+  }
+  .innova-admin-shell.p13-shell .p13-content {
+    padding: 14px 16px 24px !important;
+  }
+  .innova-admin-shell.p13-shell .table-sticky-actions th:last-child,
+  .innova-admin-shell.p13-shell .table-sticky-actions td:last-child {
+    position: static !important;
+    box-shadow: none !important;
+    border-left: 1px solid var(--p13-border-subtle) !important;
+  }
+  /* Prevent page heading + "+ Add" button collisions across ALL 190 admin pages */
+  .innova-admin-shell.p13-shell .p13-content .d-sm-flex.justify-content-between {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+}
+
+/* Mobile Phones (< 768px): Wrap button toolbars cleanly (never mid-word break!), touch-friendly sizing */
+@media (max-width: 767.98px) {
+  .innova-admin-shell.p13-shell .btn-group:not(.table .btn-group) {
+    flex-wrap: wrap !important;
+    max-width: 100%;
+  }
+  .innova-admin-shell.p13-shell .btn,
+  .innova-admin-shell.p13-shell .btn-group > .btn {
+    white-space: nowrap;
+  }
+  .innova-admin-shell.p13-shell .btn-group.flex-nowrap {
+    flex-wrap: nowrap !important;
+  }
+  .innova-admin-shell.p13-shell .modal-dialog {
+    margin: 12px;
+    max-width: calc(100vw - 24px);
+  }
+  .innova-admin-shell.p13-shell .innova-admin-modal {
+    width: calc(100vw - 24px) !important;
+    max-width: calc(100vw - 24px) !important;
+    max-height: 90dvh;
+    overflow-y: auto;
+  }
+  .innova-admin-shell.p13-shell .p14-sticky-bar {
+    bottom: 8px;
+    padding: 10px 14px;
+    gap: 8px;
+  }
+  .innova-admin-shell.p13-shell .p14-template-header {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+}
+
+/* Small Phones (< 576px): Compact cards, crisp KPI numbers, zero wasted gutter */
+@media (max-width: 575.98px) {
+  .p13-topbar {
+    padding: 10px 12px;
+  }
+  .p13-topbar-greeting .p13-greeting-title {
+    font-size: 17px;
+  }
+  .p13-icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .p13-btn-primary,
+  .p13-btn-outline {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 12.5px;
+  }
+  .innova-admin-shell.p13-shell .p13-content {
+    padding: 12px 12px 20px !important;
+  }
+  .innova-admin-shell.p13-shell .p13-card,
+  .innova-admin-shell.p13-shell .tile {
+    padding: 14px !important;
+    border-radius: 16px !important;
+  }
+  .innova-admin-shell.p13-shell h1,
+  .innova-admin-shell.p13-shell h1.h3,
+  .innova-admin-shell.p13-shell h1.h4,
+  .innova-admin-shell.p13-shell .p14-page-title {
+    font-size: 20px !important;
+  }
+  .innova-admin-shell.p13-shell h1 > svg,
+  .innova-admin-shell.p13-shell h1.h3 > svg,
+  .innova-admin-shell.p13-shell h1.h4 > svg,
+  .innova-admin-shell.p13-shell .p14-page-title > svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  .innova-admin-shell.p13-shell .p13-kpi-value {
+    font-size: 22px !important;
+  }
+  .innova-admin-shell.p13-shell .table > thead > tr > th,
+  .innova-admin-shell.p13-shell .table > tbody > tr > td {
+    padding: 8px 10px !important;
+    font-size: 12.2px !important;
+  }
+  .p13-range-tabs {
+    padding: 3px;
+    gap: 2px;
+  }
+  .p13-range-tab {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+  /* Horizontal scroll strip for filter tabs when many tabs exist on phones */
+  .innova-admin-shell.p13-shell [role="tablist"].d-flex.flex-wrap {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+  }
+  .innova-admin-shell.p13-shell [role="tablist"] > .btn {
+    flex-shrink: 0;
+  }
+}
+
+/* Recharts tooltip glass styling */
+.p13-chart-tooltip {
+  background: var(--p13-tooltip-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--p13-border);
+  border-radius: 14px;
+  box-shadow: var(--p13-shadow);
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: var(--p13-text);
+}
+
+/* Ranked bar track */
+.p13-bar-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--p13-chart-grid);
+  overflow: hidden;
+}
+
+.p13-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--p13-primary);
+}
+
+/* ============================================================================
+ * Phase 2 — Universal Admin Pages Glass & Dark Mode Parity
+ * Applies automatically to ALL 190 admin routes (lists, forms, modals, reports)
+ * Print views remain forced-light via @media print above.
+ * ============================================================================ */
+
+.innova-admin-shell.p13-shell .card {
+  background: var(--p13-surface-solid) !important;
+  border: 1px solid var(--p13-border-subtle) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--p13-shadow) !important;
+  color: var(--p13-text) !important;
+}
+
+.innova-admin-shell.p13-shell .card-header,
+.innova-admin-shell.p13-shell .card-footer {
+  background: var(--p13-surface-subtle) !important;
+  border-color: var(--p13-border-subtle) !important;
+  color: var(--p13-text) !important;
+}
+
+.innova-admin-shell.p13-shell .card-header:first-child {
+  border-top-left-radius: 12px !important;
+  border-top-right-radius: 12px !important;
+}
+
+.innova-admin-shell.p13-shell .card-footer:last-child {
+  border-bottom-left-radius: 12px !important;
+  border-bottom-right-radius: 12px !important;
+}
+
+.innova-admin-shell.p13-shell .bg-white,
+.innova-admin-shell.p13-shell .bg-light {
+  background-color: var(--p13-surface-subtle) !important;
+  color: var(--p13-text) !important;
+}
+
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .text-dark,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .text-body {
+  color: var(--p13-text) !important;
+}
+
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .text-secondary {
+  color: var(--p13-muted) !important;
+}
+
+.innova-admin-shell.p13-shell .border,
+.innova-admin-shell.p13-shell .border-top,
+.innova-admin-shell.p13-shell .border-bottom,
+.innova-admin-shell.p13-shell .border-start,
+.innova-admin-shell.p13-shell .border-end {
+  border-color: var(--p13-border-subtle) !important;
+}
+
+/* Sticky plain table headers across all list pages (P23: 44px, 12px/600, bottom border only) */
+.innova-admin-shell.p13-shell .table-responsive {
+  border-radius: 8px;
+}
+
+.innova-admin-shell.p13-shell .table > thead > tr > th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--p13-surface-solid) !important;
+  color: var(--p13-muted) !important;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  height: 44px;
+  border-top: none !important;
+  border-bottom: 1px solid var(--p13-border-subtle) !important;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.innova-admin-shell.p13-shell .table > tbody > tr {
+  min-height: 56px;
+}
+
+.innova-admin-shell.p13-shell .table > tbody > tr > td {
+  border-color: var(--p13-border-subtle) !important;
+  color: var(--p13-text) !important;
+  background: transparent !important;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.innova-admin-shell.p13-shell .table-hover > tbody > tr:hover > td {
+  background: var(--p13-primary-soft) !important;
+}
+
+/* P18-FIX D5: Printable payslips ALWAYS stay crisp light surface + dark text even in Dark Mode */
+.innova-admin-shell.p13-shell .payslip-copy-card,
+.innova-admin-shell.p13-shell .p18-payslip-light,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .payslip-copy-card,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .p18-payslip-light {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .payslip-copy-card .text-dark,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .payslip-copy-card .payslip-institute-info,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .payslip-copy-card .payslip-title,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .payslip-copy-card .payslip-meta-row,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .payslip-copy-card .payslip-meta-label,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .payslip-copy-card .table > thead > tr > th,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .payslip-copy-card .table > tbody > tr > td,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .payslip-copy-card .table-light,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .payslip-copy-card .table-light > td,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .payslip-copy-card .table-light > th {
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .payslip-copy-card .table > thead > tr > th,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .payslip-copy-card .table-light,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .payslip-copy-card .table-light > td {
+  background: #f1f5f9 !important;
+}
+
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .payslip-copy-card .text-success {
+  color: #15803d !important;
+}
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .payslip-copy-card .text-danger {
+  color: #b91c1c !important;
+}
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .payslip-copy-card .text-primary {
+  color: #1d4ed8 !important;
+}
+
+/* P18-FIX D5 + P19-FIX: Ensure ALL modal headings & headers stay readable in Dark Mode */
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .modal-content,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .innova-admin-modal {
+  background: var(--p13-surface, #151e31) !important;
+  color: var(--p13-text, #e8edf8) !important;
+  border-color: var(--p13-border-subtle) !important;
+}
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .innova-admin-modal-header {
+  background: rgba(15, 23, 42, 0.72) !important;
+  border-bottom-color: var(--p13-border-subtle, rgba(148, 163, 184, 0.2)) !important;
+  color: var(--p13-text, #f1f5f9) !important;
+}
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .innova-admin-modal-header h1,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .innova-admin-modal-header h2,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .innova-admin-modal-header h3,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .innova-admin-modal-header h4,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .innova-admin-modal-header h5,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .innova-admin-modal-header h6 {
+  color: var(--p13-text, #f8fafc) !important;
+}
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .innova-admin-modal-header .text-danger,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .modal-header .text-danger {
+  color: #f87171 !important;
+}
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .innova-admin-modal-header .text-warning,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .modal-header .text-warning {
+  color: #fbbf24 !important;
+}
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .innova-admin-modal-header .text-success,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .modal-header .text-success {
+  color: #4ade80 !important;
+}
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .innova-admin-modal-body {
+  color: var(--p13-text, #e2e8f0) !important;
+}
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .innova-admin-modal-body .text-muted {
+  color: #94a3b8 !important;
+}
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .modal-header,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .modal-footer {
+  border-color: var(--p13-border-subtle) !important;
+}
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .modal-title {
+  color: var(--p13-text) !important;
+}
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .modal-header .btn-close,
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .innova-admin-modal-header .btn-close {
+  filter: invert(1) grayscale(100%) brightness(180%);
+}
+
+/* P23 §1 Status Pills (22px height, 11px font) */
+.innova-admin-shell.p13-shell .badge {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  min-height: 22px;
+  border-radius: 9999px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  padding: 0 10px !important;
+  line-height: 1 !important;
+  letter-spacing: 0.01em;
+}
+
+.innova-admin-shell.p13-shell .badge.bg-success {
+  background: var(--p13-success-bg) !important;
+  color: var(--p13-success-text) !important;
+}
+
+.innova-admin-shell.p13-shell .badge.bg-danger {
+  background: var(--p13-danger-bg) !important;
+  color: var(--p13-danger-text) !important;
+}
+
+.innova-admin-shell.p13-shell .badge.bg-warning {
+  background: var(--p13-amber-bg) !important;
+  color: var(--p13-amber-text) !important;
+}
+
+.innova-admin-shell.p13-shell .badge.bg-primary,
+.innova-admin-shell.p13-shell .badge.bg-info {
+  background: var(--p13-primary-soft) !important;
+  color: var(--p13-primary) !important;
+}
+
+/* Glass modals (both Bootstrap .modal-content and .innova-admin-modal) */
+.innova-admin-shell.p13-shell .modal-content {
+  background: var(--p13-surface-strong) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--p13-border) !important;
+  border-radius: var(--p13-radius-card) !important;
+  box-shadow: var(--p13-shadow) !important;
+  color: var(--p13-text) !important;
+}
+
+.innova-admin-shell.p13-shell .modal-header,
+.innova-admin-shell.p13-shell .modal-footer {
+  border-color: var(--p13-border-subtle) !important;
+}
+
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .btn-close {
+  filter: invert(1) grayscale(100%) brightness(160%);
+}
+
+/* Nav pills & tabs (P23: 32px / 12px / radius 8px) */
+.innova-admin-shell.p13-shell .nav-pills .nav-link,
+.innova-admin-shell.p13-shell .nav-tabs .nav-link {
+  height: 32px;
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 12px;
+  border-radius: 8px !important;
+  color: var(--p13-muted) !important;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.innova-admin-shell.p13-shell .nav-pills .nav-link.active,
+.innova-admin-shell.p13-shell .nav-tabs .nav-link.active {
+  background: var(--p13-primary) !important;
+  color: #ffffff !important;
+  box-shadow: none;
+}
+
+/* Form controls, dropdowns, list-groups, pagination */
+.innova-admin-shell.p13-shell .form-control::placeholder,
+.innova-admin-shell.p13-shell textarea::placeholder {
+  color: var(--p13-muted) !important;
+  opacity: 0.78;
+}
+
+.innova-admin-shell.p13-shell .input-group-text {
+  background: var(--p13-surface-subtle) !important;
+  border-color: var(--p13-border-subtle) !important;
+  color: var(--p13-muted) !important;
+  border-radius: var(--p13-radius-ctrl);
+}
+
+.innova-admin-shell.p13-shell .dropdown-menu,
+.innova-admin-shell.p13-shell .list-group-item {
+  background: var(--p13-surface-strong) !important;
+  border-color: var(--p13-border-subtle) !important;
+  color: var(--p13-text) !important;
+}
+
+.innova-admin-shell.p13-shell .list-group-item-action:hover {
+  background: var(--p13-primary-soft) !important;
+  color: var(--p13-primary) !important;
+}
+
+.innova-admin-shell.p13-shell .page-link {
+  background: var(--p13-surface-strong) !important;
+  border-color: var(--p13-border-subtle) !important;
+  color: var(--p13-text) !important;
+  border-radius: 10px !important;
+  margin: 0 2px;
+}
+
+.innova-admin-shell.p13-shell .page-item.active .page-link {
+  background: var(--p13-primary) !important;
+  border-color: var(--p13-primary) !important;
+  color: #ffffff !important;
+}
+
+.innova-admin-shell.p13-shell .alert {
+  border-radius: var(--p13-radius-ctrl) !important;
+}
+
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .alert-warning {
+  background: var(--p13-amber-bg) !important;
+  border-color: rgba(251, 191, 36, 0.35) !important;
+  color: var(--p13-amber-text) !important;
+}
+
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .alert-danger {
+  background: var(--p13-danger-bg) !important;
+  border-color: rgba(251, 113, 133, 0.35) !important;
+  color: var(--p13-danger-text) !important;
+}
+
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .alert-success {
+  background: var(--p13-success-bg) !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+  color: var(--p13-success-text) !important;
+}
+
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .alert-info {
+  background: var(--p13-primary-soft) !important;
+  border-color: rgba(76, 147, 255, 0.35) !important;
+  color: #93c5fd !important;
+}
+
+/* ============================================================================
+ * P14 — Single-Source Design Scale, Unified Button Family, Icon Slots & Tables
+ * ============================================================================ */
+
+:root,
+html[data-admin-theme="light"],
+html[data-admin-theme="dark"] {
+  --p14-space-card: 20px;
+  --p14-space-gap: 16px;
+  --p14-space-page: 24px;
+  --p14-h1: 22px;
+  --p14-card-title: 15px;
+  --p14-body: 13px;
+  --p14-small: 12px;
+  --p14-kpi: 24px;
+  --p14-ctrl-h: 36px;
+  --p14-ctrl-h-sm: 32px;
+}
+
+/* Single-source type scale */
+.innova-admin-shell.p13-shell {
+  font-size: var(--p14-body);
+}
+
+.innova-admin-shell.p13-shell .p13-content {
+  padding: 20px var(--p14-space-page) 32px;
+}
+
+.innova-admin-shell.p13-shell .p13-card,
+.innova-admin-shell.p13-shell .tile {
+  padding: var(--p14-space-card) !important;
+}
+
+.innova-admin-shell.p13-shell h1,
+.innova-admin-shell.p13-shell h1.h3,
+.innova-admin-shell.p13-shell h1.h4,
+.innova-admin-shell.p13-shell .p14-page-title {
+  font-size: var(--p14-h1) !important;
+  font-weight: 700 !important;
+  line-height: 1.25;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+.innova-admin-shell.p13-shell .p13-card-title,
+.innova-admin-shell.p13-shell .tile-title {
+  font-size: var(--p14-card-title) !important;
+  font-weight: 600 !important;
+}
+
+.innova-admin-shell.p13-shell .p13-kpi-value {
+  font-size: var(--p14-kpi) !important;
+  font-weight: 700 !important;
+}
+
+.innova-admin-shell.p13-shell .small,
+.innova-admin-shell.p13-shell small {
+  font-size: var(--p14-small);
+}
+
+/* P23 §1 Sidebar icon slot: 24px wide @x23 */
+.p14-icon-slot-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.p14-icon-slot-nav svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.p14-icon-slot-kpi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--p13-primary-soft);
+  color: var(--p13-primary);
+  flex-shrink: 0;
+}
+
+.p14-icon-slot-kpi svg {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+/* P23 §1: Heading icons 20px inside 24px slot, vertically centered */
+.innova-admin-shell.p13-shell h1 > svg,
+.innova-admin-shell.p13-shell h1.h3 > svg,
+.innova-admin-shell.p13-shell h1.h4 > svg,
+.innova-admin-shell.p13-shell .p14-page-title > svg {
+  width: 20px !important;
+  height: 20px !important;
+  padding: 2px;
+  box-sizing: content-box;
+  margin-right: 0 !important;
+  flex-shrink: 0;
+  vertical-align: middle !important;
+}
+
+/* P15 #7: Single unified 30px icon table-action button system */
+.innova-admin-shell.p13-shell .p15-act-group {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+
+.innova-admin-shell.p13-shell .p15-act-btn {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--p13-border-subtle) !important;
+  background: var(--p13-surface-strong) !important;
+  color: var(--p13-text-secondary) !important;
+  cursor: pointer;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.innova-admin-shell.p13-shell .p15-act-btn > svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+.innova-admin-shell.p13-shell .p15-act-btn:hover {
+  border-color: var(--p13-primary) !important;
+  background: var(--p13-primary-soft) !important;
+  color: var(--p13-primary) !important;
+}
+
+.innova-admin-shell.p13-shell .p15-act-btn.p15-act-primary {
+  background: var(--p13-primary) !important;
+  border-color: var(--p13-primary) !important;
+  color: #ffffff !important;
+}
+
+.innova-admin-shell.p13-shell .p15-act-btn.p15-act-primary:hover {
+  background: var(--p13-primary-hover) !important;
+}
+
+.innova-admin-shell.p13-shell .p15-act-btn.p15-act-danger {
+  background: var(--p13-danger-bg) !important;
+  border-color: rgba(242, 89, 107, 0.28) !important;
+  color: var(--p13-danger-text) !important;
+}
+
+.innova-admin-shell.p13-shell .p15-act-btn.p15-act-danger:hover {
+  background: var(--p13-danger) !important;
+  color: #ffffff !important;
+}
+
+.innova-admin-shell.p13-shell .p15-act-btn.p15-act-success {
+  background: var(--p13-success-bg) !important;
+  border-color: rgba(34, 181, 115, 0.3) !important;
+  color: var(--p13-success-text) !important;
+}
+
+.innova-admin-shell.p13-shell .p15-act-btn.p15-act-success:hover {
+  background: var(--p13-success) !important;
+  color: #ffffff !important;
+}
+
+.innova-admin-shell.p13-shell .p15-act-btn.p15-act-warning {
+  background: var(--p13-amber-bg) !important;
+  border-color: rgba(245, 166, 35, 0.32) !important;
+  color: var(--p13-amber-text) !important;
+}
+
+/* P15 #5: Opaque sticky Actions column so status pills never bleed through */
+.innova-admin-shell.p13-shell .table-sticky-actions th:last-child,
+.innova-admin-shell.p13-shell .table-sticky-actions td:last-child {
+  position: sticky;
+  right: 0;
+  z-index: 3;
+  background: var(--p13-surface-solid) !important;
+  border-left: 1px solid var(--p13-border-subtle) !important;
+  box-shadow: -8px 0 14px -8px rgba(15, 23, 42, 0.16);
+}
+
+.innova-admin-shell.p13-shell .table-sticky-actions thead th:last-child {
+  z-index: 4;
+  background: var(--p13-surface-strong) !important;
+}
+
+.innova-admin-shell.p13-shell .table-sticky-actions tbody tr:hover td:last-child {
+  background: var(--p13-surface-strong) !important;
+}
+
+.innova-admin-shell.p13-shell :is(.btn, button, a.btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  vertical-align: middle;
+}
+
+.innova-admin-shell.p13-shell :is(.btn, button, a.btn) > svg {
+  width: 15px !important;
+  height: 15px !important;
+  vertical-align: middle !important;
+  flex-shrink: 0;
+}
+
+/* ONE unified calm button family (P23: 36px/13px/600 r8 p16; compact 32px/12px) */
+.innova-admin-shell.p13-shell .btn {
+  height: 36px;
+  min-height: 36px;
+  border-radius: 8px !important;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 16px;
+  line-height: 1;
+}
+
+.innova-admin-shell.p13-shell .btn-sm,
+.innova-admin-shell.p13-shell .btn-group-sm > .btn {
+  height: 32px;
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+/* Secondary / Outline calm normalization */
+.innova-admin-shell.p13-shell .btn-info,
+.innova-admin-shell.p13-shell .btn-secondary,
+.innova-admin-shell.p13-shell .btn-outline-info,
+.innova-admin-shell.p13-shell .btn-outline-primary {
+  background: var(--p13-surface-strong) !important;
+  border: 1px solid var(--p13-border-subtle) !important;
+  color: var(--p13-text) !important;
+}
+
+.innova-admin-shell.p13-shell .btn-info:hover,
+.innova-admin-shell.p13-shell .btn-secondary:hover,
+.innova-admin-shell.p13-shell .btn-outline-info:hover,
+.innova-admin-shell.p13-shell .btn-outline-primary:hover {
+  border-color: var(--p13-primary) !important;
+  color: var(--p13-primary) !important;
+  background: var(--p13-primary-soft) !important;
+}
+
+/* Success -> soft primary/emerald accent (never harsh saturated neon) */
+.innova-admin-shell.p13-shell .btn-success,
+.innova-admin-shell.p13-shell .btn-outline-success {
+  background: var(--p13-success-bg) !important;
+  border: 1px solid rgba(34, 181, 115, 0.3) !important;
+  color: var(--p13-success-text) !important;
+}
+
+.innova-admin-shell.p13-shell .btn-success:hover,
+.innova-admin-shell.p13-shell .btn-outline-success:hover {
+  background: var(--p13-success) !important;
+  color: #ffffff !important;
+}
+
+/* Warning -> soft amber */
+.innova-admin-shell.p13-shell .btn-warning,
+.innova-admin-shell.p13-shell .btn-outline-warning {
+  background: var(--p13-amber-bg) !important;
+  border: 1px solid rgba(245, 166, 35, 0.32) !important;
+  color: var(--p13-amber-text) !important;
+}
+
+/* Danger -> soft red */
+.innova-admin-shell.p13-shell .btn-danger,
+.innova-admin-shell.p13-shell .btn-outline-danger {
+  background: var(--p13-danger-bg) !important;
+  border: 1px solid rgba(242, 89, 107, 0.3) !important;
+  color: var(--p13-danger-text) !important;
+}
+
+.innova-admin-shell.p13-shell .btn-danger:hover,
+.innova-admin-shell.p13-shell .btn-outline-danger:hover {
+  background: var(--p13-danger) !important;
+  color: #ffffff !important;
+}
+
+/* Responsive tables — zero clipped columns at 1280px, clean wrapping */
+.innova-admin-shell.p13-shell .table > thead > tr > th,
+.innova-admin-shell.p13-shell .table > tbody > tr > td,
+.innova-admin-shell.p13-shell .p13-table thead th,
+.innova-admin-shell.p13-shell .p13-table tbody td {
+  padding: 12px 16px;
+  word-break: normal;
+  hyphens: none;
+  vertical-align: middle;
+}
+
+/* Bell badge count pill */
+.p14-bell-count {
+  position: absolute;
+  top: -3px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  background: var(--p13-danger);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--p13-surface-solid);
+  line-height: 1;
+}
+
+/* P14 Reusable Page Templates */
+.p14-template-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.p14-template-subtitle {
+  font-size: 13px;
+  color: var(--p13-muted);
+  margin: 2px 0 0;
+}
+
+.p14-sticky-bar {
+  position: sticky;
+  bottom: 12px;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  margin-top: 20px;
+  background: var(--p13-surface-strong);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--p13-border);
+  border-radius: 16px;
+  box-shadow: var(--p13-shadow);
+}
+
+/* Override Bootstrap button-group flex quirk inside tables */
+.innova-admin-shell.p13-shell .btn-group {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.innova-admin-shell.p13-shell .btn-group > .btn {
+  border-radius: 10px !important;
+  flex: 0 0 auto;
+}
+
+/* Ensure sidebar nav button flex doesn't get overridden by .btn rule */
+.innova-admin-shell.p13-shell .p13-nav-btn {
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* P23 §1: Table cell padding EXACT 12px 16px on all desktop viewports + right-aligned actions */
+.innova-admin-shell.p13-shell .table > thead > tr > th,
+.innova-admin-shell.p13-shell .table > tbody > tr > td,
+.innova-admin-shell.p13-shell .p13-table thead th,
+.innova-admin-shell.p13-shell .p13-table tbody td {
+  padding: 12px 16px;
+  word-break: normal;
+  hyphens: none;
+  vertical-align: middle;
+}
+
+.innova-admin-shell.p13-shell .p15-act-group {
+  justify-content: flex-end;
+}
+
+/* Remove old laptop 9px 8px cell squeeze so computed padding stays exact 12px 16px */
+.innova-admin-shell.p13-shell .p13-subbtn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  padding: 5px 10px 5px 42px !important;
+}
+
+.innova-admin-shell.p13-shell .p13-nav-btn {
+  justify-content: space-between !important;
+}
+
+/* Enforce exact P23 §1 table cell padding 12px 16px on desktop */
+@media (min-width: 992px) {
+  .innova-admin-shell.p13-shell .table > thead > tr > th,
+  .innova-admin-shell.p13-shell .table > tbody > tr > td,
+  .innova-admin-shell.p13-shell .p13-table thead th,
+  .innova-admin-shell.p13-shell .p13-table tbody td {
+    padding: 12px 16px !important;
+  }
+}
+
+/* Match .input-group buttons cleanly to 40px form inputs (e.g. ZKTeco Copy button) */
+.innova-admin-shell.p13-shell .input-group > .btn {
+  height: 40px !important;
+  min-height: 40px !important;
+}
+
+.innova-admin-shell.p13-shell .input-group-sm > .form-control,
+.innova-admin-shell.p13-shell .input-group-sm > .form-select,
+.innova-admin-shell.p13-shell .input-group-sm > .btn {
+  height: 36px !important;
+  min-height: 36px !important;
+}
+
+/* Prevent EMI/wide table horizontal clipping inside main card */
+.innova-admin-shell.p13-shell .p13-content .table-responsive {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* ============================================================================
+ * P23 v2 — Final Token Enforcement Layer (All 77 Admin Routes)
+ * ============================================================================ */
+
+/* Minimum content height so short/empty pages stay balanced */
+.innova-admin-shell.p13-shell .p13-content {
+  min-height: calc(100vh - 64px);
+}
+
+/* Ensure settings/vertical nav buttons remain cleanly left-aligned */
+.innova-admin-shell.p13-shell .nav-pills.flex-column .nav-link {
+  justify-content: flex-start !important;
+  text-align: left !important;
+  height: 36px;
+  min-height: 36px;
+  font-size: 13px;
+}
+
+/* Table avatars standardized: 36x36 radius 8px */
+.innova-admin-shell.p13-shell table tbody td img:not(.payslip-logo) {
+  border-radius: 8px !important;
+  object-fit: cover;
+}
+
+/* Remove any rounded-pill input styles inside filters/forms */
+.innova-admin-shell.p13-shell .input-group > .form-control,
+.innova-admin-shell.p13-shell .input-group > .form-select,
+.innova-admin-shell.p13-shell .input-group > .input-group-text {
+  border-radius: 8px;
+}
+
+.innova-admin-shell.p13-shell .input-group > :not(:first-child) {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+
+.innova-admin-shell.p13-shell .input-group > :not(:last-child) {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+/* Ensure compact buttons in table cells / toolbars never wrap mid-word */
+.innova-admin-shell.p13-shell .btn,
+.innova-admin-shell.p13-shell .p13-pill,
+.innova-admin-shell.p13-shell .badge {
+  white-space: nowrap;
+}
+
+/* Clean URL / long-text wrap inside CMS cells without horizontal blowouts */
+.innova-admin-shell.p13-shell table tbody td a[href^="http"] {
+  overflow-wrap: anywhere;
+}
+
+/* Equal height grid cards inside dashboard rows */
+.innova-admin-shell.p13-shell .row > [class*="col-"] > .p13-card {
+  height: 100%;
+}
+
+/* ZKTeco setup guide card flat token surface */
+.innova-admin-shell.p13-shell .card.border-info-subtle.bg-light {
+  background: var(--p13-surface-solid) !important;
+  border-color: var(--p13-border-subtle) !important;
+}
+
+/* Fix Settings tab active styling inside flat dark/light tokens */
+html[data-admin-theme="dark"] .innova-admin-shell.p13-shell .nav-pills .nav-link:not(.active) {
+  color: var(--p13-text-secondary) !important;
+}
+
+/* Keep sticky sidebar icon-rail collapsed width crisp at 72px with centered icons */
+.innova-admin-shell.p13-shell .p13-sidebar.collapsed .p13-nav-btn {
+  width: 44px;
+  height: 36px;
+  min-height: 36px;
+  margin: 0 auto;
+  padding: 0 !important;
+  justify-content: center !important;
+}
+
+.innova-admin-shell.p13-shell .p13-sidebar.collapsed .p14-icon-slot-nav {
+  width: 24px;
+  height: 24px;
+}
+
+/* Guarantee opaque sticky topbar in both light & dark modes */
+.innova-admin-shell.p13-shell .p13-topbar {
+  background-color: var(--p13-surface-solid) !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Enforce flat page body padding (20px top, 24px L/R) on desktop */
+@media (min-width: 992px) {
+  .innova-admin-shell.p13-shell .p13-content {
+    padding: 20px 24px 32px !important;
+  }
+}

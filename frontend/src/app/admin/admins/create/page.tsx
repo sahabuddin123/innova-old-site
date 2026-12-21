@@ -1,0 +1,116 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import AdminShell from "@/components/admin/AdminShell";
+import { apiFetch } from "@/lib/api";
+import { FaIcon } from "@/components/admin/FaIcon";
+
+interface RoleItem {
+  id: number;
+  name: string;
+}
+
+export default function AdminsCreatePage() {
+  const router = useRouter();
+  const [roles, setRoles] = useState<RoleItem[]>([]);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [selectedRoles, setSelectedRoles] = useState<string[]>([]);
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    apiFetch<RoleItem[]>("/admin/roles?per_page=100", { authRole: "admin" })
+      .then((res) => setRoles(Array.isArray(res.data) ? res.data : []))
+      .catch(() => {});
+  }, []);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError("");
+    if (password !== confirmPassword) {
+      setError("Password and Confirm Password do not match.");
+      return;
+    }
+    setSaving(true);
+    try {
+      await apiFetch("/admin/admins", {
+        method: "POST",
+        body: { name, email, password, roles: selectedRoles },
+        authRole: "admin",
+      });
+      router.push("/admin/admins");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to create admin.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <AdminShell activeKey="admins">
+      <div className="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 className="h3 mb-0 text-gray-800">
+          <FaIcon name="users" className="me-2" />Create New User
+        </h1>
+        <Link className="btn btn-primary" href="/admin/admins">
+          Back
+        </Link>
+      </div>
+
+      {error && <div className="alert alert-danger">{error}</div>}
+
+      <div className="row">
+        <div className="col-md-8 mx-auto">
+          <div className="tile">
+            <h3 className="tile-title">Create New Admin User</h3>
+            <form onSubmit={handleSubmit}>
+              <div className="mb-3">
+                <label className="form-label fw-bold">Name:</label>
+                <input type="text" className="form-control" value={name} onChange={(e) => setName(e.target.value)} placeholder="Name" required />
+              </div>
+              <div className="mb-3">
+                <label className="form-label fw-bold">Email:</label>
+                <input type="email" className="form-control" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" required />
+              </div>
+              <div className="mb-3">
+                <label className="form-label fw-bold">Password:</label>
+                <input type="password" className="form-control" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" required />
+              </div>
+              <div className="mb-3">
+                <label className="form-label fw-bold">Confirm Password:</label>
+                <input type="password" className="form-control" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Confirm Password" required />
+              </div>
+              <div className="mb-3">
+                <label className="form-label fw-bold">Role:</label>
+                <select
+                  multiple
+                  className="form-control"
+                  style={{ minHeight: "120px" }}
+                  value={selectedRoles}
+                  onChange={(e) => setSelectedRoles(Array.from(e.target.selectedOptions, (o) => o.value))}
+                  required
+                >
+                  {roles.map((r) => (
+                    <option key={r.id} value={r.name}>
+                      {r.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="text-center">
+                <button type="submit" disabled={saving} className="btn btn-primary">
+                  {saving ? "Submitting..." : "Submit"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </AdminShell>
+  );
+}

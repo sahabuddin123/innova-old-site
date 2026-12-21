@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import CoursesClient from "@/components/CoursesClient";
+import type { RawCategory, RawCourse } from "@/components/HomeClient";
+import { apiFetch } from "@/lib/api";
+import { resolvePageMetadata } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return resolvePageMetadata("/courses", {
+  title: "IT & Computer Courses in Noakhali",
+  description:
+    "Explore practical computer courses, freelancing training, HSC ICT, and BTEB/NSDA programs at INNOVA Computers BD, Subarnachar, Noakhali."
+});
+}
+
+export default async function CoursesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string }>;
+}) {
+  const sp = await searchParams;
+  const parsedCat = sp.category && /^\d+$/.test(sp.category) ? Number(sp.category) : null;
+
+  let categories: RawCategory[] = [];
+  let courses: RawCourse[] = [];
+
+  const [catRes, courseRes] = await Promise.allSettled([
+    apiFetch<RawCategory[]>("/course-categories", { revalidate: 0 }),
+    apiFetch<RawCourse[]>("/courses?per_page=200", { revalidate: 0 }),
+  ]);
+
+  if (catRes.status === "fulfilled" && Array.isArray(catRes.value?.data)) {
+    categories = catRes.value.data;
+  }
+  if (courseRes.status === "fulfilled" && Array.isArray(courseRes.value?.data)) {
+    courses = courseRes.value.data;
+  }
+
+  return (
+    <CoursesClient
+      initialCourses={courses}
+      initialCategories={categories}
+      initialCategoryId={parsedCat}
+    />
+  );
+}

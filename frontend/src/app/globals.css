@@ -1,0 +1,635 @@
+:root,
+body {
+  --heading-font: "Hind Siliguri", serif;
+  --body-font: "Noto Sans Bengali", sans-serif;
+  font-family: "Noto Sans Bengali", sans-serif;
+}
+
+a {
+  font-family: "Hind Siliguri", sans-serif;
+}
+
+p {
+  font-family: "Noto Sans Bengali", sans-serif;
+}
+
+.brand-slider__item {
+  background: #fff;
+  height: 157px !important;
+  border-radius: 20px;
+  padding: 15px;
+  box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.06);
+  margin: 25px 12px;
+  min-width: 195px;
+  flex: 0 0 195px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.brand-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===== Innova Motion Effects (GPU-composited transform & opacity) ===== */
+@keyframes innovaFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes innovaBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes innovaModalIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes innovaPulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.innova-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.innova-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.course-item,
+.service-item,
+.product-item,
+.workflow-item,
+.brand-slider__item,
+.team-section .card,
+.gallery-card-btn {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.course-item:hover,
+.service-item:hover,
+.product-item:hover,
+.workflow-item:hover,
+.brand-slider__item:hover,
+.team-section .card:hover,
+.gallery-card-btn:hover {
+  transform: translate3d(0, -6px, 0);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.1) !important;
+}
+
+.course-item__img,
+.gallery-card-btn img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.course-item:hover .course-item__img,
+.gallery-card-btn:hover img {
+  transform: scale(1.04);
+}
+
+.play-button {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.play-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.45);
+  z-index: -1;
+  animation: innovaPulseRing 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.play-button:hover {
+  transform: translate(-50%, -50%) scale(1.1) !important;
+}
+
+.innova-lightbox-backdrop {
+  animation: innovaBackdropIn 0.22s ease-out both;
+}
+
+.innova-lightbox-panel {
+  animation: innovaModalIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.btn-main,
+.nav-pills .nav-link {
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease !important;
+}
+
+.btn-main:active,
+.nav-pills .nav-link:active {
+  transform: scale(0.97);
+}
+
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.innova-lang-btn {
+  white-space: nowrap !important;
+  line-height: 1.2 !important;
+  flex-shrink: 0;
+}
+
+.course_overviwe_text img,
+.pgc_curriculum_wrap img,
+.blog-details img {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+.course_overviwe_text table,
+.pgc_curriculum_wrap table,
+.blog-details table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 991.98px) {
+  .banner {
+    padding-top: 36px !important;
+    padding-bottom: 44px !important;
+  }
+
+  .banner-thumb__img {
+    width: 100%;
+    height: auto;
+  }
+
+  #profe_graphic_banner {
+    overflow: hidden !important;
+    padding-top: 32px !important;
+    padding-bottom: 40px !important;
+  }
+
+  .pink_shape,
+  .white_dots,
+  .yellow_shape,
+  .yellow_dots_right,
+  .yellow_dot_left {
+    display: none !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .header {
+    padding: 10px 0 !important;
+    background-color: #ffffff;
+  }
+
+  .header .logo img {
+    max-width: clamp(120px, 35vw, 152px);
+    height: auto;
+    object-fit: contain;
+  }
+
+  .header-right {
+    gap: 8px !important;
+  }
+
+  .innova-lang-switcher {
+    padding: 3px !important;
+    gap: 2px;
+  }
+
+  .innova-lang-btn {
+    font-size: 12px !important;
+    padding: 5px 9px !important;
+    min-width: 34px;
+  }
+
+  .innova-header-user {
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 1.25rem !important;
+  }
+
+  .toggle-mobileMenu {
+    width: 38px;
+    height: 38px;
+    font-size: 24px !important;
+    color: #1e293b !important;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9999px;
+  }
+
+  .py-120 {
+    padding-block: 52px !important;
+  }
+
+  .py-80 {
+    padding-block: 40px !important;
+  }
+
+  .breadcrumb.py-120 {
+    padding-block: 40px !important;
+  }
+
+  .breadcrumb__title {
+    font-size: 1.7rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .display-4 {
+    font-size: 1.8rem !important;
+  }
+
+  .banner-box.one,
+  .banner-box.two,
+  .banner-box.three {
+    display: none !important;
+  }
+
+  .buttons-wrapper {
+    gap: 12px !important;
+    margin-top: 24px !important;
+  }
+
+  .certificate-box .py-80 {
+    padding-block: 36px !important;
+  }
+
+  .certificate-box h2 {
+    font-size: 1.45rem !important;
+    margin-bottom: 20px !important;
+  }
+
+  .contact-item {
+    padding: 20px !important;
+    gap: 14px !important;
+  }
+
+  .pg_banner_text h1 {
+    font-size: 1.7rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .pg_banner_text ul {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    padding: 0 !important;
+  }
+
+  .pg_banner_text ul li {
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .pg_banner_btn {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+
+  .pg_banner_btn a {
+    flex: 1 1 140px;
+    text-align: center;
+  }
+
+  .footer .py-120 {
+    padding-block: 44px !important;
+  }
+
+  .footer-item p.my-32 {
+    margin-block: 16px !important;
+  }
+
+  .footer-item__title.mb-32 {
+    margin-bottom: 16px !important;
+  }
+
+  .bottom-footer__inner {
+    justify-content: center !important;
+    text-align: center;
+  }
+
+  .innova-wa-wrap {
+    right: 14px !important;
+    bottom: 14px !important;
+  }
+
+  .innova-wa-btn {
+    width: 52px !important;
+    height: 52px !important;
+    padding: 0 !important;
+  }
+
+  .innova-wa-label {
+    display: none !important;
+  }
+
+  .brand-box {
+    padding: 14px !important;
+  }
+
+  .brand-carousel-track {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    overflow: visible !important;
+  }
+
+  .brand-slider__item {
+    min-width: 0 !important;
+    width: 100% !important;
+    flex: unset !important;
+    height: auto !important;
+    min-height: 108px !important;
+    margin: 0 !important;
+    padding: 14px 10px !important;
+    border-radius: 14px !important;
+  }
+
+  .brand-slider__item h3 {
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+    margin-bottom: 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .innova-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .play-button::after,
+  .innova-lightbox-backdrop,
+  .innova-lightbox-panel {
+    animation: none !important;
+  }
+  .course-item:hover,
+  .service-item:hover,
+  .product-item:hover,
+  .workflow-item:hover,
+  .brand-slider__item:hover,
+  .team-section .card:hover,
+  .gallery-card-btn:hover {
+    transform: none !important;
+  }
+}
+
+/* ===== Rich Text Editor & Sanitized Public Content ===== */
+.innova-quill-wrapper .ql-toolbar.ql-snow {
+  border-color: #dee2e6;
+  border-top-left-radius: 0.375rem;
+  border-top-right-radius: 0.375rem;
+  background-color: #f8f9fc;
+  font-family: var(--body-font), sans-serif;
+}
+
+.innova-quill-wrapper .ql-container.ql-snow {
+  border-color: #dee2e6;
+  border-bottom-left-radius: 0.375rem;
+  border-bottom-right-radius: 0.375rem;
+  background-color: #fff;
+  font-family: var(--body-font), sans-serif;
+  font-size: 14px;
+}
+
+.innova-quill-wrapper .ql-editor {
+  font-family: var(--body-font), sans-serif;
+  line-height: 1.7;
+}
+
+.rich-content h1,
+.rich-content h2,
+.rich-content h3,
+.rich-content h4 {
+  font-family: var(--heading-font), serif;
+  margin-top: 1rem;
+  margin-bottom: 0.6rem;
+  font-weight: 700;
+  color: inherit;
+}
+
+.rich-content h2 {
+  font-size: 1.5rem;
+}
+
+.rich-content h3 {
+  font-size: 1.25rem;
+}
+
+.rich-content p {
+  margin-bottom: 0.75rem;
+  line-height: 1.75;
+}
+
+.rich-content ul,
+.rich-content ol {
+  padding-left: 1.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.rich-content ul {
+  list-style-type: disc;
+}
+
+.rich-content ol {
+  list-style-type: decimal;
+}
+
+.rich-content li {
+  margin-bottom: 0.35rem;
+}
+
+.rich-content a {
+  color: var(--main-600, #0d6efd);
+  text-decoration: underline;
+}
+
+.rich-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 0.5rem 0;
+}
+
+.rich-content blockquote {
+  border-left: 4px solid #cbd5e1;
+  padding-left: 1rem;
+  color: #475569;
+  margin: 0.75rem 0;
+}
+
+.rich-content .ql-align-center {
+  text-align: center;
+}
+
+.rich-content .ql-align-right {
+  text-align: right;
+}
+
+.rich-content .ql-align-justify {
+  text-align: justify;
+}
+
+.rich-content .ql-indent-1 { padding-left: 2rem; }
+.rich-content .ql-indent-2 { padding-left: 4rem; }
+.rich-content .ql-indent-3 { padding-left: 6rem; }
+.rich-content .ql-indent-4 { padding-left: 8rem; }
+
+/* P19-FIX / D5: Guarantee readable homepage hero in Public Dark Mode ONLY.
+   (Never touch admin-theme rules or Light Mode.) */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]):not(.light) .banner,
+  html:not([data-theme="light"]):not(.light) .banner.bg-main-25 {
+    background-color: #0f172a !important;
+    background-image: none !important;
+  }
+  html:not([data-theme="light"]):not(.light) .banner-content h1,
+  html:not([data-theme="light"]):not(.light) .banner-content .display2 {
+    color: #f8fafc !important;
+  }
+  html:not([data-theme="light"]):not(.light) .banner-content h1 .text-main-600 {
+    color: #60a5fa !important;
+  }
+  html:not([data-theme="light"]):not(.light) .banner-content h1 .text-main-two-600 {
+    color: #fb923c !important;
+  }
+  html:not([data-theme="light"]):not(.light) .banner-content h5,
+  html:not([data-theme="light"]):not(.light) .banner-content h5.text-main-600 {
+    color: #93c5fd !important;
+  }
+  html:not([data-theme="light"]):not(.light) .banner-content .text-neutral-500,
+  html:not([data-theme="light"]):not(.light) .banner-content .text-neutral-500 p,
+  html:not([data-theme="light"]):not(.light) .banner-content .text-neutral-500 span,
+  html:not([data-theme="light"]):not(.light) .banner-content .rich-content p {
+    color: #e2e8f0 !important;
+  }
+  html:not([data-theme="light"]):not(.light) .banner .banner-content .buttons-wrapper a.btn-outline-main,
+  html:not([data-theme="light"]):not(.light) .banner .banner-content .buttons-wrapper a.btn-outline-main * {
+    color: #93c5fd !important;
+    border-color: #60a5fa !important;
+    background-color: transparent !important;
+  }
+  html:not([data-theme="light"]):not(.light) .banner .banner-content .buttons-wrapper a.btn-outline-main:hover,
+  html:not([data-theme="light"]):not(.light) .banner .banner-content .buttons-wrapper a.btn-outline-main:hover * {
+    color: #ffffff !important;
+    background-color: #2563eb !important;
+    border-color: #2563eb !important;
+  }
+  html:not([data-theme="light"]):not(.light) .banner .banner-box {
+    background-color: #ffffff !important;
+    color: #16213a !important;
+  }
+}
+
+html[data-theme="dark"] .banner,
+html[data-theme="dark"] .banner.bg-main-25,
+html.dark .banner,
+html.dark .banner.bg-main-25 {
+  background-color: #0f172a !important;
+  background-image: none !important;
+}
+html[data-theme="dark"] .banner-content h1,
+html[data-theme="dark"] .banner-content .display2,
+html.dark .banner-content h1,
+html.dark .banner-content .display2 {
+  color: #f8fafc !important;
+}
+html[data-theme="dark"] .banner-content h1 .text-main-600,
+html.dark .banner-content h1 .text-main-600 {
+  color: #60a5fa !important;
+}
+html[data-theme="dark"] .banner-content h1 .text-main-two-600,
+html.dark .banner-content h1 .text-main-two-600 {
+  color: #fb923c !important;
+}
+html[data-theme="dark"] .banner-content h5,
+html[data-theme="dark"] .banner-content h5.text-main-600,
+html.dark .banner-content h5,
+html.dark .banner-content h5.text-main-600 {
+  color: #93c5fd !important;
+}
+html[data-theme="dark"] .banner-content .text-neutral-500,
+html[data-theme="dark"] .banner-content .text-neutral-500 p,
+html[data-theme="dark"] .banner-content .text-neutral-500 span,
+html[data-theme="dark"] .banner-content .rich-content p,
+html.dark .banner-content .text-neutral-500,
+html.dark .banner-content .text-neutral-500 p,
+html.dark .banner-content .text-neutral-500 span,
+html.dark .banner-content .rich-content p {
+  color: #e2e8f0 !important;
+}
+html[data-theme="dark"] .banner .banner-content .buttons-wrapper a.btn-outline-main,
+html[data-theme="dark"] .banner .banner-content .buttons-wrapper a.btn-outline-main *,
+html.dark .banner .banner-content .buttons-wrapper a.btn-outline-main,
+html.dark .banner .banner-content .buttons-wrapper a.btn-outline-main * {
+  color: #93c5fd !important;
+  border-color: #60a5fa !important;
+  background-color: transparent !important;
+}
+html[data-theme="dark"] .banner .banner-content .buttons-wrapper a.btn-outline-main:hover,
+html[data-theme="dark"] .banner .banner-content .buttons-wrapper a.btn-outline-main:hover *,
+html.dark .banner .banner-content .buttons-wrapper a.btn-outline-main:hover,
+html.dark .banner .banner-content .buttons-wrapper a.btn-outline-main:hover * {
+  color: #ffffff !important;
+  background-color: #2563eb !important;
+  border-color: #2563eb !important;
+}
+html[data-theme="dark"] .banner .banner-box,
+html.dark .banner .banner-box {
+  background-color: #ffffff !important;
+  color: #16213a !important;
+}

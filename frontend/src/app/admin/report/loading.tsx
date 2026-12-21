@@ -1,0 +1,1 @@
+import { ChartSkeleton, FormSkeleton } from "@/components/ui/Skeleton"; export default function Loading() { return <div className="d-flex flex-column gap-3"><FormSkeleton groups={1} fieldsPerGroup={4} /><ChartSkeleton height={240} /></div>; }

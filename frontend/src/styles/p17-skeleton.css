@@ -1,0 +1,174 @@
+/* ============================================================================
+ * P17 — Shared Skeleton Loading System (Admin Light/Dark + Student Portal)
+ * Uses existing P13/P15 design tokens only. No fake numbers/text, zero emoji.
+ * Respects prefers-reduced-motion.
+ * ============================================================================ */
+
+:root,
+html[data-admin-theme="light"] {
+  --p17-skel-base: rgba(22, 33, 58, 0.08);
+  --p17-skel-highlight: rgba(22, 33, 58, 0.14);
+  --p17-skel-card-bg: rgba(255, 255, 255, 0.72);
+  --p17-skel-border: rgba(22, 33, 58, 0.08);
+  --p17-updating-bg: rgba(46, 124, 246, 0.1);
+  --p17-updating-text: #1e6ae2;
+}
+
+html[data-admin-theme="dark"] {
+  --p17-skel-base: rgba(148, 163, 184, 0.14);
+  --p17-skel-highlight: rgba(148, 163, 184, 0.24);
+  --p17-skel-card-bg: rgba(19, 28, 48, 0.72);
+  --p17-skel-border: rgba(120, 150, 220, 0.14);
+  --p17-updating-bg: rgba(76, 147, 255, 0.18);
+  --p17-updating-text: #93c5fd;
+}
+
+.p17-skel {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--p17-skel-base);
+}
+
+.p17-skel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--p17-skel-highlight) 50%,
+    transparent 100%
+  );
+  animation: p17Shimmer 1.45s ease-in-out infinite;
+}
+
+@keyframes p17Shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Disable shimmer completely when user prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .p17-skel::after,
+  .portal-skeleton {
+    animation: none !important;
+    background: none !important;
+  }
+}
+
+/* Subtle Updating badge while keeping previous rows visible during filter/sort/page */
+.p17-updating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: var(--p17-updating-bg);
+  color: var(--p17-updating-text);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.p17-updating-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: p17Pulse 1s ease-in-out infinite;
+}
+
+@keyframes p17Pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p17-updating-dot {
+    animation: none !important;
+    opacity: 0.8;
+  }
+}
+
+/* Dim previous rows slightly during background refresh */
+.p17-table-updating {
+  opacity: 0.62;
+  transition: opacity 0.16s ease;
+  pointer-events: none;
+}
+
+/* Donut ring placeholder matching real 195px donut chart */
+.p17-donut-ring {
+  width: 156px;
+  height: 156px;
+  border-radius: 50%;
+  border: 22px solid var(--p17-skel-base);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Minimal shell skeleton for initial auth check (NO branded preloader) */
+.p17-shell-skel {
+  min-height: 100vh;
+  display: flex;
+  background: var(--p13-bg, linear-gradient(135deg, #eef1fb 0%, #f6eff7 52%, #eaf3ff 100%));
+}
+
+.p17-shell-skel-sidebar {
+  width: 248px;
+  flex-shrink: 0;
+  padding: 18px 14px;
+  border-right: 1px solid var(--p17-skel-border);
+  background: var(--p17-skel-card-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.p17-shell-skel-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.p17-shell-skel-topbar {
+  height: 68px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--p17-skel-border);
+  background: var(--p17-skel-card-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.p17-shell-skel-body {
+  padding: 18px 24px 32px;
+}
+
+@media (max-width: 991.98px) {
+  .p17-shell-skel-sidebar {
+    display: none;
+  }
+  .p17-shell-skel-topbar {
+    padding: 12px 16px;
+  }
+  .p17-shell-skel-body {
+    padding: 14px 16px 24px;
+  }
+}
+
+@media print {
+  .p17-skel,
+  .p17-updating-pill,
+  .p17-shell-skel {
+    display: none !important;
+  }
+}
