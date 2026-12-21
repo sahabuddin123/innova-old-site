@@ -11,20 +11,39 @@ class BankLoan extends Model
 
     protected $fillable = [
         'shareholder_id',
+        'branch_id',
         'bank_name',
         'loan_amount',
         'interest_rate',
+        'interest_method',
+        'is_interest_only',
         'loan_term_months',
         'loan_date',
         'maturity_date',
         'installment_count',
         'savings_amount',
         'status',
+        'settled_at',
         'remarks',
         'created_by'
     ];
 
-    protected $dates = ['deleted_at', 'loan_date', 'maturity_date'];
+    protected $casts = [
+        'shareholder_id' => 'integer',
+        'branch_id' => 'integer',
+        'loan_amount' => 'float',
+        'interest_rate' => 'float',
+        'is_interest_only' => 'boolean',
+        'loan_term_months' => 'integer',
+        'installment_count' => 'float',
+        'savings_amount' => 'float',
+        'settled_at' => 'datetime',
+    ];
+
+    public function branch()
+    {
+        return $this->belongsTo(Branch::class, 'branch_id');
+    }
 
     public function shareholder()
     {

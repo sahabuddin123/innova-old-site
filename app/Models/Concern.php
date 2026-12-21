@@ -8,4 +8,14 @@ use Illuminate\Database\Eloquent\Model;
 class Concern extends Model
 {
     use HasFactory;
+
+    protected $fillable = [
+        'title',
+        'description',
+        'icon',
+        'type',
+        'website_url',
+        'services',
+        'status',
+    ];
 }

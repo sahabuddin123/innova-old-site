@@ -23,7 +23,8 @@ class Invesments extends Model
         'recevedDate', 
         'paidremark',
         'image',
-        'isActive'
+        'isActive',
+        'linked_income_id'
     ]; 
 
     /**

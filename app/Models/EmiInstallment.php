@@ -12,6 +12,8 @@ class EmiInstallment extends Model
     protected $fillable = [
         'bank_loan_id',
         'shareholder_id',
+        'billing_month',
+        'due_date',
         'emi_amount',
         'savings_amount',
         'payment_date',
@@ -20,10 +22,36 @@ class EmiInstallment extends Model
         'received_by',
         'paid_at',
         'status',
+        'approval_status',
+        'is_auto_generated',
+        'approved_by',
+        'approved_at',
+        'rejected_reason',
+        'linked_expense_id',
         'remarks'
     ];
 
-    protected $dates = ['deleted_at', 'payment_date', 'paid_at'];
+    protected $casts = [
+        'bank_loan_id' => 'integer',
+        'shareholder_id' => 'integer',
+        'emi_amount' => 'float',
+        'savings_amount' => 'float',
+        'is_auto_generated' => 'boolean',
+        'approved_by' => 'integer',
+        'approved_at' => 'datetime',
+        'paid_at' => 'datetime',
+        'linked_expense_id' => 'integer',
+    ];
+
+    public function approvedByUser()
+    {
+        return $this->belongsTo(\App\Models\Admin::class, 'approved_by');
+    }
+
+    public function linkedExpense()
+    {
+        return $this->belongsTo(Expanse::class, 'linked_expense_id');
+    }
 
     public function bankLoan()
     {

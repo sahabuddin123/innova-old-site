@@ -19,6 +19,9 @@ Options -Indexes
     # Block hidden dotfiles
     RewriteRule (^|/)\. - [F,L]
 
+    # Block direct public access to student photos (served via signed API URLs)
+    RewriteRule ^storage/students(/|$) - [F,L,NC]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

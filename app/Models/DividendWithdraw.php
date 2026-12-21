@@ -10,8 +10,8 @@ class DividendWithdraw extends Model
 {
     use HasFactory, SoftDeletes;
     protected $fillable = [
-        'shareholder_id', 'amount', 'withdraw_date', 'method', 'receiver_name', 'branch_name', 'account_number', 'status',
-        'requested_by', 'requested_at', 'processed_by', 'processed_at', 'remarks', 'attachment', 'pay_by', 'processed_remarks'
+        'shareholder_id', 'amount', 'charge_amount', 'withdraw_date', 'method', 'receiver_name', 'branch_name', 'account_number', 'status',
+        'requested_by', 'requested_at', 'processed_by', 'processed_at', 'remarks', 'attachment', 'linked_expense_id', 'pay_by', 'processed_remarks'
     ];
 
     public function shareholder()

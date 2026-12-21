@@ -43,8 +43,24 @@ class Students extends Model
         'image',
         'admission_date',
         'IsRegister',
-        'IsActive'
+        'IsActive',
+        'id_card_approved',
+        'certificate_approved',
     ];
+
+    public function toArray(): array
+    {
+        $arr = parent::toArray();
+        $rawImage = $this->getRawOriginal('image');
+        $signedUrl = !empty($this->id) && !empty($rawImage)
+            ? \App\Services\StudentMediaService::signedStudentPhotoUrl((int) $this->id, (string) $rawImage)
+            : null;
+        if (array_key_exists('image', $arr) || $signedUrl !== null) {
+            $arr['image'] = $signedUrl;
+            $arr['photo_url'] = $signedUrl;
+        }
+        return $arr;
+    }
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */

@@ -52,32 +52,68 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Throwable $exception)
     {
+        if ($request->is('api/*') || $request->expectsJson()) {
+            if ($exception instanceof \Illuminate\Validation\ValidationException) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation failed.',
+                    'errors' => $exception->errors(),
+                ], 422);
+            }
+
+            if ($exception instanceof AuthenticationException) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Unauthenticated.',
+                ], 401);
+            }
+
+            if ($exception instanceof \Spatie\Permission\Exceptions\UnauthorizedException) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Forbidden: insufficient permissions.',
+                ], 403);
+            }
+
+            if ($exception instanceof \Illuminate\Database\Eloquent\ModelNotFoundException
+                || $exception instanceof \Symfony\Component\HttpKernel\Exception\NotFoundHttpException) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Resource not found.',
+                ], 404);
+            }
+
+            if ($exception instanceof \Illuminate\Http\Exceptions\ThrottleRequestsException) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Too many requests. Please try again later.',
+                ], 429);
+            }
+        }
+
         if ($exception instanceof \Spatie\Permission\Exceptions\UnauthorizedException) {
             return response()->json(['User have not permission for this page access.']);
         }
         return parent::render($request, $exception);
     }
 
-
-    /**
- * @param \Illuminate\Http\Request $request
- * @param AuthenticationException $exception
- * @return \Illuminate\Http\JsonResponse|\Illuminate\Http\RedirectResponse|\Symfony\Component\HttpFoundation\Response
- */
-protected function unauthenticated($request, AuthenticationException $exception)
-{
-    if ($request->expectsJson()) {
-        return response()->json(['message' => $exception->getMessage()], 401);
+    protected function unauthenticated($request, AuthenticationException $exception)
+    {
+        if ($request->is('api/*') || $request->expectsJson()) {
+            return response()->json([
+                'success' => false,
+                'message' => $exception->getMessage() ?: 'Unauthenticated.',
+            ], 401);
+        }
+        $guard = Arr::get($exception->guards(), 0);
+        switch ($guard) {
+            case 'admin':
+                $login = 'admin.login';
+                break;
+            default:
+                $login = 'login';
+                break;
+        }
+        return redirect()->guest(route($login));
     }
-    $guard = Arr::get($exception->guards(), 0);
-    switch($guard){
-        case 'admin':
-            $login = 'admin.login';
-            break;
-        default:
-            $login = 'auth.login';
-            break;
-    }
-    return redirect()->guest(route($login));
-}
 }

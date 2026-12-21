@@ -4,12 +4,14 @@ namespace App\Models;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 // use Illuminate\Database\Eloquent\Factories\HasFactory;
 class Admin extends Authenticatable
 {
-    use Notifiable;
-    use HasRoles;
+    use HasApiTokens, Notifiable, HasRoles;
+
+    protected $guard_name = 'admin';
     // use HasFactory;
     /**
      * The attributes that are mass assignable.

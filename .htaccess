@@ -14,14 +14,19 @@ Options -Indexes
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    # Pass Authorization header to PHP / mod_fcgid
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
     # Allow Let's Encrypt / ACME challenges
     RewriteRule ^\.well-known/ - [L]
 
     # Block hidden files and directories (e.g. .env, .git)
     RewriteRule (^|/)\. - [F,L]
 
-    # Block internal storage subdirectories (logs, framework, private app)
-    RewriteRule ^storage/(app|framework|logs)(/|$) - [F,L]
+    # Block internal storage subdirectories (logs, framework, private app) and direct student photos
+    RewriteRule ^storage/(app|framework|logs|students)(/|$) - [F,L,NC]
+    RewriteRule ^public/storage/students(/|$) - [F,L,NC]
 
     # Serve public assets cleanly when DocumentRoot is project root
     RewriteCond %{REQUEST_URI} !/public/

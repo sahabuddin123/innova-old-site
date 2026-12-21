@@ -17,15 +17,27 @@ class Shareholder extends Model
      * @var array
      */
     protected $fillable = [
-        'name', 
-        'designation', 
-        'email', 
-        'phone', 
-        'address', 
-        'shareType', 
-        'image', 
-        'nid', 
-        'isActive'
+        'name',
+        'designation',
+        'email',
+        'phone',
+        'address',
+        'dob',
+        'gender',
+        'bank_name',
+        'bank_account_name',
+        'bank_account_number',
+        'bank_branch',
+        'bank_routing_number',
+        'nominee_name',
+        'nominee_relation',
+        'nominee_phone',
+        'nominee_photo',
+        'shareType',
+        'image',
+        'nid',
+        'nid_back',
+        'isActive',
     ];
 
     /**

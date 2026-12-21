@@ -37,9 +37,17 @@ class RouteServiceProvider extends ServiceProvider
     {
         $this->mapApiRoutes();
 
-        $this->mapWebRoutes();
+        $this->mapIclockRoutes();
 
-        //
+        $this->mapWebRoutes();
+    }
+
+    /**
+     * Stateless ZKTeco ADMS / iClock HTTP Push routes (no CSRF / session overhead).
+     */
+    protected function mapIclockRoutes()
+    {
+        Route::group([], base_path('routes/iclock.php'));
     }
 
     /**

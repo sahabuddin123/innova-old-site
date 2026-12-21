@@ -6,61 +6,146 @@ use App\Http\Controllers\Controller;
 use App\Util\BkashCredential;
 use Illuminate\Http\Request;
 use Session;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use App\Models\FeesTransections;
+use App\Models\Setting;
 use Carbon\Carbon;
 class BkashController extends Controller
 {
     private $base_url;
 
+    private function settingValue(string $key, ?string $envKey = null, string $default = ''): string
+    {
+        try {
+            $val = Setting::where('key', $key)->value('value');
+            if ($val !== null && trim((string) $val) !== '') {
+                return trim((string) $val);
+            }
+        } catch (\Throwable $e) {
+            // fallback to env
+        }
+        if ($envKey) {
+            $envVal = env($envKey);
+            if ($envVal !== null && trim((string) $envVal) !== '') {
+                return trim((string) $envVal);
+            }
+        }
+        return $default;
+    }
+
+    public function getMode(): string
+    {
+        $m = strtolower($this->settingValue('bkash_mode', 'BKASH_MODE', 'live'));
+        return $m === 'sandbox' ? 'sandbox' : 'live';
+    }
+
+    public function getBaseUrl(): string
+    {
+        return $this->getMode() === 'sandbox'
+            ? 'https://checkout.sandbox.bka.sh/v1.2.0-beta'
+            : 'https://checkout.pay.bka.sh/v1.2.0-beta';
+    }
+
+    public function isEnabled(): bool
+    {
+        try {
+            $raw = Setting::where('key', 'bkash_enabled')->value('value');
+            if ($raw !== null) {
+                return ((string) $raw) === '1';
+            }
+        } catch (\Throwable $e) {
+            // fallback
+        }
+        return $this->hasCredentials();
+    }
+
+    public function hasCredentials(): bool
+    {
+        return $this->settingValue('bkash_app_key', 'BKASH_CHECKOUT_APP_KEY') !== ''
+            && $this->settingValue('bkash_app_secret', 'BKASH_CHECKOUT_APP_SECRET') !== ''
+            && $this->settingValue('bkash_username', 'BKASH_CHECKOUT_USER_NAME') !== ''
+            && $this->settingValue('bkash_password', 'BKASH_CHECKOUT_PASSWORD') !== '';
+    }
+
+    public function isConfigured(): bool
+    {
+        return $this->isEnabled() && $this->hasCredentials();
+    }
+
     public function __construct()
     {
-        // Sandbox Base URL
-        //   $this->base_url = 'https://checkout.sandbox.bka.sh/v1.2.0-beta';
-
-        // Live Base URL
-        $this->base_url = 'https://checkout.pay.bka.sh/v1.2.0-beta'; 
+        $this->base_url = $this->getBaseUrl();
     }
 
     public function authHeaders(){
         return array(
             'Content-Type:application/json',
             'Authorization:' .Session::get('bkash_token'),
-            'X-APP-Key:'.env('BKASH_CHECKOUT_APP_KEY')
+            'X-APP-Key:'.$this->settingValue('bkash_app_key', 'BKASH_CHECKOUT_APP_KEY')
         );
     }
          
     public function curlWithBody($url, $header, $method, $body_data_json)
     {
-        $curl = curl_init($this->base_url . $url);
-        curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
-        curl_setopt($curl, CURLOPT_CUSTOMREQUEST, $method);
-        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($curl, CURLOPT_POSTFIELDS, $body_data_json);
-        curl_setopt($curl, CURLOPT_FOLLOWLOCATION, false);
-        curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, true);
-        curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 2);
-        curl_setopt($curl, CURLOPT_TIMEOUT, 30);
-        curl_setopt($curl, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
-        $response = curl_exec($curl);
-        curl_close($curl);
-        return $response;
+        if (function_exists('curl_init')) {
+            $curl = curl_init($this->base_url . $url);
+            curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
+            curl_setopt($curl, CURLOPT_CUSTOMREQUEST, $method);
+            curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($curl, CURLOPT_POSTFIELDS, $body_data_json);
+            curl_setopt($curl, CURLOPT_FOLLOWLOCATION, false);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, true);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 2);
+            curl_setopt($curl, CURLOPT_TIMEOUT, 30);
+            curl_setopt($curl, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
+            $response = curl_exec($curl);
+            curl_close($curl);
+            return $response;
+        }
+
+        $headersAssoc = [];
+        foreach ((array) $header as $line) {
+            if (strpos($line, ':') !== false) {
+                [$k, $v] = explode(':', $line, 2);
+                $headersAssoc[trim($k)] = trim($v);
+            }
+        }
+        $res = Http::withHeaders($headersAssoc)
+            ->withBody((string) $body_data_json, 'application/json')
+            ->timeout(30)
+            ->send($method, $this->base_url . $url);
+        return $res->body();
     }
 
     public function curlWithoutBody($url, $header, $method)
     {
-        $curl = curl_init($this->base_url . $url);
-        curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
-        curl_setopt($curl, CURLOPT_CUSTOMREQUEST, $method);
-        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($curl, CURLOPT_FOLLOWLOCATION, false);
-        curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, true);
-        curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 2);
-        curl_setopt($curl, CURLOPT_TIMEOUT, 30);
-        $response = curl_exec($curl);
-        curl_close($curl);
-        return $response;
+        if (function_exists('curl_init')) {
+            $curl = curl_init($this->base_url . $url);
+            curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
+            curl_setopt($curl, CURLOPT_CUSTOMREQUEST, $method);
+            curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($curl, CURLOPT_FOLLOWLOCATION, false);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, true);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 2);
+            curl_setopt($curl, CURLOPT_TIMEOUT, 30);
+            $response = curl_exec($curl);
+            curl_close($curl);
+            return $response;
+        }
+
+        $headersAssoc = [];
+        foreach ((array) $header as $line) {
+            if (strpos($line, ':') !== false) {
+                [$k, $v] = explode(':', $line, 2);
+                $headersAssoc[trim($k)] = trim($v);
+            }
+        }
+        $res = Http::withHeaders($headersAssoc)
+            ->timeout(30)
+            ->send($method, $this->base_url . $url);
+        return $res->body();
     }
 
     public function storeLog($url, $header, $body_data, $response)
@@ -82,22 +167,31 @@ class BkashController extends Controller
 
     public function grant()
     {
+        $this->base_url = $this->getBaseUrl();
         $header = array(
                 'Content-Type:application/json',
-                'username:'.env('BKASH_CHECKOUT_USER_NAME'),
-                'password:'.env('BKASH_CHECKOUT_PASSWORD')
+                'username:'.$this->settingValue('bkash_username', 'BKASH_CHECKOUT_USER_NAME'),
+                'password:'.$this->settingValue('bkash_password', 'BKASH_CHECKOUT_PASSWORD')
                 );
         $header_data_json=json_encode($header);
 
-        $body_data = array('app_key'=> env('BKASH_CHECKOUT_APP_KEY'), 'app_secret'=>env('BKASH_CHECKOUT_APP_SECRET'));
+        $body_data = array(
+            'app_key'=> $this->settingValue('bkash_app_key', 'BKASH_CHECKOUT_APP_KEY'),
+            'app_secret'=> $this->settingValue('bkash_app_secret', 'BKASH_CHECKOUT_APP_SECRET')
+        );
         $body_data_json=json_encode($body_data);
         
         $response = $this->curlWithBody('/checkout/token/grant',$header,'POST',$body_data_json);
 
+        $decoded = json_decode((string) $response);
+        if (!$decoded || empty($decoded->id_token)) {
+            $msg = is_object($decoded) && !empty($decoded->statusMessage)
+                ? $decoded->statusMessage
+                : 'Failed to connect to bKash gateway. Check BKASH_CHECKOUT_* credentials.';
+            throw new \RuntimeException($msg);
+        }
 
-        $token = json_decode($response)->id_token;
-
-        return $token;
+        return $decoded->id_token;
     }
 
     public function pay(Request $request)

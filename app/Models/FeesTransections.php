@@ -18,17 +18,34 @@ class FeesTransections extends Model
     protected $fillable = [
         // 'user_id',
         'student_id',
+        'enrollment_id',
+        'branch_id',
         'paidamount',
         'paymentType',
         'paiddate',
         'paidremark'
     ];
+
+    public function branch()
+    {
+        return $this->belongsTo(Branch::class, 'branch_id', 'id');
+    }
+
+    public function linkedIncome()
+    {
+        return $this->hasOne(Income::class, 'linked_fee_id', 'id');
+    }
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
     public function StudentInfo()
     {
         return $this->hasMany(Students::class, 'id');
+    }
+
+    public function student()
+    {
+        return $this->belongsTo(Students::class, 'student_id', 'id');
     }
     /**
      * @return Php Date function

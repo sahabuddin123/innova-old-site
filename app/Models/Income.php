@@ -17,6 +17,7 @@ class Income extends Model
      */
     protected $fillable = [
         'user_id',
+        'linked_fee_id',
         'branch_id',
         'categoris_id',
         'bookNO',
@@ -26,12 +27,18 @@ class Income extends Model
         'seller',
         'recever',
         'description',
+        'manual_override_reason',
         'amount',
         'createDate',
         'IsActive',
         'image',
         'deleted_at'
     ];
+
+    public function linkedFee()
+    {
+        return $this->belongsTo(FeesTransections::class, 'linked_fee_id', 'id');
+    }
 
     /**
      * @var string

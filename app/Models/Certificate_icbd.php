@@ -24,8 +24,6 @@ class Certificate_icbd extends Model
         'certificate_receiver',
         'delivery_date',
         'is_active',
-        'cimage',
-        'dimage',
     ];
 
     protected $dates = [
@@ -46,7 +44,7 @@ class Certificate_icbd extends Model
 
     public function batch()
     {
-        return $this->belongsTo(Branch::class, 'batch_id');
+        return $this->belongsTo(Batchs::class, 'batch_id');
     }
 
     public function course()
@@ -64,19 +62,25 @@ class Certificate_icbd extends Model
         parent::boot();
 
         static::creating(function ($model) {
-            // Get last certificate
-            $last = Certificate_icbd::orderBy('id', 'desc')->first();
-
-            if ($last) {
-                // Extract numeric part from certificate_no (ICBD0001 -> 1)
-                $lastNumber = (int) preg_replace('/[^0-9]/', '', $last->certificate_no);
-                $nextNumber = $lastNumber + 1;
-            } else {
-                $nextNumber = 1;
+            if (!empty($model->certificate_no)) {
+                return;
             }
 
-            // Format new certificate_no => ICBD0001, ICBD0002, ...
-            $model->certificate_no = 'ICBD' . str_pad($nextNumber, 4, '0', STR_PAD_LEFT);
+            // Compute max numeric suffix across ALL rows (including soft-deleted) to avoid UNIQUE collisions
+            $existingNos = Certificate_icbd::withTrashed()
+                ->whereNotNull('certificate_no')
+                ->pluck('certificate_no');
+
+            $maxNumber = 0;
+            foreach ($existingNos as $no) {
+                $num = (int) preg_replace('/[^0-9]/', '', (string) $no);
+                if ($num > $maxNumber) {
+                    $maxNumber = $num;
+                }
+            }
+
+            $nextNumber = $maxNumber + 1;
+            $model->certificate_no = 'ICBD' . str_pad((string) $nextNumber, 4, '0', STR_PAD_LEFT);
         });
     }
 }

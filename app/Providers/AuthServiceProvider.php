@@ -25,6 +25,11 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        //
+        Gate::before(function ($user, $ability) {
+            if ($user instanceof \App\Models\Admin && $user->hasRole(\App\Support\AdminPermissionRegistry::SUPER_ADMIN_ROLE, \App\Support\AdminPermissionRegistry::GUARD)) {
+                return true;
+            }
+            return null;
+        });
     }
 }
