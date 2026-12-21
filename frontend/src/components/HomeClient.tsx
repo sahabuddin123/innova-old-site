@@ -868,7 +868,7 @@ export default function HomeClient({ data }: { data: RawHomePayload }) {
                   </div>
                   <div className="row gy-4">
                     <div className="col-sm-6">
-                      <img src="/frontend/v2/assets/images/thumbs/about-img1.jpg" alt="" className="rounded-12 w-100" />
+                      <img src="/frontend/v2/assets/images/thumbs/about-img1.jpg" alt="INNOVA Computers BD computer lab training session in Noakhali" className="rounded-12 w-100" />
                     </div>
                     <div className="col-sm-6">
                       <div className="flex-align gap-24 mb-24">
@@ -885,7 +885,7 @@ export default function HomeClient({ data }: { data: RawHomePayload }) {
                           </span>
                         </div>
                       </div>
-                      <img src="/frontend/v2/assets/images/thumbs/about-img2.jpg" alt="" className="rounded-12 w-100" />
+                      <img src="/frontend/v2/assets/images/thumbs/about-img2.jpg" alt="Students practicing practical IT skills at INNOVA Computers BD" className="rounded-12 w-100" />
                     </div>
                   </div>
                 </div>
@@ -938,12 +938,12 @@ export default function HomeClient({ data }: { data: RawHomePayload }) {
                     <div className="flex-align gap-20">
                       <img
                         src="/frontend/v2/assets/images/thumbs/ceo-img.png"
-                        alt=""
+                        alt="Executive Director, INNOVA Computers BD"
                         className="w-52 h-52 rounded-circle object-fit-cover flex-shrink-0"
                       />
                       <div className="flex-grow-1">
                         <span className="mb-4 d-block">
-                          <img src="/frontend/v2/assets/images/thumbs/signature.png" alt="" />
+                          <img src="/frontend/v2/assets/images/thumbs/signature.png" alt="Executive Director signature" />
                         </span>
                         <span className="text-sm d-block">
                           {locale === "en"

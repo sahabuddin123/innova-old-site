@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return resolvePageMetadata("/seminars", {
   title: "Free IT & Freelancing Seminars",
   description:
-    "Join free IT training and freelancing career seminars at INNOVA Computers BD in Charbata and Khaserhat, Subarnachar, Noakhali."
+    "Join free IT training, NSDA career awareness, and freelancing seminars at INNOVA Computers BD in Charbata and Khaserhat, Subarnachar, Noakhali."
 });
 }
 

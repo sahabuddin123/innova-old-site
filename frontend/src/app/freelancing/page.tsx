@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return resolvePageMetadata("/freelancing", {
   title: "Freelancing Courses in Noakhali",
   description:
-    "Learn practical freelancing skills in Graphic Design, Web Development, and Digital Marketing at INNOVA Computers BD, Subarnachar, Noakhali."
+    "Learn practical freelancing skills in Graphic Design, Web Development, and Digital Marketing with hands-on mentoring at INNOVA Computers BD, Noakhali."
 });
 }
 

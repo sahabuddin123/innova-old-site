@@ -130,6 +130,13 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      { source: "/seminors", destination: "/seminars", permanent: true },
+      { source: "/seminorsreg/:id", destination: "/seminars/:id/register", permanent: true },
+      { source: "/frelanching", destination: "/freelancing", permanent: true },
+    ];
+  },
   async rewrites() {
     // In production, Nginx routes /iclock/* directly to Laravel PHP-FPM before Next.js.
     // Only proxy via Next.js in local dev or when NEXT_PUBLIC_BACKEND_URL is explicitly set.

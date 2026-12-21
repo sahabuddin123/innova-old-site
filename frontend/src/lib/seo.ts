@@ -55,6 +55,26 @@ export function formatSeoTitle(topic: string, includeBrand = true): string {
   const suffix = ` | ${SITE_NAME}`;
   if ((clean + suffix).length <= 60) return clean + suffix;
   const maxTopic = Math.max(12, 60 - suffix.length);
+
+  // Preserve NSDA/competency level suffixes like "(Level-3)" or "(Level-4)" instead of truncating them away
+  const levelMatch = clean.match(/(\(Level-\d+\))\s*$/i);
+  if (levelMatch) {
+    const levelTag = ` ${levelMatch[1]}`;
+    const base = clean.slice(0, levelMatch.index).trim()
+      .replace(/\bWeb Design (?:and|&) Development for Freelancers?\b/i, "Web Design & Dev")
+      .replace(/\bGraphic Design for Freelancing\b/i, "Graphic Design")
+      .replace(/\bDigital Marketing for Freelancing\b/i, "Digital Marketing")
+      .replace(/\bCCTV Camera Installation and Maintenance\b/i, "CCTV Installation")
+      .replace(/\bfor Freelancers?\b|\bfor Freelancing\b/gi, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    if ((base + levelTag).length <= maxTopic) {
+      return `${base}${levelTag}${suffix}`;
+    }
+    const maxBase = Math.max(8, maxTopic - levelTag.length);
+    return `${truncateText(base, maxBase)}${levelTag}${suffix}`;
+  }
+
   return truncateText(clean, maxTopic) + suffix;
 }
 

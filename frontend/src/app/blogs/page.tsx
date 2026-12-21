@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return resolvePageMetadata("/blogs", {
   title: "Blog — IT & Career Guides",
   description:
-    "Read Bangla and English guides on web design, graphic design, freelancing, and IT career tips from INNOVA Computers BD, Noakhali."
+    "Read Bangla and English guides on web design, graphic design, digital marketing, freelancing, and IT career skills from INNOVA Computers BD, Noakhali."
 });
 }
 

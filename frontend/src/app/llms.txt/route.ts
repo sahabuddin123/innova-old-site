@@ -19,11 +19,16 @@ export async function GET() {
     courses = [];
   }
 
-  const courseLines = courses.map((c) => {
+  const isNsdaLevel = (c: SeoManifestItem) => /\(Level-\d+\)/i.test(c.title || "");
+  const formatCourseLine = (c: SeoManifestItem) => {
     const feeTxt = c.fee && c.fee > 0 ? `Fee: ৳${c.fee}` : "Fee: Contact Office";
     const durTxt = c.duration ? `, Duration: ${c.duration} months` : "";
     return `- [${c.title || `Course #${c.id}`}](${SITE_URL}/course-details/${c.id}) (${feeTxt}${durTxt})`;
-  });
+  };
+  const nsdaCourses = courses.filter(isNsdaLevel);
+  const otherCourses = courses.filter((c) => !isNsdaLevel(c));
+  const nsdaLines = nsdaCourses.map(formatCourseLine);
+  const otherLines = otherCourses.map(formatCourseLine);
 
   const body = [
     `# ${INSTITUTE_NAP.name}`,
@@ -52,8 +57,11 @@ export async function GET() {
     `- [Sitemap](${SITE_URL}/sitemap.xml)`,
     `- [Full Knowledge Feed](${SITE_URL}/llms-full.txt)`,
     "",
-    `## Active Courses (${courses.length})`,
-    ...(courseLines.length > 0 ? courseLines : [`- Visit ${SITE_URL}/courses for current offerings.`]),
+    ...(nsdaLines.length > 0
+      ? [`## Featured NSDA Level Courses (${nsdaLines.length})`, ...nsdaLines, ""]
+      : []),
+    `## ${nsdaLines.length > 0 ? "Other Active Courses" : "Active Courses"} (${nsdaLines.length > 0 ? otherLines.length : courses.length})`,
+    ...(otherLines.length > 0 ? otherLines : [`- Visit ${SITE_URL}/courses for current offerings.`]),
     "",
     `## Languages`,
     `- Bangla (primary) and English.`,

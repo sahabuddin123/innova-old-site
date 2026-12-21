@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return resolvePageMetadata("/courses", {
   title: "IT & Computer Courses in Noakhali",
   description:
-    "Explore practical computer courses, freelancing training, HSC ICT, and BTEB/NSDA programs at INNOVA Computers BD, Subarnachar, Noakhali."
+    "Explore practical computer courses, freelancing training, HSC ICT, and BTEB/NSDA Level 2–4 programs at INNOVA Computers BD in Subarnachar, Noakhali."
 });
 }
 

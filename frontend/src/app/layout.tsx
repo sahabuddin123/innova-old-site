@@ -144,7 +144,6 @@ export async function generateMetadata(): Promise<Metadata> {
     ...(keywords.length > 0 ? { keywords } : {}),
     ...(s.seo_author?.trim() ? { authors: [{ name: s.seo_author.trim() }] } : {}),
     robots: parseRobots(s.seo_robots),
-    alternates: { canonical: `${SITE_URL}/` },
     openGraph: {
       title: ogTitle,
       description: ogDesc,
