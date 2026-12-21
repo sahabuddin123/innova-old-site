@@ -57,10 +57,12 @@ export function formatSeoTitle(topic: string, includeBrand = true): string {
   const maxTopic = Math.max(12, 60 - suffix.length);
 
   // Preserve NSDA/competency level suffixes like "(Level-3)" or "(Level-4)" instead of truncating them away
-  const levelMatch = clean.match(/(\(Level-\d+\))\s*$/i);
-  if (levelMatch) {
+  const levelMatch = clean.match(/(\(Level-\d+\))/i);
+  if (levelMatch && levelMatch.index !== undefined) {
     const levelTag = ` ${levelMatch[1]}`;
-    const base = clean.slice(0, levelMatch.index).trim()
+    const base = clean
+      .slice(0, levelMatch.index)
+      .trim()
       .replace(/\bWeb Design (?:and|&) Development for Freelancers?\b/i, "Web Design & Dev")
       .replace(/\bGraphic Design for Freelancing\b/i, "Graphic Design")
       .replace(/\bDigital Marketing for Freelancing\b/i, "Digital Marketing")
@@ -68,8 +70,9 @@ export function formatSeoTitle(topic: string, includeBrand = true): string {
       .replace(/\bfor Freelancers?\b|\bfor Freelancing\b/gi, "")
       .replace(/\s+/g, " ")
       .trim();
-    if ((base + levelTag).length <= maxTopic) {
-      return `${base}${levelTag}${suffix}`;
+    const candidate = `${base}${levelTag}`;
+    if (candidate.length <= maxTopic) {
+      return `${candidate}${suffix}`;
     }
     const maxBase = Math.max(8, maxTopic - levelTag.length);
     return `${truncateText(base, maxBase)}${levelTag}${suffix}`;
