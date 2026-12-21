@@ -11,6 +11,12 @@ Clean production-ready split extracted from the legacy Laravel monolith (`innova
 
 ## Quick Start
 
+For full production deployment on **Nginx + PHP 8.4-FPM + PM2 + SSL**, see [`deploy/DEPLOY-NGINX.md`](deploy/DEPLOY-NGINX.md):
+- `deploy/nginx/innovacomputersbd.com.conf` — single-domain Nginx config (recommended)
+- `deploy/nginx/api-subdomain.example.conf` — optional split-domain (`api.*`) config
+- `deploy/ecosystem.config.cjs` — PM2 process config for Next.js (`127.0.0.1:3000`)
+- `deploy/cron.example` — Laravel scheduler cron (`loans:generate-installments`)
+
 ### Backend (`backend/`)
 ```bash
 cd backend

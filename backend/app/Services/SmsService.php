@@ -257,7 +257,7 @@ class SmsService
 
         $brand = $this->setting('sms_brand_name', null, 'ইনোভা কম্পিউটার্স বিডি');
         $helpline = $this->setting('sms_contact_phone', null, '01844463954');
-        $loginUrl = rtrim((string) env('FRONTEND_URL', 'https://innovacomputersbd.com'), '/') . '/portal/login';
+        $loginUrl = rtrim((string) config('app.frontend_url', 'https://innovacomputersbd.com'), '/') . '/portal/login';
 
         $merged = array_merge([
             'name' => '',

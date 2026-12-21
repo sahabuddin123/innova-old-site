@@ -1,0 +1,12 @@
+# INNOVA Computers BD — Cron Schedule
+# Install as the web user (e.g. `sudo crontab -u www-data -e`):
+#
+# Runs Laravel's scheduler every minute.
+# Active scheduled task (app/Console/Kernel.php):
+#   - `loans:generate-installments` daily at 08:00 Asia/Dhaka
+
+* * * * * cd /var/www/innova-next-laravel/backend && /usr/bin/php8.4 artisan schedule:run >> /dev/null 2>&1
+
+# Note for aaPanel users:
+# Replace `/var/www/innova-next-laravel/backend` with `/www/wwwroot/innova-next-laravel/backend`
+# and `/usr/bin/php8.4` with `/www/server/php/84/bin/php`.
