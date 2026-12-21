@@ -15,14 +15,7 @@ class Authenticate extends Middleware
      */
     protected function redirectTo($request)
     {
-        if (Auth::guard('admin')) {
-            if (!$request->expectsJson()) {
-                return route('admin.login');
-            }
-        } else {
-            if (!$request->expectsJson()) {
-                return route('login');
-            }
-        }
+        // API-only backend: never redirect to removed Blade login routes (avoids 500 RouteNotFoundException).
+        return null;
     }
 }

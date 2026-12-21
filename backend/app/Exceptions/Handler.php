@@ -99,21 +99,10 @@ class Handler extends ExceptionHandler
 
     protected function unauthenticated($request, AuthenticationException $exception)
     {
-        if ($request->is('api/*') || $request->expectsJson()) {
-            return response()->json([
-                'success' => false,
-                'message' => $exception->getMessage() ?: 'Unauthenticated.',
-            ], 401);
-        }
-        $guard = Arr::get($exception->guards(), 0);
-        switch ($guard) {
-            case 'admin':
-                $login = 'admin.login';
-                break;
-            default:
-                $login = 'login';
-                break;
-        }
-        return redirect()->guest(route($login));
+        // API-only backend: always return clean 401 JSON even when Accept header is omitted.
+        return response()->json([
+            'success' => false,
+            'message' => $exception->getMessage() ?: 'Unauthenticated.',
+        ], 401);
     }
 }
