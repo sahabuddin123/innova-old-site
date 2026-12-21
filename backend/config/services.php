@@ -34,4 +34,8 @@ return [
         'secret' => env('SPARKPOST_SECRET'),
     ],
 
+    'meta' => [
+        'capi_token' => env('META_CAPI_TOKEN', ''),
+    ],
+
 ];

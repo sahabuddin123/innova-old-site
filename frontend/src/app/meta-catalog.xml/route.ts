@@ -53,6 +53,10 @@ export async function GET() {
   }
 
   const itemsXml = courses
+    .filter((course) => {
+      const baseFee = Number(course.pricing?.base_fee ?? course.coursefee ?? 0);
+      return Number.isFinite(baseFee) && baseFee > 0;
+    })
     .map((course) => {
       const id = String(course.id);
       const title = (course.name || `IT Course #${id}`).trim();

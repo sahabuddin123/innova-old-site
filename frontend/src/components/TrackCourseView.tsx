@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { trackSiteEvent } from "@/lib/analyticsEvents";
+import { formatCatalogCourseId, trackSiteEvent } from "@/lib/analyticsEvents";
 
 interface TrackCourseViewProps {
   courseId: string | number;
@@ -23,9 +23,10 @@ export default function TrackCourseView({
     if (!key || firedForRef.current === key) return;
     firedForRef.current = key;
 
+    const catalogId = formatCatalogCourseId(key);
     const timer = window.setTimeout(() => {
       trackSiteEvent("ViewContent", {
-        content_ids: [key],
+        content_ids: catalogId ? [catalogId] : [],
         content_name: courseName,
         content_type: "product",
         content_category: category || "IT Course",

@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import PageBanner from "@/components/PageBanner";
 import type { RawCourse } from "@/components/HomeClient";
 import { ApiError, apiFetch } from "@/lib/api";
-import { trackSiteEvent } from "@/lib/analyticsEvents";
+import { formatCatalogCourseId, generateEventId, trackSiteEvent } from "@/lib/analyticsEvents";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import PriceBreakdownCard from "@/components/admin/PriceBreakdownCard";
 import TurnstileWidget from "@/components/TurnstileWidget";
@@ -43,6 +43,26 @@ export default function PublicAdmissionForm({
   const [turnstileToken, setTurnstileToken] = useState("");
   const [turnstileRequired, setTurnstileRequired] = useState(false);
   const [turnstileReset, setTurnstileReset] = useState(0);
+  const formStartedRef = useRef(false);
+  const [testEventCode, setTestEventCode] = useState("");
+
+  function readCookie(name: string): string {
+    if (typeof document === "undefined") return "";
+    const match = document.cookie.match(new RegExp("(?:^|; )" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "=([^;]*)"));
+    return match ? decodeURIComponent(match[1]) : "";
+  }
+
+  function handleFormFirstFocus() {
+    if (formStartedRef.current) return;
+    formStartedRef.current = true;
+    const selectedCourse = courses.find((c) => String(c.id) === String(form.courseId));
+    const catalogId = formatCatalogCourseId(form.courseId);
+    trackSiteEvent("FormStart", {
+      form_id: "public_admission_form",
+      content_name: selectedCourse?.name || "Online Admission",
+      ...(catalogId ? { content_ids: [catalogId] } : {}),
+    });
+  }
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -52,6 +72,8 @@ export default function PublicAdmissionForm({
     const utmMedium = params.get("utm_medium") || "";
     const utmCampaign = params.get("utm_campaign") || "";
     const fbclid = params.get("fbclid") || "";
+    const tec = params.get("test_event_code") || "";
+    if (tec) setTestEventCode(tec.trim());
     if (cid || typeParam || utmSource || utmMedium || utmCampaign || fbclid) {
       setForm((prev) => ({
         ...prev,
@@ -87,18 +109,36 @@ export default function PublicAdmissionForm({
       return;
     }
     try {
-      const res = await apiFetch("/admissions", {
+      const eventId = generateEventId();
+      const fbp = readCookie("_fbp");
+      const fbc = readCookie("_fbc");
+      const res = await apiFetch<{ event_id?: string }>("/admissions", {
         method: "POST",
-        body: { ...form, cf_turnstile_response: turnstileToken },
+        body: {
+          ...form,
+          cf_turnstile_response: turnstileToken,
+          event_id: eventId,
+          event_source_url: typeof window !== "undefined" ? window.location.href : "",
+          ...(fbp ? { fbp } : {}),
+          ...(fbc ? { fbc } : {}),
+          ...(testEventCode ? { test_event_code: testEventCode } : {}),
+        },
       });
+      const sharedEventId = String(res.data?.event_id || eventId);
       const selectedCourse = courses.find((c) => String(c.id) === String(form.courseId));
-      trackSiteEvent("Lead", {
-        content_name: selectedCourse?.name || "Online Admission",
-        content_ids: form.courseId ? [String(form.courseId)] : [],
-        content_type: "product",
-        currency: "BDT",
-        ...(selectedCourse?.coursefee ? { value: Number(selectedCourse.coursefee) } : {}),
-      });
+      const catalogId = formatCatalogCourseId(form.courseId);
+      const leadValue = Number(selectedCourse?.coursefee || 0);
+      trackSiteEvent(
+        "Lead",
+        {
+          content_name: selectedCourse?.name || "Online Admission",
+          content_ids: catalogId ? [catalogId] : [],
+          content_type: "product",
+          currency: "BDT",
+          ...(leadValue > 0 ? { value: leadValue } : {}),
+        },
+        sharedEventId
+      );
       setSuccessMsg(res.message || "ভর্তি আবেদন সফলভাবে জমা হয়েছে!");
       setForm({
         username: "",
@@ -135,7 +175,7 @@ export default function PublicAdmissionForm({
               <div className="bg-main-25 border border-neutral-30 rounded-16 p-32">
                 {successMsg && <div className="alert alert-success">{successMsg}</div>}
                 {errorMsg && <div className="alert alert-danger">{errorMsg}</div>}
-                <form onSubmit={handleSubmit} className="row gy-3">
+                <form onSubmit={handleSubmit} onFocus={handleFormFirstFocus} className="row gy-3">
                   {/* Honeypot field hidden from human visitors */}
                   <div style={{ position: "absolute", left: "-9999px", width: 1, height: 1, overflow: "hidden" }} aria-hidden="true">
                     <label htmlFor="adm_pub_website">Website</label>

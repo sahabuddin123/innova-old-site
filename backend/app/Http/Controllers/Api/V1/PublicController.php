@@ -734,6 +734,11 @@ class PublicController extends Controller
             'utm_medium' => 'nullable|string|max:120',
             'utm_campaign' => 'nullable|string|max:160',
             'fbclid' => 'nullable|string|max:255',
+            'event_id' => 'nullable|string|max:100',
+            'event_source_url' => 'nullable|string|max:500',
+            'fbp' => 'nullable|string|max:120',
+            'fbc' => 'nullable|string|max:255',
+            'test_event_code' => 'nullable|string|max:40',
             'g-recaptcha-response' => 'sometimes|required|recaptcha',
         ], [
             'phone.regex' => 'সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন (01XXXXXXXXX)। (Phone must be 11 digits starting with 01.)',
@@ -792,8 +797,31 @@ class PublicController extends Controller
             'course' => $courseName,
         ]);
 
+        // P-TRACKING: Server-side Meta CAPI Lead with shared event_id dedup + ICBD-COURSE-{id}
+        $leadEventId = !empty($validated['event_id'])
+            ? trim((string) $validated['event_id'])
+            : (string) \Illuminate\Support\Str::uuid();
+        $capiResult = app(\App\Services\MetaCapiService::class)->sendLeadEvent($request, [
+            'event_id' => $leadEventId,
+            'phone' => $admission->phone,
+            'email' => $admission->email,
+            'name' => $admission->username,
+            'course_id' => (int) $admission->courseId,
+            'course_name' => $courseName,
+            'value' => (float) ($quote['final_fee'] ?? 0),
+            'fbclid' => $admission->fbclid,
+            'fbp' => $validated['fbp'] ?? null,
+            'fbc' => $validated['fbc'] ?? null,
+            'event_source_url' => $validated['event_source_url'] ?? null,
+            'test_event_code' => $validated['test_event_code'] ?? null,
+        ]);
+
         return $this->apiSuccess(
-            array_merge($admission->toArray(), ['quote' => $quote]),
+            array_merge($admission->toArray(), [
+                'quote' => $quote,
+                'event_id' => $leadEventId,
+                'capi' => $capiResult,
+            ]),
             'Congratulation! Your admission data submitted.',
             201
         );

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import PageBanner from "@/components/PageBanner";
 import type { RawCourse } from "@/components/HomeClient";
 import { apiFetch } from "@/lib/api";
-import { trackSiteEvent } from "@/lib/analyticsEvents";
+import { formatCatalogCourseId, trackSiteEvent } from "@/lib/analyticsEvents";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import TurnstileWidget from "@/components/TurnstileWidget";
 
@@ -87,7 +87,7 @@ export default function ContactClient({
       });
       trackSiteEvent("Contact", {
         content_name: "Contact Form Submission",
-        ...(form.courseId ? { content_ids: [String(form.courseId)] } : {}),
+        ...(form.courseId ? { content_ids: [formatCatalogCourseId(form.courseId)] } : {}),
       });
       setStatus({ ok: res.message || "আপনার বার্তা পাঠানো হয়েছে!" });
       setForm({ username: "", phone: "", email: "", courseId: "", msg: "", website: "" });

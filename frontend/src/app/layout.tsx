@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import Script from "next/script";
 import { Plus_Jakarta_Sans, Inter, Hind_Siliguri } from "next/font/google";
 import "./globals.css";
@@ -185,18 +185,44 @@ function sText(v?: string | null): string {
   return typeof v === "string" ? v.trim() : "";
 }
 
+function extractGtmId(raw?: string | null): string {
+  const m = String(raw || "").trim().match(/GTM-[A-Z0-9]+/i);
+  return m ? m[0].toUpperCase() : "";
+}
+
+function extractGaId(raw?: string | null): string {
+  const m = String(raw || "").trim().match(/\b(?:G|UA|AW|DC)-[A-Z0-9-]+\b/i);
+  return m ? m[0].toUpperCase() : "";
+}
+
+function extractPixelId(raw?: string | null): string {
+  const trimmed = String(raw || "").trim();
+  return /^\d{6,20}$/.test(trimmed) ? trimmed : "";
+}
+
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [cookieStore, settings, categories] = await Promise.all([
+  const [cookieStore, headerList, settings, categories] = await Promise.all([
     cookies(),
+    headers(),
     loadPublicSettings(),
     loadCourseCategories(),
   ]);
   const rawLocale = cookieStore.get("innova_locale")?.value;
   const initialLocale: Locale = rawLocale === "en" ? "en" : "bn";
+  const pathname = headerList.get("x-innova-pathname") || "/";
+  const isPrivateRoute = pathname.startsWith("/admin") || pathname.startsWith("/portal");
+
+  // Single firing path from live DB settings — zero hardcoded IDs, skipped on /admin & /portal
+  const gtmId = !isPrivateRoute ? extractGtmId(settings.google_tag_manager) : "";
+  const gaId = !isPrivateRoute ? extractGaId(settings.google_analytics) : "";
+  const pixelId =
+    !isPrivateRoute && settings.meta_events_enabled !== "0"
+      ? extractPixelId(settings.facebook_pixels)
+      : "";
 
   return (
     <html
@@ -205,11 +231,53 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        {/* 1. Google Tag Manager — as high in <head> as possible (duplicate GA4/Pixel tags stay paused inside GTM) */}
+        {gtmId && (
+          <script
+            id="innova-gtm-head"
+            dangerouslySetInnerHTML={{
+              __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',${JSON.stringify(gtmId)});`,
+            }}
+          />
+        )}
+        {/* 2. GA4 (gtag.js) — single site-code firing path */}
+        {gaId && (
+          <>
+            <script async src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`} />
+            <script
+              id="innova-ga4-head"
+              dangerouslySetInnerHTML={{
+                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(gaId)});`,
+              }}
+            />
+          </>
+        )}
+        {/* 3. Meta Pixel — single site-code firing path (shared eventID dedup with server CAPI) */}
+        {pixelId && (
+          <script
+            id="innova-meta-pixel-head"
+            dangerouslySetInnerHTML={{
+              __html: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',${JSON.stringify(pixelId)});fbq('track','PageView');`,
+            }}
+          />
+        )}
         <link rel="stylesheet" href="/frontend/v2/assets/css/bootstrap.min.css" />
         <link rel="stylesheet" href="/frontend/v2/assets/css/animate.css" />
         <link rel="stylesheet" href="/frontend/v2/assets/css/main.css" />
       </head>
       <body>
+        {/* GTM <noscript> immediately after opening <body> tag */}
+        {gtmId && (
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${encodeURIComponent(gtmId)}`}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+              title="Google Tag Manager"
+            />
+          </noscript>
+        )}
         <JsonLd
           data={[
             organizationJsonLd(
@@ -225,9 +293,7 @@ export default async function RootLayout({
           ]}
         />
         <PublicAnalyticsScripts
-          googleAnalytics={settings.google_analytics}
-          googleTagManager={settings.google_tag_manager}
-          facebookPixels={settings.facebook_pixels}
+          googleAnalytics={gaId}
           metaEventsEnabled={settings.meta_events_enabled !== "0"}
         />
         <LanguageProvider initialLocale={initialLocale}>

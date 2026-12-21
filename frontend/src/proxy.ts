@@ -20,9 +20,14 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(dest, 301);
   }
 
-  return NextResponse.next();
+  // Forward current pathname to root layout SSR so GTM/GA4/Pixel render only on public pages
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-innova-pathname", pathname);
+  return NextResponse.next({
+    request: { headers: requestHeaders },
+  });
 }
 
 export const config = {
-  matcher: ["/seminors", "/seminors/", "/seminorsreg/:id*", "/frelanching", "/frelanching/"],
+  matcher: ["/((?!_next/static|_next/image|favicon\\.ico|icon\\.png|apple-icon\\.png|frontend/|storage/|api/).*)"],
 };
