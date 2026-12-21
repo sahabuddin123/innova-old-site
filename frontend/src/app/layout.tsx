@@ -147,7 +147,6 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: ogTitle,
       description: ogDesc,
-      url: `${SITE_URL}/`,
       siteName,
       type: "website",
       locale: "bn_BD",
@@ -215,6 +214,7 @@ export default async function RootLayout({
   const initialLocale: Locale = rawLocale === "en" ? "en" : "bn";
   const pathname = headerList.get("x-innova-pathname") || "/";
   const isPrivateRoute = pathname.startsWith("/admin") || pathname.startsWith("/portal");
+  const isHomeRoute = pathname === "/";
 
   // Single firing path from live DB settings — zero hardcoded IDs, skipped on /admin & /portal
   const gtmId = !isPrivateRoute ? extractGtmId(settings.google_tag_manager) : "";
@@ -231,6 +231,13 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        {/* Canonical + og:url with exact trailing slash for homepage (matches sitemap & GSC byte-for-byte) */}
+        {isHomeRoute && (
+          <>
+            <link rel="canonical" href={`${SITE_URL}/`} />
+            <meta property="og:url" content={`${SITE_URL}/`} />
+          </>
+        )}
         {/* 1. Google Tag Manager — as high in <head> as possible (duplicate GA4/Pixel tags stay paused inside GTM) */}
         {gtmId && (
           <script

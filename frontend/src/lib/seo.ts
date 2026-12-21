@@ -217,19 +217,21 @@ export function buildPublicMetadata({
     otherMeta["ICBM"] = geo.position.trim().replace(";", ", ");
   }
 
+  const isHomeCanonical = canonical === `${SITE_URL}/`;
+
   return {
     title: { absolute: finalTitle },
     description: finalDesc,
     ...(kwList.length > 0 ? { keywords: kwList } : {}),
     ...(author?.trim() ? { authors: [{ name: author.trim() }] } : {}),
-    alternates: {
-      canonical,
-    },
+    // Homepage canonical/og:url with trailing slash are emitted directly in app/layout.tsx
+    // because Next.js 16 Metadata API strips the trailing slash via URL.origin.
+    ...(!isHomeCanonical ? { alternates: { canonical } } : {}),
     robots: robotsObj,
     openGraph: {
       title: finalOgTitle,
       description: finalOgDesc,
-      url: canonical,
+      ...(!isHomeCanonical ? { url: canonical } : {}),
       siteName: SITE_NAME,
       type,
       locale: "bn_BD",
