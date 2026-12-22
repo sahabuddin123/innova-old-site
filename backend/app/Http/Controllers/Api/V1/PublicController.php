@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Models\Accreditation;
 use App\Models\Admission;
 use App\Models\Batchs;
 use App\Models\Blog;
@@ -106,6 +107,7 @@ class PublicController extends Controller
                 'workflows' => Workflow::where('status', 1)->orderBy('step', 'asc')->orderBy('id', 'asc')->get(),
                 'clients' => Client::where('is_active', 1)->orderBy('id', 'asc')->get(),
                 'technologies' => Technology::where('is_active', 1)->orderBy('id', 'asc')->get(),
+                'accreditations' => Accreditation::where('is_active', 1)->orderBy('sort_order', 'asc')->orderBy('id', 'asc')->get(),
             ];
         });
 
@@ -187,6 +189,7 @@ class PublicController extends Controller
             'nagad_configured' => (app(\App\Services\NagadService::class)->isApiConfigured() || app(\App\Services\NagadService::class)->isManualConfigured()) ? '1' : '0',
             'currency_code' => $map['currency_code'] ?? '',
             'currency_symbol' => $map['currency_symbol'] ?? '',
+            'accreditations' => Accreditation::where('is_active', 1)->orderBy('sort_order', 'asc')->orderBy('id', 'asc')->get()->values(),
         ], 'Public settings fetched.');
     }
 
@@ -538,6 +541,16 @@ class PublicController extends Controller
     public function workflow(): JsonResponse
     {
         return $this->apiSuccess(Workflow::where('status', 1)->orderBy('step', 'asc')->orderBy('id', 'asc')->get(), 'Workflow fetched.');
+    }
+
+    public function accreditations(): JsonResponse
+    {
+        $items = Accreditation::where('is_active', 1)
+            ->orderBy('sort_order', 'asc')
+            ->orderBy('id', 'asc')
+            ->get()
+            ->values();
+        return $this->apiSuccess($items, 'Accreditations fetched.');
     }
 
     public function certificateVerify(string $slnum): JsonResponse
@@ -1226,6 +1239,7 @@ class PublicController extends Controller
             'seminars' => $seminars,
             'instructors' => $instructors,
             'stories' => $stories,
+            'accreditations' => Accreditation::where('is_active', 1)->orderBy('sort_order', 'asc')->orderBy('id', 'asc')->get()->values(),
         ], 'SEO manifest fetched.');
     }
 }

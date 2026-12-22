@@ -11,14 +11,31 @@ interface SeoManifestItem {
   duration?: string | number | null;
 }
 
+interface SeoManifestAccreditation {
+  id: number;
+  name_en?: string;
+  label_en?: string;
+  identifier?: string | null;
+  credential_type?: string | null;
+  recognized_by?: string | null;
+}
+
 export async function GET() {
   let courses: SeoManifestItem[] = [];
+  let accreditations: SeoManifestAccreditation[] = [];
   try {
-    const res = await apiFetch<{ courses?: SeoManifestItem[] }>("/seo-manifest", { revalidate: 0 });
+    const res = await apiFetch<{ courses?: SeoManifestItem[]; accreditations?: SeoManifestAccreditation[] }>("/seo-manifest", { revalidate: 0 });
     courses = Array.isArray(res.data?.courses) ? res.data.courses : [];
+    accreditations = Array.isArray(res.data?.accreditations) ? res.data.accreditations : [];
   } catch {
     courses = [];
+    accreditations = [];
   }
+  const accredLines = accreditations.map((a) => {
+    const idTxt = a.identifier ? ` (ID: ${a.identifier})` : "";
+    const recTxt = a.recognized_by ? ` — ${a.recognized_by}` : "";
+    return `- ${a.name_en || a.label_en}${idTxt}${recTxt}`;
+  });
 
   const isNsdaLevel = (c: SeoManifestItem) => /\(Level-\d+\)/i.test(c.title || "");
   const formatCourseLine = (c: SeoManifestItem) => {
@@ -44,6 +61,7 @@ export async function GET() {
     `- Website: ${SITE_URL}`,
     `- Facebook: ${INSTITUTE_NAP.facebookUrl}`,
     "",
+    ...(accredLines.length > 0 ? [`## Accreditations & Memberships`, ...accredLines, ""] : []),
     `## Key Pages`,
     `- [Home](${SITE_URL}/)`,
     `- [All Courses](${SITE_URL}/courses)`,

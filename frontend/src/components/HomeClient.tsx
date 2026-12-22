@@ -7,6 +7,7 @@ import { COURSE_THUMB_FALLBACK, formatDhakaDateParts } from "@/lib/dateFormat";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { sanitizeRichHtml } from "@/lib/sanitizeHtml";
 import CampaignCountdown from "@/components/CampaignCountdown";
+import { AccreditationsTrustBar, type AccreditationItem } from "@/components/AccreditationsSection";
 import { blogPath, coursePath, instructorPath, productPath, servicePath } from "@/lib/slug";
 
 export interface CoursePricingInfo {
@@ -76,6 +77,7 @@ export interface RawHomePayload {
   workflows?: Array<Record<string, unknown>>;
   clients?: Array<Record<string, unknown>>;
   technologies?: Array<Record<string, unknown>>;
+  accreditations?: AccreditationItem[];
   active_campaigns?: ActiveCampaignBanner[];
   server_now?: string;
   cmsAbout?: Array<Record<string, unknown>>;
@@ -441,6 +443,11 @@ export default function HomeClient({ data }: { data: RawHomePayload }) {
             </div>
           </div>
         </section>
+      )}
+
+      {/* 1b. Accreditations & Memberships Trust Bar */}
+      {(data.cmsAbout === undefined || (data.courses || []).length > 0 || hero) && (
+        <AccreditationsTrustBar items={data.accreditations} />
       )}
 
       {/* 2. Course Categories */}

@@ -42,6 +42,7 @@ import {
   parseKeywords,
   parseRobots,
   normalizePublicImageUrl,
+  type AccreditationSchemaItem,
 } from "@/lib/seo";
 
 interface LayoutPublicSettings extends PublicFooterSettings {
@@ -71,6 +72,7 @@ interface LayoutPublicSettings extends PublicFooterSettings {
   meta_events_enabled?: string | null;
   meta_catalog_id?: string | null;
   google_merchant_id?: string | null;
+  accreditations?: AccreditationSchemaItem[];
 }
 
 const DEFAULT_TITLE = "ইনোভা কম্পিউটার্স বিডি | Innova Computers BD";
@@ -294,7 +296,8 @@ export default async function RootLayout({
                 sText(settings.social_linkedin),
                 sText(settings.social_twitter),
               ],
-              settings.seo_knows_about
+              settings.seo_knows_about,
+              Array.isArray(settings.accreditations) ? settings.accreditations : []
             ),
             websiteJsonLd(),
           ]}

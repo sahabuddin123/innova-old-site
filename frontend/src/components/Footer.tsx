@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { apiFetch, assetUrl } from "@/lib/api";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { sanitizeRichHtml } from "@/lib/sanitizeHtml";
+import { AccreditationTrustStrip, FOOTER_CREDENTIAL_LINE } from "@/components/AccreditationsSection";
 
 export interface PublicFooterSettings {
   site_name?: string | null;
@@ -363,6 +364,7 @@ export default function Footer({ initialSettings }: FooterProps) {
         <div className="container">
           <div className="bottom-footer bg-main-25 border-top border-dashed border-main-100 border-0 py-32">
             <div className="container container-two">
+              <AccreditationTrustStrip text={FOOTER_CREDENTIAL_LINE} variant="footer" />
               <div className="bottom-footer__inner flex-between gap-3 flex-wrap">
                 {safeCopyrightHtml ? (
                   <div

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageBanner from "@/components/PageBanner";
 import HomeClient, { type RawHomePayload } from "@/components/HomeClient";
+import { AccreditationsAboutSection } from "@/components/AccreditationsSection";
 import { apiFetch } from "@/lib/api";
 import { resolvePageMetadata } from "@/lib/seo";
 
@@ -32,6 +33,7 @@ export default async function AboutPage() {
   return (
     <>
       <PageBanner title="আমাদের সম্পর্কে" titleEn="About Us" />
+      <AccreditationsAboutSection items={home.accreditations} />
       <HomeClient data={aboutOnlyPayload} />
     </>
   );

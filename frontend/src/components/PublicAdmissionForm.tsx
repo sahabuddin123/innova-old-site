@@ -8,6 +8,7 @@ import { formatCatalogCourseId, generateEventId, trackSiteEvent } from "@/lib/an
 import { useLanguage } from "@/i18n/LanguageProvider";
 import PriceBreakdownCard from "@/components/admin/PriceBreakdownCard";
 import TurnstileWidget from "@/components/TurnstileWidget";
+import { AccreditationTrustStrip, ADMISSION_TRUST_LINE } from "@/components/AccreditationsSection";
 
 interface PublicAdmissionFormProps {
   initialCourseId?: string;
@@ -172,6 +173,7 @@ export default function PublicAdmissionForm({
         <div className="container">
           <div className="row justify-content-center">
             <div className="col-lg-8">
+              <AccreditationTrustStrip text={ADMISSION_TRUST_LINE} />
               <div className="bg-main-25 border border-neutral-30 rounded-16 p-32">
                 {successMsg && <div className="alert alert-success">{successMsg}</div>}
                 {errorMsg && <div className="alert alert-danger">{errorMsg}</div>}

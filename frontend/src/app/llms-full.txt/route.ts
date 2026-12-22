@@ -13,6 +13,15 @@ interface ManifestItem {
   updated_at?: string | null;
 }
 
+interface AccreditationManifestItem {
+  id: number;
+  name_en?: string;
+  name_bn?: string;
+  label_en?: string;
+  identifier?: string | null;
+  recognized_by?: string | null;
+}
+
 interface ManifestPayload {
   courses?: ManifestItem[];
   blogs?: ManifestItem[];
@@ -20,6 +29,7 @@ interface ManifestPayload {
   products?: ManifestItem[];
   seminars?: ManifestItem[];
   instructors?: ManifestItem[];
+  accreditations?: AccreditationManifestItem[];
 }
 
 export async function GET() {
@@ -37,6 +47,7 @@ export async function GET() {
   const products = Array.isArray(manifest.products) ? manifest.products : [];
   const seminars = Array.isArray(manifest.seminars) ? manifest.seminars : [];
   const instructors = Array.isArray(manifest.instructors) ? manifest.instructors : [];
+  const accreditations = Array.isArray(manifest.accreditations) ? manifest.accreditations : [];
 
   // Dedupe real FAQs from faqs.json
   const seenQ = new Set<string>();
@@ -70,6 +81,17 @@ export async function GET() {
     `- **Languages:** Bangla (primary), English`,
     `- **Certification Pathways:** INNOVA Computers BD institutional completion certificate, Bangladesh Technical Education Board (BTEB), National Skills Development Authority (NSDA)`,
     "",
+    ...(accreditations.length > 0
+      ? [
+          `## Accreditations & Memberships`,
+          ...accreditations.map((a) => {
+            const idTxt = a.identifier ? ` (ID: ${a.identifier})` : "";
+            const recTxt = a.recognized_by ? ` — Recognized by ${a.recognized_by}` : "";
+            return `- **${a.name_en || a.label_en}**${idTxt}${recTxt}`;
+          }),
+          "",
+        ]
+      : []),
     `## Quick Facts (Direct Answers)`,
     `- **Where is ${INSTITUTE_NAP.name} located?** Head Office is at ${INSTITUTE_NAP.headOffice.full}; Branch Office is at ${INSTITUTE_NAP.khasherhatBranch.full}.`,
     `- **How can students enroll?** Online at ${SITE_URL}/admission or in person at either branch. Call ${INSTITUTE_NAP.phones[0]} for counseling.`,

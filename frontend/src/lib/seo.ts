@@ -332,7 +332,19 @@ export async function resolvePageMetadata(
   });
 }
 
-export function organizationJsonLd(socialUrls: string[] = [], customKnowsAbout?: string | null) {
+export interface AccreditationSchemaItem {
+  name_en: string;
+  label_en?: string | null;
+  identifier?: string | null;
+  credential_type?: string | null;
+  recognized_by?: string | null;
+}
+
+export function organizationJsonLd(
+  socialUrls: string[] = [],
+  customKnowsAbout?: string | null,
+  accreditations: AccreditationSchemaItem[] = []
+) {
   const customTopics = parseKeywords(customKnowsAbout);
   const defaultTopics = [
     "Computer Training",
@@ -353,6 +365,25 @@ export function organizationJsonLd(socialUrls: string[] = [], customKnowsAbout?:
         .filter((u) => /^https?:\/\//i.test(u))
     )
   );
+
+  const memberOf = accreditations
+    .filter((a) => a.credential_type === "membership" && a.name_en)
+    .map((a) => ({
+      "@type": "Organization",
+      name: a.name_en.trim(),
+    }));
+
+  const hasCredential = accreditations
+    .filter((a) => a.credential_type !== "membership" && a.name_en)
+    .map((a) => ({
+      "@type": "EducationalOccupationalCredential",
+      name: a.name_en.trim(),
+      ...(a.identifier && a.identifier.trim() ? { identifier: a.identifier.trim() } : {}),
+      ...(a.recognized_by && a.recognized_by.trim()
+        ? { recognizedBy: { "@type": "Organization", name: a.recognized_by.trim() } }
+        : {}),
+    }));
+
   return {
     "@context": "https://schema.org",
     "@type": ["EducationalOrganization", "LocalBusiness"],
@@ -395,6 +426,8 @@ export function organizationJsonLd(socialUrls: string[] = [], customKnowsAbout?:
     ],
     areaServed: ["Subarnachar", "Noakhali", "Charbata", "Khasherhat", "Bangladesh"],
     knowsAbout: customTopics.length > 0 ? customTopics : defaultTopics,
+    ...(memberOf.length > 0 ? { memberOf } : {}),
+    ...(hasCredential.length > 0 ? { hasCredential } : {}),
     ...(sameAs.length > 0 ? { sameAs } : {}),
   };
 }

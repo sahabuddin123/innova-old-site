@@ -42,6 +42,7 @@ use App\Http\Controllers\Api\V1\Admin\Cms\SeoPageController as AdminSeoPageContr
 use App\Http\Controllers\Api\V1\Admin\Cms\ServiceController as AdminServiceController;
 use App\Http\Controllers\Api\V1\Admin\Cms\SettingController as AdminSettingController;
 use App\Http\Controllers\Api\V1\Admin\Cms\SliderController as AdminSliderController;
+use App\Http\Controllers\Api\V1\Admin\Cms\AccreditationController as AdminAccreditationController;
 use App\Http\Controllers\Api\V1\Admin\Cms\StudentNoticeController as AdminStudentNoticeController;
 use App\Http\Controllers\Api\V1\Admin\Cms\SuccessStoryController as AdminSuccessStoryController;
 use App\Http\Controllers\Api\V1\Admin\Cms\TeamController as AdminTeamController;
@@ -151,6 +152,7 @@ Route::get('/products', [PublicController::class, 'products'])->name('api.v1.pro
 Route::get('/products/{id}', [PublicController::class, 'productShow'])->whereNumber('id')->name('api.v1.products.show');
 Route::get('/concerns', [PublicController::class, 'concerns'])->name('api.v1.concerns');
 Route::get('/workflow', [PublicController::class, 'workflow'])->name('api.v1.workflow');
+Route::get('/accreditations', [PublicController::class, 'accreditations'])->name('api.v1.accreditations');
 
 Route::get('/certificate-verify/{slnum}', [PublicController::class, 'certificateVerify'])->middleware('throttle:15,1,pub_cert_icbd')->name('api.v1.certificate.verify');
 Route::get('/sessions/{id}', [PublicController::class, 'sessions'])->whereNumber('id')->middleware('throttle:20,1,pub_sessions')->name('api.v1.sessions');
@@ -441,6 +443,7 @@ Route::prefix('admin')->group(function () {
         $permCrud('concerns', AdminConcernController::class, 'api.v1.admin.concerns', 'concern', true);
         $permCrud('workflows', AdminWorkflowController::class, 'api.v1.admin.workflows', 'workflow', true);
         $permCrud('clients', AdminClientController::class, 'api.v1.admin.clients', 'client', false);
+        $permCrud('accreditations', AdminAccreditationController::class, 'api.v1.admin.accreditations', 'cms-about', false);
         $permCrud('technologies', AdminTechnologyController::class, 'api.v1.admin.technologies', 'technology', false);
         $permCrud('teams', AdminTeamController::class, 'api.v1.admin.teams', 'team', false);
 

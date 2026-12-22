@@ -6,6 +6,7 @@ import PageBanner from "@/components/PageBanner";
 import CertificateVerifyView, { type CertificateVerifyPayload } from "@/components/CertificateVerifyView";
 import { apiFetch } from "@/lib/api";
 import { useLanguage } from "@/i18n/LanguageProvider";
+import { AccreditationTrustStrip, CERT_VERIFY_TRUST_LINE } from "@/components/AccreditationsSection";
 
 export default function CertificateVerifyClient() {
   const router = useRouter();
@@ -88,6 +89,7 @@ export default function CertificateVerifyClient() {
       <PageBanner title={dict.verify.pageTitle} />
       <section className="py-120">
         <div className="container">
+          <AccreditationTrustStrip text={CERT_VERIFY_TRUST_LINE} />
           <div className="row gy-4">
             <div className="col-lg-3 col-md-6">
               <form
