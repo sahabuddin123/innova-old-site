@@ -9,6 +9,7 @@ import { apiFetch, assetUrl } from "@/lib/api";
 import { COURSE_THUMB_FALLBACK } from "@/lib/dateFormat";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import CampaignCountdown from "@/components/CampaignCountdown";
+import { coursePath } from "@/lib/slug";
 
 interface CoursesClientProps {
   initialCourses: RawCourse[];
@@ -173,7 +174,7 @@ export default function CoursesClient({
                   <div key={item.id} className="col-lg-4 col-sm-6">
                     <div className="course-item bg-white rounded-16 p-12 h-100 box-shadow-md">
                       <div className="course-item__thumb rounded-12 overflow-hidden position-relative">
-                        <Link href={`/course-details/${item.id}`} className="w-100 h-100">
+                        <Link href={coursePath(item.id, item.name)} className="w-100 h-100">
                           <img
                             src={item.image ? assetUrl(item.image) : COURSE_THUMB_FALLBACK}
                             alt={item.name || "Course"}
@@ -205,7 +206,7 @@ export default function CoursesClient({
                       <div className="course-item__content">
                         <div>
                           <h4 className="mb-28">
-                            <Link href={`/course-details/${item.id}`} className="link text-line-2">
+                            <Link href={coursePath(item.id, item.name)} className="link text-line-2">
                               {item.name}
                             </Link>
                           </h4>
@@ -264,7 +265,7 @@ export default function CoursesClient({
                             )}
                           </div>
                           <Link
-                            href={`/course-details/${item.id}`}
+                            href={coursePath(item.id, item.name)}
                             className="flex-align gap-8 text-main-600 hover-text-decoration-underline transition-1 fw-semibold"
                           >
                             {locale === "en" ? "Course Details" : "কোর্স বিস্তারিত"}{" "}

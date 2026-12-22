@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { permanentRedirect } from "next/navigation";
 import { apiFetch, assetUrl } from "@/lib/api";
 import CourseMediaLightbox from "@/components/CourseMediaLightbox";
 import CampaignCountdown from "@/components/CampaignCountdown";
@@ -8,6 +9,7 @@ import JsonLd from "@/components/JsonLd";
 import { resolvePageMetadata, courseJsonLd, breadcrumbJsonLd, faqJsonLd, INSTITUTE_NAP } from "@/lib/seo";
 import { hasRichTextContent, sanitizeRichHtml } from "@/lib/sanitizeHtml";
 import { COURSE_THUMB_FALLBACK } from "@/lib/dateFormat";
+import { buildEntitySlug, coursePath, parseEntityId } from "@/lib/slug";
 
 export const dynamic = "force-dynamic";
 
@@ -17,8 +19,9 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
+  const numericId = parseEntityId(id);
   try {
-    const res = await apiFetch<Record<string, unknown>>(`/course-details/${id}`, { revalidate: 0 });
+    const res = await apiFetch<Record<string, unknown>>(`/course-details/${numericId}`, { revalidate: 0 });
     const d = res.data;
     const course = d && typeof d === "object" && "course" in d ? (d.course as Record<string, unknown>) : d;
     const name = String(course?.name || course?.title || "").trim();
@@ -30,7 +33,7 @@ export async function generateMetadata({
       const desc = overview
         ? `${overview.slice(0, 120)} — INNOVA Computers BD, Subarnachar, Noakhali.`
         : `Join ${name} at INNOVA Computers BD, Subarnachar, Noakhali.${fee > 0 ? ` Fee: ৳${fee}.` : ""} Practical training with career support.`;
-      return resolvePageMetadata(`/course-details/${id}`, {
+      return resolvePageMetadata(coursePath(numericId, name), {
         title: titleTopic,
         description: desc,
         image: img,
@@ -39,7 +42,7 @@ export async function generateMetadata({
   } catch {
     // ignore
   }
-  return resolvePageMetadata(`/course-details/${id}`, {
+  return resolvePageMetadata(`/course-details/${numericId}`, {
     title: "Course Details in Noakhali",
     description: "Practical IT and computer course details at INNOVA Computers BD, Subarnachar, Noakhali.",
   });
@@ -59,11 +62,12 @@ export default async function CourseDetailsV2Page({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  const numericId = parseEntityId(id);
   let course: Record<string, unknown> | null = null;
   let stories: Array<Record<string, unknown>> = [];
 
   try {
-    const res = await apiFetch<Record<string, unknown>>(`/course-details/${id}`);
+    const res = await apiFetch<Record<string, unknown>>(`/course-details/${numericId}`);
     const d = res.data;
     if (d && typeof d === "object" && "course" in d) {
       course = d.course as Record<string, unknown>;
@@ -87,6 +91,12 @@ export default async function CourseDetailsV2Page({
     );
   }
 
+  const courseName = String(course.name || course.title || "").trim();
+  const canonicalSlug = buildEntitySlug(numericId, courseName);
+  if (courseName && decodeURIComponent(id) !== canonicalSlug) {
+    permanentRedirect(coursePath(numericId, courseName));
+  }
+
   const fee = Number(course.coursefee || course.course_fee || 0);
   const onlineFee = fee - (fee * 40) / 100;
 
@@ -94,15 +104,15 @@ export default async function CourseDetailsV2Page({
     <>
       <link href="/frontend/assets/css/course.css" rel="stylesheet" />
       <TrackCourseView
-        courseId={String(course.id || id)}
-        courseName={String(course.name || course.title || "IT Course")}
+        courseId={String(course.id || numericId)}
+        courseName={courseName || "IT Course"}
         price={fee > 0 ? fee : null}
       />
       <JsonLd
         data={[
           courseJsonLd({
-            id,
-            name: String(course.name || "IT Course"),
+            id: numericId,
+            name: courseName || "IT Course",
             description: String(course.overview || course.description || `${course.name} at INNOVA Computers BD, Subarnachar, Noakhali.`),
             image: course.image ? assetUrl(String(course.image)) : null,
             price: fee > 0 ? fee : null,
@@ -111,7 +121,7 @@ export default async function CourseDetailsV2Page({
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
             { name: "Courses", path: "/courses" },
-            { name: String(course.name || "Course Details"), path: `/course-details/${id}` },
+            { name: courseName || "Course Details", path: coursePath(numericId, courseName) },
           ]),
           faqJsonLd([
             {

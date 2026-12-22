@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { apiFetch, assetUrl } from "@/lib/api";
+import { blogPath, coursePath } from "@/lib/slug";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://innovacomputersbd.com").replace(/\/+$/, "");
 export const SITE_NAME = "INNOVA Computers BD";
@@ -452,7 +453,7 @@ export function courseJsonLd({
     "@type": "Course",
     name,
     description: truncateText(description, 300),
-    url: absoluteUrl(`/course-details/${id}`),
+    url: absoluteUrl(coursePath(id, name)),
     ...(image ? { image: /^https?:\/\//i.test(image) ? image : absoluteUrl(image) } : {}),
     provider: {
       "@type": "EducationalOrganization",
@@ -513,7 +514,7 @@ export function articleJsonLd({
     "@type": "Article",
     headline,
     description: truncateText(description, 260),
-    mainEntityOfPage: absoluteUrl(`/blogs/${id}`),
+    mainEntityOfPage: absoluteUrl(blogPath(id, headline)),
     speakable: {
       "@type": "SpeakableSpecification",
       cssSelector: ["h1", "h2", ".rich-content p:first-of-type"],

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { permanentRedirect } from "next/navigation";
 import PageBanner from "@/components/PageBanner";
 import JsonLd from "@/components/JsonLd";
 import { apiFetch, assetUrl } from "@/lib/api";
 import { resolvePageMetadata, articleJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { sanitizeRichHtml } from "@/lib/sanitizeHtml";
 import { formatDhakaDateParts } from "@/lib/dateFormat";
+import { blogPath, buildEntitySlug, parseEntityId } from "@/lib/slug";
 
 export const dynamic = "force-dynamic";
 
@@ -15,8 +17,9 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
+  const numericId = parseEntityId(id);
   try {
-    const res = await apiFetch<{ blog?: Record<string, unknown> } | Record<string, unknown>>(`/blogs/${id}`, {
+    const res = await apiFetch<{ blog?: Record<string, unknown> } | Record<string, unknown>>(`/blogs/${numericId}`, {
       revalidate: 0,
     });
     const d = res.data;
@@ -28,7 +31,7 @@ export async function generateMetadata({
     const summary = String(b?.summary || b?.description || b?.details || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
     const img = b?.image ? assetUrl(String(b.image)) : undefined;
     if (heading) {
-      return resolvePageMetadata(`/blogs/${id}`, {
+      return resolvePageMetadata(blogPath(numericId, heading), {
         title: heading,
         description: summary || `${heading} — IT training tips and insights from INNOVA Computers BD, Subarnachar, Noakhali.`,
         image: img,
@@ -38,7 +41,7 @@ export async function generateMetadata({
   } catch {
     // ignore
   }
-  return resolvePageMetadata(`/blogs/${id}`, {
+  return resolvePageMetadata(`/blogs/${numericId}`, {
     title: "Blog Article",
     description: "Read IT training, freelancing, and career guidance articles from INNOVA Computers BD, Noakhali.",
     type: "article",
@@ -51,12 +54,13 @@ export default async function BlogDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  const numericId = parseEntityId(id);
   let blog: Record<string, unknown> | null = null;
   let related: Array<Record<string, unknown>> = [];
 
   try {
     const [blogRes, listRes] = await Promise.all([
-      apiFetch<{ blog?: Record<string, unknown> } | Record<string, unknown>>(`/blogs/${id}`),
+      apiFetch<{ blog?: Record<string, unknown> } | Record<string, unknown>>(`/blogs/${numericId}`),
       apiFetch<{ blogs?: Array<Record<string, unknown>> } | Array<Record<string, unknown>>>("/blogs"),
     ]);
 
@@ -65,9 +69,17 @@ export default async function BlogDetailPage({
 
     const lData = listRes.data;
     const allBlogs = Array.isArray(lData) ? lData : Array.isArray(lData?.blogs) ? lData.blogs : [];
-    related = allBlogs.filter((b) => String(b.id) !== String(id)).slice(0, 4);
+    related = allBlogs.filter((b) => String(b.id) !== String(numericId)).slice(0, 4);
   } catch {
     blog = null;
+  }
+
+  if (blog) {
+    const heading = String(blog.heading || blog.title || "").trim();
+    const canonicalSlug = buildEntitySlug(numericId, heading);
+    if (heading && decodeURIComponent(id) !== canonicalSlug) {
+      permanentRedirect(blogPath(numericId, heading));
+    }
   }
 
   const { day, month } = formatDhakaDateParts(blog?.post_date_dhaka || blog?.postDate || blog?.created_at);
@@ -78,7 +90,7 @@ export default async function BlogDetailPage({
         <JsonLd
           data={[
             articleJsonLd({
-              id,
+              id: numericId,
               headline: String(blog.heading || blog.title || "INNOVA Blog"),
               description: String(blog.summary || blog.details || blog.description || ""),
               image: blog.image ? assetUrl(String(blog.image)) : null,
@@ -88,7 +100,7 @@ export default async function BlogDetailPage({
             breadcrumbJsonLd([
               { name: "Home", path: "/" },
               { name: "Blog", path: "/blogs" },
-              { name: String(blog.heading || blog.title || "Article"), path: `/blogs/${id}` },
+              { name: String(blog.heading || blog.title || "Article"), path: blogPath(numericId, String(blog.heading || blog.title || "")) },
             ]),
           ]}
         />
@@ -163,7 +175,7 @@ export default async function BlogDetailPage({
                     return (
                       <div key={String(item.id)} className="mb-20">
                         <div className="flex-align gap-16">
-                          <Link href={`/blogs/${item.id}`} className="flex-shrink-0">
+                          <Link href={blogPath(String(item.id), String(item.heading || ""))} className="flex-shrink-0">
                             {Boolean(item.image) && (
                               <img
                                 src={assetUrl(String(item.image))}
@@ -174,7 +186,7 @@ export default async function BlogDetailPage({
                           </Link>
                           <div className="flex-grow-1">
                             <h6 className="text-xl mb-10">
-                              <Link href={`/blogs/${item.id}`} className="hover-text-main-600 text-line-2">
+                              <Link href={blogPath(String(item.id), String(item.heading || ""))} className="hover-text-main-600 text-line-2">
                                 {String(item.heading || "")}
                               </Link>
                             </h6>

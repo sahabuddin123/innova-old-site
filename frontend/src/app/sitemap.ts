@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { apiFetch } from "@/lib/api";
 import { SITE_URL } from "@/lib/seo";
+import { blogPath, coursePath, instructorPath, productPath, seminarRegPath, servicePath } from "@/lib/slug";
 
 export const dynamic = "force-dynamic";
 
@@ -79,7 +80,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const c of manifest.courses || []) {
     dynamicEntries.push({
-      url: `${SITE_URL}/course-details/${c.id}`,
+      url: `${SITE_URL}${coursePath(c.id, c.title)}`,
       lastModified: validDate(c.updated_at),
       changeFrequency: "weekly",
       priority: 0.85,
@@ -87,7 +88,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
   for (const b of manifest.blogs || []) {
     dynamicEntries.push({
-      url: `${SITE_URL}/blogs/${b.id}`,
+      url: `${SITE_URL}${blogPath(b.id, b.title)}`,
       lastModified: validDate(b.updated_at),
       changeFrequency: "monthly",
       priority: 0.7,
@@ -95,7 +96,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
   for (const s of manifest.services || []) {
     dynamicEntries.push({
-      url: `${SITE_URL}/services/${s.id}`,
+      url: `${SITE_URL}${servicePath(s.id, s.title)}`,
       lastModified: validDate(s.updated_at),
       changeFrequency: "monthly",
       priority: 0.65,
@@ -103,7 +104,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
   for (const p of manifest.products || []) {
     dynamicEntries.push({
-      url: `${SITE_URL}/products/${p.id}`,
+      url: `${SITE_URL}${productPath(p.id, p.title)}`,
       lastModified: validDate(p.updated_at),
       changeFrequency: "monthly",
       priority: 0.65,
@@ -111,7 +112,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
   for (const sem of manifest.seminars || []) {
     dynamicEntries.push({
-      url: `${SITE_URL}/seminars/${sem.id}/register`,
+      url: `${SITE_URL}${seminarRegPath(sem.id, sem.title)}`,
       lastModified: validDate(sem.updated_at),
       changeFrequency: "weekly",
       priority: 0.6,
@@ -119,7 +120,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
   for (const inst of manifest.instructors || []) {
     dynamicEntries.push({
-      url: `${SITE_URL}/instructors/${inst.id}`,
+      url: `${SITE_URL}${instructorPath(inst.id, inst.title)}`,
       lastModified: validDate(inst.updated_at),
       changeFrequency: "monthly",
       priority: 0.55,

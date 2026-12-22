@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
+import { permanentRedirect } from "next/navigation";
 import PageBanner from "@/components/PageBanner";
+import JsonLd from "@/components/JsonLd";
 import { T } from "@/components/T";
 import { apiFetch, assetUrl } from "@/lib/api";
+import { breadcrumbJsonLd, resolvePageMetadata } from "@/lib/seo";
+import { buildEntitySlug, instructorPath, parseEntityId } from "@/lib/slug";
 
 export const dynamic = "force-dynamic";
 
@@ -11,16 +15,30 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
+  const numericId = parseEntityId(id);
   try {
-    const res = await apiFetch<Record<string, unknown>>(`/instructors/${id}`, { revalidate: 0 });
+    const res = await apiFetch<Record<string, unknown>>(`/instructors/${numericId}`, { revalidate: 0 });
     const d = res.data;
     const t = d && typeof d === "object" && "instructor" in d ? (d.instructor as Record<string, unknown>) : d;
     const name = String(t?.name || "").trim();
-    if (name) return { title: name };
+    const role = String(t?.designation || t?.subject || "Trainer").trim();
+    const img = t?.image ? assetUrl(String(t.image)) : undefined;
+    if (name) {
+      return resolvePageMetadata(instructorPath(numericId, name), {
+        title: `${name} — Instructor`,
+        description: `${name} (${role}) at INNOVA Computers BD, Subarnachar, Noakhali. Practical IT, computer & freelancing mentor.`,
+        image: img,
+        type: "profile",
+      });
+    }
   } catch {
     // fallback
   }
-  return { title: "Instructor" };
+  return resolvePageMetadata(`/instructors/${numericId}`, {
+    title: "Instructor Profile",
+    description: "Meet experienced IT and freelancing trainers at INNOVA Computers BD, Subarnachar, Noakhali.",
+    type: "profile",
+  });
 }
 
 export default async function InstructorDetailPage({
@@ -29,17 +47,37 @@ export default async function InstructorDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  const numericId = parseEntityId(id);
   let teacher: Record<string, unknown> | null = null;
   try {
-    const res = await apiFetch<Record<string, unknown>>(`/instructors/${id}`);
+    const res = await apiFetch<Record<string, unknown>>(`/instructors/${numericId}`);
     const d = res.data;
     teacher = d && typeof d === "object" && "instructor" in d ? (d.instructor as Record<string, unknown>) : d;
   } catch {
     teacher = null;
   }
 
+  if (teacher) {
+    const name = String(teacher.name || "").trim();
+    const canonicalSlug = buildEntitySlug(numericId, name);
+    if (name && decodeURIComponent(id) !== canonicalSlug) {
+      permanentRedirect(instructorPath(numericId, name));
+    }
+  }
+
   return (
     <>
+      {teacher && (
+        <JsonLd
+          data={[
+            breadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Instructors", path: "/instructors" },
+              { name: String(teacher.name || "Instructor"), path: instructorPath(numericId, String(teacher.name || "")) },
+            ]),
+          ]}
+        />
+      )}
       <PageBanner title="ইনস্ট্রাকটর" titleEn="Instructor" breadcrumb={String(teacher?.name || "ইনস্ট্রাকটর")} breadcrumbEn={String(teacher?.name || "Instructor")} />
       <section className="instructor-details py-120 position-relative z-1">
         <div className="container">

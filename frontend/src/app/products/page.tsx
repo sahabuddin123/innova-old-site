@@ -5,6 +5,7 @@ import { T } from "@/components/T";
 import { apiFetch, assetUrl } from "@/lib/api";
 import { sanitizeRichHtml } from "@/lib/sanitizeHtml";
 import { resolvePageMetadata } from "@/lib/seo";
+import { productPath } from "@/lib/slug";
 
 export const dynamic = "force-dynamic";
 
@@ -61,7 +62,7 @@ export default async function ProductsPage() {
                         )}
                       </div>
                       <h3 className="mb-12">
-                        <Link href={`/products/${product.id}`} className="link text-neutral-800">
+                        <Link href={productPath(String(product.id), String(product.title || ""))} className="link text-neutral-800">
                           {String(product.title || "")}
                         </Link>
                       </h3>
@@ -90,7 +91,7 @@ export default async function ProductsPage() {
                     </div>
                     <div className="pt-16 border-top border-neutral-50 border-dashed border-0">
                       <Link
-                        href={`/products/${product.id}`}
+                        href={productPath(String(product.id), String(product.title || ""))}
                         className="flex-center gap-8 text-main-600 hover-text-decoration-underline fw-semibold"
                       >
                         <T bn="বিস্তারিত দেখুন" en="View Details" /> <i className="ph ph-arrow-right"></i>

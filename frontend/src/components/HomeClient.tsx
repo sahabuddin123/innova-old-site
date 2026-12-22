@@ -7,6 +7,7 @@ import { COURSE_THUMB_FALLBACK, formatDhakaDateParts } from "@/lib/dateFormat";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { sanitizeRichHtml } from "@/lib/sanitizeHtml";
 import CampaignCountdown from "@/components/CampaignCountdown";
+import { blogPath, coursePath, instructorPath, productPath, servicePath } from "@/lib/slug";
 
 export interface CoursePricingInfo {
   base_fee: number;
@@ -116,7 +117,7 @@ function CourseCard({
     <div className="col-lg-4 col-sm-6">
       <div className="course-item bg-white rounded-16 p-12 h-100 box-shadow-md">
         <div className="course-item__thumb rounded-12 overflow-hidden position-relative">
-          <Link href={`/course-details/${item.id}`} className="w-100 h-100">
+          <Link href={coursePath(item.id, item.name)} className="w-100 h-100">
             <img
               src={item.image ? assetUrl(item.image) : COURSE_THUMB_FALLBACK}
               alt={item.name || "Course Image"}
@@ -146,7 +147,7 @@ function CourseCard({
         <div className="course-item__content">
           <div>
             <h4 className="mb-28">
-              <Link href={`/course-details/${item.id}`} className="link text-line-2">
+              <Link href={coursePath(item.id, item.name)} className="link text-line-2">
                 {item.name}
               </Link>
             </h4>
@@ -569,7 +570,7 @@ export default function HomeClient({ data }: { data: RawHomePayload }) {
                         </span>
                       </div>
                       <h3 className="mb-16">
-                        <Link href={`/services/${s.id}`} className="link text-neutral-800">
+                        <Link href={servicePath(String(s.id), String(s.title || ""))} className="link text-neutral-800">
                           {String(s.title || s.name || "")}
                         </Link>
                       </h3>
@@ -579,7 +580,7 @@ export default function HomeClient({ data }: { data: RawHomePayload }) {
                       />
                     </div>
                     <Link
-                      href={`/services/${s.id}`}
+                      href={servicePath(String(s.id), String(s.title || ""))}
                       className="text-main-600 fw-semibold small hover-text-decoration-underline"
                     >
                       {dict.common.readMore} <i className="ph ph-arrow-right"></i>
@@ -636,7 +637,7 @@ export default function HomeClient({ data }: { data: RawHomePayload }) {
                           )}
                         </div>
                         <h3 className="mb-12">
-                          <Link href={`/products/${p.id}`} className="link text-neutral-800">
+                          <Link href={productPath(String(p.id), String(p.title || ""))} className="link text-neutral-800">
                             {String(p.name || p.title || "")}
                           </Link>
                         </h3>
@@ -662,7 +663,7 @@ export default function HomeClient({ data }: { data: RawHomePayload }) {
                         />
                       </div>
                       <Link
-                        href={`/products/${p.id}`}
+                        href={productPath(String(p.id), String(p.title || ""))}
                         className="text-main-600 fw-semibold small hover-text-decoration-underline"
                       >
                         {dict.common.readMore} <i className="ph ph-arrow-right"></i>
@@ -979,7 +980,7 @@ export default function HomeClient({ data }: { data: RawHomePayload }) {
                 <div key={String(t.id || idx)} className="col-lg-3 col-sm-6">
                   <div className="instructor-item scale-hover-item bg-white rounded-16 p-12 h-100 border border-neutral-30">
                     <div className="rounded-12 overflow-hidden position-relative bg-dark-yellow">
-                      <Link href={`/instructors/${t.id}`} className="w-100 h-100 d-flex align-items-end">
+                      <Link href={instructorPath(String(t.id), String(t.name || ""))} className="w-100 h-100 d-flex align-items-end">
                         {Boolean(t.image) && (
                           <img
                             src={assetUrl(String(t.image))}
@@ -991,7 +992,7 @@ export default function HomeClient({ data }: { data: RawHomePayload }) {
                     </div>
                     <div className="p-24 position-relative">
                       <h4 className="mb-24 pb-24 border-bottom border-neutral-50 border-dashed border-0">
-                        <Link href={`/instructors/${t.id}`} className="link text-line-2">
+                        <Link href={instructorPath(String(t.id), String(t.name || ""))} className="link text-line-2">
                           {String(t.name || "")}
                         </Link>
                       </h4>
@@ -1032,7 +1033,7 @@ export default function HomeClient({ data }: { data: RawHomePayload }) {
                       </div>
                       <div className="pt-24 border-top border-neutral-50 mt-28 border-dashed border-0">
                         <Link
-                          href={`/instructors/${t.id}`}
+                          href={instructorPath(String(t.id), String(t.name || ""))}
                           className="flex-align gap-8 text-main-600 hover-text-decoration-underline transition-1 fw-semibold"
                         >
                           {locale === "en" ? "View Profile" : "প্রোফাইল দেখুন"} <i className="ph ph-arrow-right"></i>
@@ -1333,7 +1334,7 @@ export default function HomeClient({ data }: { data: RawHomePayload }) {
                   <div key={String(b.id || idx)} className="col-lg-4 col-sm-6">
                     <div className="blog-item scale-hover-item bg-white rounded-16 p-12 h-100 border border-neutral-30">
                       <div className="rounded-12 overflow-hidden position-relative">
-                        <Link href={`/blogs/${b.id}`} className="w-100 h-100">
+                        <Link href={blogPath(String(b.id), String(b.heading || b.title || ""))} className="w-100 h-100">
                           {Boolean(b.image) && (
                             <img
                               src={assetUrl(String(b.image))}
@@ -1350,7 +1351,7 @@ export default function HomeClient({ data }: { data: RawHomePayload }) {
                           </span>
                         )}
                         <h4 className="mb-28">
-                          <Link href={`/blogs/${b.id}`} className="link text-line-2">
+                          <Link href={blogPath(String(b.id), String(b.heading || b.title || ""))} className="link text-line-2">
                             {String(b.heading || b.title || "")}
                           </Link>
                         </h4>
@@ -1374,7 +1375,7 @@ export default function HomeClient({ data }: { data: RawHomePayload }) {
                         {Boolean(b.summary) && <p className="text-neutral-500 text-line-2">{String(b.summary)}</p>}
                         <div className="pt-24 border-top border-neutral-50 mt-28 border-dashed border-0">
                           <Link
-                            href={`/blogs/${b.id}`}
+                            href={blogPath(String(b.id), String(b.heading || b.title || ""))}
                             className="flex-align gap-8 text-main-600 hover-text-decoration-underline transition-1 fw-semibold"
                           >
                             {dict.common.readMore} <i className="ph ph-arrow-right"></i>

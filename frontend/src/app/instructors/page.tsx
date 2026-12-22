@@ -4,6 +4,7 @@ import PageBanner from "@/components/PageBanner";
 import { T } from "@/components/T";
 import { apiFetch, assetUrl } from "@/lib/api";
 import { resolvePageMetadata } from "@/lib/seo";
+import { instructorPath } from "@/lib/slug";
 
 export const dynamic = "force-dynamic";
 
@@ -45,7 +46,7 @@ export default async function InstructorsPage() {
               <div key={String(item.id || idx)} className="col-lg-4 col-sm-6">
                 <div className="instructor-item scale-hover-item bg-white rounded-16 p-12 h-100 border border-neutral-30">
                   <div className="rounded-12 overflow-hidden position-relative bg-dark-yellow">
-                    <Link href={`/instructors/${item.id}`} className="w-100 h-100 d-flex align-items-end">
+                    <Link href={instructorPath(String(item.id), String(item.name || ""))} className="w-100 h-100 d-flex align-items-end">
                       {Boolean(item.image) && (
                         <img
                           src={assetUrl(String(item.image))}
@@ -66,7 +67,7 @@ export default async function InstructorsPage() {
                     </div>
                     <div>
                       <h4 className="mb-28 pb-24 border-bottom border-neutral-50 border-dashed border-0">
-                        <Link href={`/instructors/${item.id}`} className="link text-line-2">
+                        <Link href={instructorPath(String(item.id), String(item.name || ""))} className="link text-line-2">
                           {String(item.name || "")}
                         </Link>
                       </h4>
@@ -95,7 +96,7 @@ export default async function InstructorsPage() {
                     </div>
                     <div className="pt-24 border-top border-neutral-50 mt-28 border-dashed border-0">
                       <Link
-                        href={`/instructors/${item.id}`}
+                        href={instructorPath(String(item.id), String(item.name || ""))}
                         className="flex-align gap-8 text-main-600 hover-text-decoration-underline transition-1 fw-semibold"
                       >
                         প্রোফাইল দেখুন <i className="ph ph-arrow-right"></i>

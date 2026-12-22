@@ -5,6 +5,7 @@ import { T } from "@/components/T";
 import { apiFetch } from "@/lib/api";
 import { sanitizeRichHtml } from "@/lib/sanitizeHtml";
 import { resolvePageMetadata } from "@/lib/seo";
+import { servicePath } from "@/lib/slug";
 
 export const dynamic = "force-dynamic";
 
@@ -41,7 +42,7 @@ export default async function ServicesPage() {
                       </span>
                     </div>
                     <h3 className="mb-16">
-                      <Link href={`/services/${service.id}`} className="link text-neutral-800">
+                      <Link href={servicePath(String(service.id), String(service.title || ""))} className="link text-neutral-800">
                         {String(service.title || "")}
                       </Link>
                     </h3>
@@ -52,7 +53,7 @@ export default async function ServicesPage() {
                   </div>
                   <div className="pt-16 border-top border-neutral-50 border-dashed border-0">
                     <Link
-                      href={`/services/${service.id}`}
+                      href={servicePath(String(service.id), String(service.title || ""))}
                       className="flex-center gap-8 text-main-600 hover-text-decoration-underline fw-semibold"
                     >
                       <T bn="বিস্তারিত দেখুন" en="View Details" /> <i className="ph ph-arrow-right"></i>

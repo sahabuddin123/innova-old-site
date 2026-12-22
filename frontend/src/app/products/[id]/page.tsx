@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import PageBanner from "@/components/PageBanner";
+import JsonLd from "@/components/JsonLd";
 import { T } from "@/components/T";
 import { apiFetch, assetUrl } from "@/lib/api";
 import { hasRichTextContent, sanitizeRichHtml } from "@/lib/sanitizeHtml";
+import { breadcrumbJsonLd, resolvePageMetadata } from "@/lib/seo";
+import { buildEntitySlug, parseEntityId, productPath } from "@/lib/slug";
 
 export const dynamic = "force-dynamic";
 
@@ -14,14 +17,26 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
+  const numericId = parseEntityId(id);
   try {
-    const res = await apiFetch<{ title?: string | null }>(`/products/${id}`, { revalidate: 0 });
+    const res = await apiFetch<{ title?: string | null; description?: string | null; image?: string | null }>(`/products/${numericId}`, { revalidate: 0 });
     const title = String(res.data?.title || "").trim();
-    if (title) return { title };
+    const desc = String(res.data?.description || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    const img = res.data?.image ? assetUrl(String(res.data.image)) : undefined;
+    if (title) {
+      return resolvePageMetadata(productPath(numericId, title), {
+        title,
+        description: desc || `${title} — software & digital solution by INNOVA Computers BD, Subarnachar, Noakhali.`,
+        image: img,
+      });
+    }
   } catch {
     // fallback
   }
-  return { title: "Product Details" };
+  return resolvePageMetadata(`/products/${numericId}`, {
+    title: "Product Details",
+    description: "Software solutions and digital products by INNOVA Computers BD, Subarnachar, Noakhali.",
+  });
 }
 
 interface ProductDetail {
@@ -44,9 +59,10 @@ function parsePrice(val: unknown): number | null {
 
 export default async function ProductDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  const numericId = parseEntityId(id);
   let product: ProductDetail | null = null;
   try {
-    const res = await apiFetch<ProductDetail>(`/products/${id}`);
+    const res = await apiFetch<ProductDetail>(`/products/${numericId}`);
     product = res.data || null;
   } catch {
     product = null;
@@ -54,6 +70,12 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
   if (!product) {
     notFound();
+  }
+
+  const title = String(product.title || "").trim();
+  const canonicalSlug = buildEntitySlug(numericId, title);
+  if (title && decodeURIComponent(id) !== canonicalSlug) {
+    permanentRedirect(productPath(numericId, title));
   }
 
   const price = parsePrice(product.price);
@@ -67,6 +89,15 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Products", path: "/products" },
+            { name: title || "Product Details", path: productPath(numericId, title) },
+          ]),
+        ]}
+      />
       <PageBanner title={product.title || "পণ্য বিবরণ"} titleEn={product.title || "Product Detail"} />
       <section className="py-120 bg-white">
         <div className="container">

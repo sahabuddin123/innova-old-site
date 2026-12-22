@@ -1,5 +1,6 @@
 import { apiFetch } from "@/lib/api";
 import { INSTITUTE_NAP, SITE_URL } from "@/lib/seo";
+import { coursePath } from "@/lib/slug";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +24,7 @@ export async function GET() {
   const formatCourseLine = (c: SeoManifestItem) => {
     const feeTxt = c.fee && c.fee > 0 ? `Fee: ৳${c.fee}` : "Fee: Contact Office";
     const durTxt = c.duration ? `, Duration: ${c.duration} months` : "";
-    return `- [${c.title || `Course #${c.id}`}](${SITE_URL}/course-details/${c.id}) (${feeTxt}${durTxt})`;
+    return `- [${c.title || `Course #${c.id}`}](${SITE_URL}${coursePath(c.id, c.title)}) (${feeTxt}${durTxt})`;
   };
   const nsdaCourses = courses.filter(isNsdaLevel);
   const otherCourses = courses.filter((c) => !isNsdaLevel(c));

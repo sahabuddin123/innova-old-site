@@ -6,6 +6,7 @@ import PageBanner from "@/components/PageBanner";
 import { apiFetch, assetUrl } from "@/lib/api";
 import { formatDhakaDateParts } from "@/lib/dateFormat";
 import { useLanguage } from "@/i18n/LanguageProvider";
+import { blogPath } from "@/lib/slug";
 
 interface BlogsClientProps {
   initialBlogs: Array<Record<string, unknown>>;
@@ -126,7 +127,7 @@ export default function BlogsClient({ initialBlogs, initialQuery = "" }: BlogsCl
                   <div key={String(blog.id || idx)} className="col-lg-4 col-sm-6">
                     <div className="scale-hover-item bg-main-25 rounded-16 p-12 h-100 border border-neutral-30">
                       <div className="course-item__thumb rounded-12 overflow-hidden position-relative">
-                        <Link href={`/blogs/${blog.id}`} className="w-100 h-100">
+                        <Link href={blogPath(String(blog.id), String(blog.heading || blog.title || ""))} className="w-100 h-100">
                           <img
                             src={assetUrl(String(blog.image || ""))}
                             alt={String(blog.heading || "")}
@@ -140,7 +141,7 @@ export default function BlogsClient({ initialBlogs, initialQuery = "" }: BlogsCl
                       </div>
                       <div className="pt-32 pb-24 px-16 position-relative">
                         <h4 className="mb-28">
-                          <Link href={`/blogs/${blog.id}`} className="link text-line-2">
+                          <Link href={blogPath(String(blog.id), String(blog.heading || blog.title || ""))} className="link text-line-2">
                             {String(blog.heading || blog.title || "")}
                           </Link>
                         </h4>
@@ -160,7 +161,7 @@ export default function BlogsClient({ initialBlogs, initialQuery = "" }: BlogsCl
                         </div>
                         <div className="flex-between gap-8 pt-24 border-top border-neutral-50 mt-28 border-dashed border-0">
                           <Link
-                            href={`/blogs/${blog.id}`}
+                            href={blogPath(String(blog.id), String(blog.heading || blog.title || ""))}
                             className="flex-align gap-8 text-main-600 hover-text-decoration-underline transition-1 fw-semibold"
                           >
                             {dict.common.readMore} <i className="ph ph-arrow-right"></i>

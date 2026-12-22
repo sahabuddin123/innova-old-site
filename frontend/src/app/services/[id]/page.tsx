@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import PageBanner from "@/components/PageBanner";
+import JsonLd from "@/components/JsonLd";
 import { T } from "@/components/T";
 import { apiFetch } from "@/lib/api";
 import { sanitizeRichHtml } from "@/lib/sanitizeHtml";
+import { breadcrumbJsonLd, resolvePageMetadata } from "@/lib/seo";
+import { buildEntitySlug, parseEntityId, servicePath } from "@/lib/slug";
 
 export const dynamic = "force-dynamic";
 
@@ -14,14 +17,24 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
+  const numericId = parseEntityId(id);
   try {
-    const res = await apiFetch<{ title?: string | null }>(`/services/${id}`, { revalidate: 0 });
+    const res = await apiFetch<{ title?: string | null; description?: string | null }>(`/services/${numericId}`, { revalidate: 0 });
     const title = String(res.data?.title || "").trim();
-    if (title) return { title };
+    const desc = String(res.data?.description || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    if (title) {
+      return resolvePageMetadata(servicePath(numericId, title), {
+        title,
+        description: desc || `${title} — professional IT & digital service by INNOVA Computers BD, Subarnachar, Noakhali.`,
+      });
+    }
   } catch {
     // fallback
   }
-  return { title: "Service Details" };
+  return resolvePageMetadata(`/services/${numericId}`, {
+    title: "Service Details",
+    description: "IT, software, web & graphic design services by INNOVA Computers BD, Subarnachar, Noakhali.",
+  });
 }
 
 interface ServiceDetail {
@@ -33,9 +46,10 @@ interface ServiceDetail {
 
 export default async function ServiceDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  const numericId = parseEntityId(id);
   let service: ServiceDetail | null = null;
   try {
-    const res = await apiFetch<ServiceDetail>(`/services/${id}`);
+    const res = await apiFetch<ServiceDetail>(`/services/${numericId}`);
     service = res.data || null;
   } catch {
     service = null;
@@ -45,8 +59,23 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
     notFound();
   }
 
+  const title = String(service.title || "").trim();
+  const canonicalSlug = buildEntitySlug(numericId, title);
+  if (title && decodeURIComponent(id) !== canonicalSlug) {
+    permanentRedirect(servicePath(numericId, title));
+  }
+
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+            { name: title || "Service Details", path: servicePath(numericId, title) },
+          ]),
+        ]}
+      />
       <PageBanner title={service.title || "সেবা বিবরণ"} titleEn={service.title || "Service Detail"} />
       <section className="py-120 bg-white">
         <div className="container">

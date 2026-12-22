@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { apiFetch, assetUrl } from "@/lib/api";
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { coursePath } from "@/lib/slug";
 
 export const dynamic = "force-dynamic";
 
@@ -76,7 +77,7 @@ export async function GET() {
         finalFee > 0 &&
         finalFee < baseFee;
 
-      const link = `${SITE_URL}/course-details/${id}`;
+      const link = `${SITE_URL}${coursePath(id, title)}`;
       const imageLink = publicImageUrl(course.image);
       const priceText = `${(Number.isFinite(baseFee) && baseFee > 0 ? baseFee : 0).toFixed(2)} BDT`;
       const salePriceTag = hasSale

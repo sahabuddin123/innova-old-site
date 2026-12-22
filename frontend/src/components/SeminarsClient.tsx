@@ -3,6 +3,7 @@
 import Link from "next/link";
 import PageBanner from "@/components/PageBanner";
 import { assetUrl } from "@/lib/api";
+import { seminarRegPath } from "@/lib/slug";
 import { formatDhakaDateParts, formatTime12h } from "@/lib/dateFormat";
 import { useLanguage } from "@/i18n/LanguageProvider";
 
@@ -31,7 +32,7 @@ export default function SeminarsClient({ initialSeminars }: SeminarsClientProps)
                   <div key={String(item.id || idx)} className="col-xl-4 col-sm-6">
                     <div className="scale-hover-item bg-main-25 rounded-16 p-12 h-100 border border-neutral-30">
                       <div className="course-item__thumb rounded-12 overflow-hidden position-relative">
-                        <Link href={`/seminars/${item.id}/register`} className="w-100 h-100">
+                        <Link href={seminarRegPath(String(item.id), String(item.title || ""))} className="w-100 h-100">
                           <img
                             src={assetUrl(String(item.image || ""))}
                             alt={String(item.title || "Seminar")}
@@ -50,7 +51,7 @@ export default function SeminarsClient({ initialSeminars }: SeminarsClientProps)
                       </div>
                       <div className="pt-32 pb-24 px-16 position-relative">
                         <h4 className="mb-28">
-                          <Link href={`/seminars/${item.id}/register`} className="link text-line-2">
+                          <Link href={seminarRegPath(String(item.id), String(item.title || ""))} className="link text-line-2">
                             {String(item.title || item.topic || "")}
                           </Link>
                         </h4>
@@ -65,7 +66,7 @@ export default function SeminarsClient({ initialSeminars }: SeminarsClientProps)
                         <div className="flex-between gap-8 pt-24 border-top border-neutral-50 mt-28 border-dashed border-0">
                           <h4 className="text-main-two-600 mb-0">{locale === "en" ? "Free" : "ফ্রি"}</h4>
                           <Link
-                            href={`/seminars/${item.id}/register`}
+                            href={seminarRegPath(String(item.id), String(item.title || ""))}
                             className="flex-align gap-8 text-main-600 hover-text-decoration-underline transition-1 fw-semibold"
                           >
                             {locale === "en" ? "Join Now" : "জয়েন করুন"} <i className="ph ph-arrow-right"></i>

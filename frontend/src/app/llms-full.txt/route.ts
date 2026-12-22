@@ -1,6 +1,7 @@
 import rawFaqs from "@/data/faqs.json";
 import { apiFetch } from "@/lib/api";
 import { INSTITUTE_NAP, SITE_URL, truncateText } from "@/lib/seo";
+import { blogPath, coursePath, instructorPath, productPath, seminarRegPath, servicePath } from "@/lib/slug";
 
 export const dynamic = "force-dynamic";
 
@@ -80,23 +81,23 @@ export async function GET() {
     ...courses.map((c) => {
       const feeTxt = c.fee && c.fee > 0 ? `৳${Number(c.fee).toLocaleString("en-US")}` : "Contact Office";
       const durTxt = c.duration ? `${c.duration} months` : "See course page";
-      return `- **${c.title || `Course #${c.id}`}** — Fee: ${feeTxt} | Duration: ${durTxt} | URL: ${SITE_URL}/course-details/${c.id} | Admission: ${SITE_URL}/${c.id}/admission`;
+      return `- **${c.title || `Course #${c.id}`}** — Fee: ${feeTxt} | Duration: ${durTxt} | URL: ${SITE_URL}${coursePath(c.id, c.title)} | Admission: ${SITE_URL}/${c.id}/admission`;
     }),
     "",
     `## Services (${services.length})`,
-    ...services.map((s) => `- [${s.title || `Service #${s.id}`}](${SITE_URL}/services/${s.id})`),
+    ...services.map((s) => `- [${s.title || `Service #${s.id}`}](${SITE_URL}${servicePath(s.id, s.title)})`),
     "",
     `## Products (${products.length})`,
-    ...products.map((p) => `- [${p.title || `Product #${p.id}`}](${SITE_URL}/products/${p.id})`),
+    ...products.map((p) => `- [${p.title || `Product #${p.id}`}](${SITE_URL}${productPath(p.id, p.title)})`),
     "",
     `## Seminars (${seminars.length})`,
-    ...seminars.map((s) => `- [${s.title || `Seminar #${s.id}`}](${SITE_URL}/seminars/${s.id}/register)`),
+    ...seminars.map((s) => `- [${s.title || `Seminar #${s.id}`}](${SITE_URL}${seminarRegPath(s.id, s.title)})`),
     "",
     `## Featured Instructors (${instructors.length})`,
-    ...instructors.map((i) => `- [${i.title || `Instructor #${i.id}`}](${SITE_URL}/instructors/${i.id})`),
+    ...instructors.map((i) => `- [${i.title || `Instructor #${i.id}`}](${SITE_URL}${instructorPath(i.id, i.title)})`),
     "",
     `## Recent Blog Articles (${blogs.length})`,
-    ...blogs.map((b) => `- [${b.title || `Article #${b.id}`}](${SITE_URL}/blogs/${b.id})`),
+    ...blogs.map((b) => `- [${b.title || `Article #${b.id}`}](${SITE_URL}${blogPath(b.id, b.title)})`),
     "",
     `## Frequently Asked Questions (${faqs.length})`,
     ...faqs.flatMap((f) => [`### ${f.q}`, truncateText(f.a, 450), ""]),
