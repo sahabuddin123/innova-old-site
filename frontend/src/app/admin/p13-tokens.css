@@ -6,7 +6,7 @@
 
 :root,
 html[data-admin-theme="light"] {
-  --p13-font-sans: var(--font-jakarta), var(--font-hind), var(--font-inter), "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  --p13-font-sans: "Noto Sans Bengali Digits", var(--font-jakarta), var(--font-hind), var(--font-inter), "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
   --p13-bg: #f5f7fb;
   --p13-surface: #ffffff;
   --p13-surface-strong: #ffffff;
@@ -97,6 +97,16 @@ html[data-admin-theme="dark"] {
   .innova-admin-shell {
     background: #ffffff !important;
   }
+  .innova-admin-shell.p13-shell .p13-content .d-print-none,
+  .innova-admin-shell.p13-shell .p13-content .print_none,
+  .innova-admin-shell.p13-shell .d-print-none,
+  .innova-admin-shell.p13-shell .print_none,
+  .innova-admin-shell .d-print-none,
+  .innova-admin-shell .print_none,
+  .d-print-none,
+  .print_none {
+    display: none !important;
+  }
 }
 
 /* Always paint flat root background so dark/light extends full scrollable height */
@@ -128,7 +138,7 @@ html[data-admin-theme="dark"] body {
 }
 
 .p13-num {
-  font-family: var(--font-jakarta), var(--font-hind), var(--font-inter), sans-serif;
+  font-family: "Noto Sans Bengali Digits", var(--font-jakarta), var(--font-hind), var(--font-inter), "Noto Sans Bengali", sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1106,8 +1116,8 @@ body,
     box-shadow: none !important;
     border-left: 1px solid var(--p13-border-subtle) !important;
   }
-  /* Prevent page heading + "+ Add" button collisions across ALL 190 admin pages */
-  .innova-admin-shell.p13-shell .p13-content .d-sm-flex.justify-content-between {
+  /* Prevent page heading + "+ Add" button collisions across ALL 190 admin pages (never override print-hidden bars!) */
+  .innova-admin-shell.p13-shell .p13-content .d-sm-flex.justify-content-between:not(.d-print-none):not(.print_none) {
     display: flex !important;
     flex-wrap: wrap !important;
     align-items: center !important;

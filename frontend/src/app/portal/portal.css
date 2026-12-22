@@ -2,7 +2,7 @@
   background: linear-gradient(135deg, #f3f2ff 0%, #f8f7ff 55%, #eceaff 100%);
   min-height: 100vh;
   color: #1e1b4b;
-  font-family: "Hind Siliguri", "Source Sans Pro", sans-serif;
+  font-family: "Noto Sans Bengali Digits", var(--font-hind), "Hind Siliguri", "Source Sans Pro", sans-serif;
   transition: background 0.25s ease, color 0.25s ease;
   overflow-x: clip;
   max-width: 100%;
@@ -714,7 +714,9 @@
   .portal-sidebar,
   .portal-app-header,
   .portal-mobile-bottom-nav,
-  .portal-no-print {
+  .portal-no-print,
+  .d-print-none,
+  .print_none {
     display: none !important;
   }
 
@@ -739,7 +741,7 @@
 .innova-portal-root {
   background: linear-gradient(135deg, #eef1fb 0%, #f6eff7 52%, #eaf3ff 100%) !important;
   color: #16213a !important;
-  font-family: var(--font-jakarta), var(--font-hind), var(--font-inter), "Noto Sans Bengali", system-ui, sans-serif !important;
+  font-family: "Noto Sans Bengali Digits", var(--font-jakarta), var(--font-hind), var(--font-inter), "Noto Sans Bengali", system-ui, sans-serif !important;
 }
 
 .innova-portal-root .portal-heading {

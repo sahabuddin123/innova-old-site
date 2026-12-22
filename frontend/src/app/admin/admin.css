@@ -3,7 +3,7 @@
   display: flex;
   background-color: #f8f9fc;
   color: var(--p13-text-secondary, #43506a);
-  font-family: "Nunito", "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  font-family: "Noto Sans Bengali Digits", var(--font-hind), "Hind Siliguri", "Nunito", var(--font-jakarta), "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
 }
 
 .innova-admin-shell .btn-outline-secondary,
@@ -475,6 +475,10 @@
   .innova-admin-sidebar,
   .innova-admin-topbar,
   .innova-sidebar-overlay,
+  .innova-admin-shell .print_none,
+  .innova-admin-shell .d-print-none,
+  .innova-admin-shell .p13-content .d-print-none,
+  .innova-admin-shell .p13-content .print_none,
   .print_none,
   .d-print-none {
     display: none !important;
@@ -951,7 +955,14 @@
   padding: 26px 28px;
   background: #ffffff;
   color: #000000;
-  font-family: "Noto Sans Bengali", "SolaimanLipi", sans-serif;
+  font-family: "Noto Sans Bengali Digits", var(--font-hind), "Hind Siliguri", "Noto Sans Bengali", "SolaimanLipi", sans-serif !important;
+}
+.monthly-print-sheet,
+.monthly-print-sheet table,
+.monthly-print-sheet h4,
+.monthly-print-sheet h5,
+.monthly-print-sheet h6 {
+  font-family: "Noto Sans Bengali Digits", var(--font-hind), "Hind Siliguri", "Noto Sans Bengali", sans-serif !important;
 }
 .bangla-voucher-header-grid {
   display: grid;
