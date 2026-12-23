@@ -6,6 +6,7 @@ const DISALLOW_PRIVATE = [
   "/admin/",
   "/portal",
   "/portal/",
+  "/login",
   "/api",
   "/api/",
   "/std/",

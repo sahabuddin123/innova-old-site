@@ -32,16 +32,43 @@ interface ManifestPayload {
   accreditations?: AccreditationManifestItem[];
 }
 
-export async function GET() {
-  let manifest: ManifestPayload = {};
-  try {
-    const res = await apiFetch<ManifestPayload>("/seo-manifest", { revalidate: 0 });
-    manifest = res.data || {};
-  } catch {
-    manifest = {};
-  }
+let lastGoodLlmsFullManifest: ManifestPayload | null = null;
 
+async function fetchFullManifestWithRetry(): Promise<{ manifest: ManifestPayload; fresh: boolean }> {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await apiFetch<ManifestPayload>("/seo-manifest", { revalidate: 0 });
+      const data = res.data || {};
+      if (Array.isArray(data.courses) && data.courses.length > 0) {
+        lastGoodLlmsFullManifest = data;
+        return { manifest: data, fresh: true };
+      }
+    } catch {
+      // retry with brief backoff
+    }
+    if (attempt < 2) {
+      await new Promise((r) => setTimeout(r, 150 * (attempt + 1)));
+    }
+  }
+  if (lastGoodLlmsFullManifest) {
+    return { manifest: lastGoodLlmsFullManifest, fresh: false };
+  }
+  return { manifest: {}, fresh: false };
+}
+
+export async function GET() {
+  const { manifest, fresh } = await fetchFullManifestWithRetry();
   const courses = Array.isArray(manifest.courses) ? manifest.courses : [];
+  if (courses.length === 0) {
+    return new Response("Temporary upstream error loading course catalog. Please retry.\n", {
+      status: 503,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+        "Retry-After": "30",
+      },
+    });
+  }
   const blogs = Array.isArray(manifest.blogs) ? manifest.blogs : [];
   const services = Array.isArray(manifest.services) ? manifest.services : [];
   const products = Array.isArray(manifest.products) ? manifest.products : [];
@@ -133,7 +160,7 @@ export async function GET() {
   return new Response(sections.join("\n"), {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "public, max-age=300",
+      "Cache-Control": fresh ? "public, max-age=300, stale-while-revalidate=600" : "no-store",
     },
   });
 }

@@ -130,13 +130,8 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  async redirects() {
-    return [
-      { source: "/seminors", destination: "/seminars", permanent: true },
-      { source: "/seminorsreg/:id", destination: "/seminars/:id/register", permanent: true },
-      { source: "/frelanching", destination: "/freelancing", permanent: true },
-    ];
-  },
+  // Note: /seminors, /seminorsreg/:id, and /frelanching 301 redirects are handled
+  // in src/proxy.ts so they emit exact HTTP 301 (instead of Next.js permanent:true 308).
   async rewrites() {
     // In production, Nginx routes /iclock/* directly to Laravel PHP-FPM before Next.js.
     // Only proxy via Next.js in local dev or when NEXT_PUBLIC_BACKEND_URL is explicitly set.

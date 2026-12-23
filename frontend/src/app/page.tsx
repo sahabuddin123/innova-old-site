@@ -7,9 +7,9 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   return resolvePageMetadata("/", {
-    title: "INNOVA Computers BD | IT Training in Noakhali",
+    title: "NSDA Computer Training in Noakhali | INNOVA Computers BD",
     description:
-      "Learn computer courses, freelancing, graphic design, web development, HSC ICT & BTEB/NSDA training at INNOVA Computers BD, Subarnachar, Noakhali.",
+      "Admission open at INNOVA Computers BD, Subarnachar & Khaserhat, Noakhali. NSDA Graphic Design, Digital Marketing, Web & MS Office courses. Call 01844-463954.",
     rawTitle: true,
   });
 }

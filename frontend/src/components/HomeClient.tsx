@@ -350,19 +350,41 @@ export default function HomeClient({ data }: { data: RawHomePayload }) {
                 <div className="banner-content pe-md-4">
                   <div className="flex-align gap-8 mb-16">
                     <span className="w-8 h-8 bg-main-600 rounded-circle"></span>
-                    <h5
-                      className="text-main-600 mb-0"
-                      dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(hero.subTitle) }}
-                    />
+                    {locale === "en" ? (
+                      <h5 className="text-main-600 mb-0">
+                        Leading IT &amp; NSDA Training Institute in Noakhali
+                      </h5>
+                    ) : (
+                      <h5
+                        className="text-main-600 mb-0"
+                        dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(hero.subTitle) }}
+                      />
+                    )}
                   </div>
-                  <h1
-                    className="display2 mb-24"
-                    dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(hero.title) }}
-                  />
-                  <div
-                    className="text-neutral-500 text-line-2 rich-content"
-                    dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(hero.details) }}
-                  />
+                  {locale === "en" ? (
+                    <h1 className="display2 mb-24">
+                      Start Your <span className="text-main-two-600">Career</span> with{" "}
+                      <span className="text-main-600">Skill</span> &amp; Confidence
+                    </h1>
+                  ) : (
+                    <h1
+                      className="display2 mb-24"
+                      dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(hero.title) }}
+                    />
+                  )}
+                  {locale === "en" ? (
+                    <div className="text-neutral-500 text-line-2 rich-content">
+                      <p>
+                        Practical computer training, freelancing skills, and government-recognized
+                        NSDA &amp; BTEB certification at INNOVA Computers BD in Subarnachar, Noakhali.
+                      </p>
+                    </div>
+                  ) : (
+                    <div
+                      className="text-neutral-500 text-line-2 rich-content"
+                      dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(hero.details) }}
+                    />
+                  )}
                   <div className="buttons-wrapper flex-align flex-wrap gap-24 mt-40">
                     <Link
                       href={normalizeInternalHref(hero.btnLink, "/courses")}

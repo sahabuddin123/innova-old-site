@@ -36,6 +36,7 @@ class Accreditation extends Model
             try {
                 Cache::forget('home_page_data_v1_' . \App\Services\PricingService::cacheVersion());
                 Cache::forget('public_accreditations_v1');
+                Cache::forget('public_seo_manifest_v1');
             } catch (\Throwable) {
                 // ignore cache errors
             }

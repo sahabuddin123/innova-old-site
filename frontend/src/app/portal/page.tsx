@@ -867,7 +867,7 @@ export default function StudentPortalPage() {
                     </div>
                   )}
                   {seminars.map((s) => (
-                    <Link key={s.id} href={`/seminorsreg/${s.id}`} className="portal-card p-10 text-decoration-none d-flex justify-content-between align-items-center gap-8">
+                    <Link key={s.id} href={`/seminars/${s.id}/register`} className="portal-card p-10 text-decoration-none d-flex justify-content-between align-items-center gap-8">
                       <span className="text-truncate fw-semibold portal-heading">{s.title}</span>
                       <span className="badge bg-primary flex-shrink-0">{s.date}</span>
                     </Link>
@@ -892,7 +892,7 @@ export default function StudentPortalPage() {
                 <small className="text-muted">{todayIso}</small>
               </div>
               <Link
-                href="/seminors"
+                href="/seminars"
                 className="btn btn-sm rounded-pill px-12 py-4 fw-semibold portal-btn-primary"
                 style={{ fontSize: 11 }}
               >
@@ -909,7 +909,7 @@ export default function StudentPortalPage() {
                 seminars.map((s) => (
                   <Link
                     key={s.id}
-                    href={`/seminorsreg/${s.id}`}
+                    href={`/seminars/${s.id}/register`}
                     className="portal-card-soft p-14 text-decoration-none d-flex align-items-center justify-content-between gap-12"
                   >
                     <div className="overflow-hidden">

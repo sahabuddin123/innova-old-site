@@ -1158,88 +1158,99 @@ class PublicController extends Controller
      */
     public function seoManifest(): JsonResponse
     {
-        $fmt = fn ($dt) => $dt ? Carbon::parse($dt, 'Asia/Dhaka')->toIso8601String() : null;
+        $payload = Cache::remember('public_seo_manifest_v1', 120, function () {
+            $fmt = fn ($dt) => $dt ? Carbon::parse($dt, 'Asia/Dhaka')->toIso8601String() : null;
 
-        $courses = Courses::whereNull('deleted_at')
-            ->where('IsActive', '!=', 0)
-            ->orderBy('id')
-            ->get(['id', 'name', 'coursefee', 'courseduration', 'updated_at'])
-            ->map(fn ($c) => [
-                'id' => (int) $c->id,
-                'title' => $c->name,
-                'fee' => (float) ($c->coursefee ?? 0),
-                'duration' => $c->courseduration,
-                'updated_at' => $fmt($c->updated_at),
-            ])->values();
+            $courses = Courses::whereNull('deleted_at')
+                ->where('IsActive', '!=', 0)
+                ->orderBy('id')
+                ->get(['id', 'name', 'coursefee', 'courseduration', 'updated_at'])
+                ->map(fn ($c) => [
+                    'id' => (int) $c->id,
+                    'title' => $c->name,
+                    'fee' => (float) ($c->coursefee ?? 0),
+                    'duration' => $c->courseduration,
+                    'updated_at' => $fmt($c->updated_at),
+                ])->values()->all();
 
-        $blogs = Blog::whereNull('deleted_at')
-            ->where('IsActive', '!=', 0)
-            ->orderByDesc('id')
-            ->get(['id', 'heading', 'updated_at'])
-            ->map(fn ($b) => [
-                'id' => (int) $b->id,
-                'title' => $b->heading,
-                'updated_at' => $fmt($b->updated_at),
-            ])->values();
+            $blogs = Blog::whereNull('deleted_at')
+                ->where('IsActive', '!=', 0)
+                ->orderByDesc('id')
+                ->get(['id', 'heading', 'updated_at'])
+                ->map(fn ($b) => [
+                    'id' => (int) $b->id,
+                    'title' => $b->heading,
+                    'updated_at' => $fmt($b->updated_at),
+                ])->values()->all();
 
-        $services = Service::where('status', 1)
-            ->orderBy('id')
-            ->get(['id', 'title', 'updated_at'])
-            ->map(fn ($s) => [
-                'id' => (int) $s->id,
-                'title' => $s->title,
-                'updated_at' => $fmt($s->updated_at),
-            ])->values();
+            $services = Service::where('status', 1)
+                ->orderBy('id')
+                ->get(['id', 'title', 'updated_at'])
+                ->map(fn ($s) => [
+                    'id' => (int) $s->id,
+                    'title' => $s->title,
+                    'updated_at' => $fmt($s->updated_at),
+                ])->values()->all();
 
-        $products = Product::where('status', 1)
-            ->orderBy('id')
-            ->get(['id', 'title', 'updated_at'])
-            ->map(fn ($p) => [
-                'id' => (int) $p->id,
-                'title' => $p->title,
-                'updated_at' => $fmt($p->updated_at),
-            ])->values();
+            $products = Product::where('status', 1)
+                ->orderBy('id')
+                ->get(['id', 'title', 'updated_at'])
+                ->map(fn ($p) => [
+                    'id' => (int) $p->id,
+                    'title' => $p->title,
+                    'updated_at' => $fmt($p->updated_at),
+                ])->values()->all();
 
-        $seminars = Seminor::whereNull('deleted_at')
-            ->where('IsActive', '!=', 0)
-            ->orderByDesc('id')
-            ->get(['id', 'title', 'updated_at'])
-            ->map(fn ($s) => [
-                'id' => (int) $s->id,
-                'title' => $s->title,
-                'updated_at' => $fmt($s->updated_at),
-            ])->values();
+            $seminars = Seminor::whereNull('deleted_at')
+                ->where('IsActive', '!=', 0)
+                ->orderByDesc('id')
+                ->get(['id', 'title', 'updated_at'])
+                ->map(fn ($s) => [
+                    'id' => (int) $s->id,
+                    'title' => $s->title,
+                    'updated_at' => $fmt($s->updated_at),
+                ])->values()->all();
 
-        $instructors = Teachers::whereNull('deleted_at')
-            ->where('IsActive', '!=', 3)
-            ->where('isTeacher', '!=', 1)
-            ->orderBy('id')
-            ->get(['id', 'name', 'updated_at'])
-            ->map(fn ($t) => [
-                'id' => (int) $t->id,
-                'title' => $t->name,
-                'updated_at' => $fmt($t->updated_at),
-            ])->values();
+            $instructors = Teachers::whereNull('deleted_at')
+                ->where('IsActive', '!=', 3)
+                ->where('isTeacher', '!=', 1)
+                ->orderBy('id')
+                ->get(['id', 'name', 'updated_at'])
+                ->map(fn ($t) => [
+                    'id' => (int) $t->id,
+                    'title' => $t->name,
+                    'updated_at' => $fmt($t->updated_at),
+                ])->values()->all();
 
-        $stories = SuccessStory::whereNull('deleted_at')
-            ->where('IsActive', '!=', 0)
-            ->orderBy('id')
-            ->get(['id', 'msg', 'updated_at'])
-            ->map(fn ($st) => [
-                'id' => (int) $st->id,
-                'title' => mb_substr(trim(strip_tags((string) $st->msg)), 0, 80),
-                'updated_at' => $fmt($st->updated_at),
-            ])->values();
+            $stories = SuccessStory::whereNull('deleted_at')
+                ->where('IsActive', '!=', 0)
+                ->orderBy('id')
+                ->get(['id', 'msg', 'updated_at'])
+                ->map(fn ($st) => [
+                    'id' => (int) $st->id,
+                    'title' => mb_substr(trim(strip_tags((string) $st->msg)), 0, 80),
+                    'updated_at' => $fmt($st->updated_at),
+                ])->values()->all();
 
-        return $this->apiSuccess([
-            'courses' => $courses,
-            'blogs' => $blogs,
-            'services' => $services,
-            'products' => $products,
-            'seminars' => $seminars,
-            'instructors' => $instructors,
-            'stories' => $stories,
-            'accreditations' => Accreditation::where('is_active', 1)->orderBy('sort_order', 'asc')->orderBy('id', 'asc')->get()->values(),
-        ], 'SEO manifest fetched.');
+            $accreditations = Accreditation::where('is_active', 1)
+                ->orderBy('sort_order', 'asc')
+                ->orderBy('id', 'asc')
+                ->get()
+                ->values()
+                ->toArray();
+
+            return [
+                'courses' => $courses,
+                'blogs' => $blogs,
+                'services' => $services,
+                'products' => $products,
+                'seminars' => $seminars,
+                'instructors' => $instructors,
+                'stories' => $stories,
+                'accreditations' => $accreditations,
+            ];
+        });
+
+        return $this->apiSuccess($payload, 'SEO manifest fetched.');
     }
 }

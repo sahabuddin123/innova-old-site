@@ -20,16 +20,52 @@ interface SeoManifestAccreditation {
   recognized_by?: string | null;
 }
 
+interface SeoManifestPayload {
+  courses?: SeoManifestItem[];
+  accreditations?: SeoManifestAccreditation[];
+}
+
+// Last-good in-memory snapshot so transient API hiccups never publish "Active Courses (0)"
+let lastGoodLlmsSnapshot: { courses: SeoManifestItem[]; accreditations: SeoManifestAccreditation[] } | null = null;
+
+async function fetchManifestWithRetry(): Promise<{
+  courses: SeoManifestItem[];
+  accreditations: SeoManifestAccreditation[];
+  fresh: boolean;
+}> {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await apiFetch<SeoManifestPayload>("/seo-manifest", { revalidate: 0 });
+      const courses = Array.isArray(res.data?.courses) ? res.data.courses : [];
+      const accreditations = Array.isArray(res.data?.accreditations) ? res.data.accreditations : [];
+      if (courses.length > 0) {
+        lastGoodLlmsSnapshot = { courses, accreditations };
+        return { courses, accreditations, fresh: true };
+      }
+    } catch {
+      // retry with brief backoff
+    }
+    if (attempt < 2) {
+      await new Promise((r) => setTimeout(r, 150 * (attempt + 1)));
+    }
+  }
+  if (lastGoodLlmsSnapshot && lastGoodLlmsSnapshot.courses.length > 0) {
+    return { ...lastGoodLlmsSnapshot, fresh: false };
+  }
+  return { courses: [], accreditations: [], fresh: false };
+}
+
 export async function GET() {
-  let courses: SeoManifestItem[] = [];
-  let accreditations: SeoManifestAccreditation[] = [];
-  try {
-    const res = await apiFetch<{ courses?: SeoManifestItem[]; accreditations?: SeoManifestAccreditation[] }>("/seo-manifest", { revalidate: 0 });
-    courses = Array.isArray(res.data?.courses) ? res.data.courses : [];
-    accreditations = Array.isArray(res.data?.accreditations) ? res.data.accreditations : [];
-  } catch {
-    courses = [];
-    accreditations = [];
+  const { courses, accreditations, fresh } = await fetchManifestWithRetry();
+  if (courses.length === 0) {
+    return new Response("Temporary upstream error loading course catalog. Please retry.\n", {
+      status: 503,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+        "Retry-After": "30",
+      },
+    });
   }
   const accredLines = accreditations.map((a) => {
     const idTxt = a.identifier ? ` (ID: ${a.identifier})` : "";
@@ -82,6 +118,7 @@ export async function GET() {
     `## ${nsdaLines.length > 0 ? "Other Active Courses" : "Active Courses"} (${nsdaLines.length > 0 ? otherLines.length : courses.length})`,
     ...(otherLines.length > 0 ? otherLines : [`- Visit ${SITE_URL}/courses for current offerings.`]),
     "",
+    `## Total Active Courses: ${courses.length}`,
     `## Languages`,
     `- Bangla (primary) and English.`,
   ].join("\n");
@@ -89,7 +126,7 @@ export async function GET() {
   return new Response(body, {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "public, max-age=300",
+      "Cache-Control": fresh ? "public, max-age=300, stale-while-revalidate=600" : "no-store",
     },
   });
 }

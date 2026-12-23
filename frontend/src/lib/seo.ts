@@ -563,3 +563,101 @@ export function articleJsonLd({
     ...(dateModified ? { dateModified } : {}),
   };
 }
+
+export function aboutPageJsonLd({
+  name = `About ${SITE_NAME}`,
+  description = "NSDA approved Skills Training Provider (STP) & Assessment Center, BASIS & BACCO member providing practical IT and computer courses in Subarnachar, Noakhali.",
+}: {
+  name?: string;
+  description?: string;
+} = {}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name,
+    url: absoluteUrl("/about"),
+    description: truncateText(description, 260),
+    inLanguage: ["bn", "en"],
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: { "@id": `${SITE_URL}/#organization` },
+  };
+}
+
+export function courseItemListJsonLd(
+  courses: Array<{ id: number | string; name?: string | null; title?: string | null }>,
+  listName = "Computer Courses in Noakhali"
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: listName,
+    url: absoluteUrl("/courses"),
+    numberOfItems: courses.length,
+    itemListElement: courses.map((c, idx) => {
+      const courseName = String(c.name || c.title || `Course #${c.id}`).trim();
+      return {
+        "@type": "ListItem",
+        position: idx + 1,
+        name: courseName,
+        url: absoluteUrl(coursePath(c.id, courseName)),
+      };
+    }),
+  };
+}
+
+/**
+ * Loads the active page_seos.schema_json override for a path (if valid JSON).
+ * Filters out duplicate bare EducationalOrganization nodes inside @graph so
+ * layout.tsx's complete organization JSON-LD remains the single authoritative entity.
+ */
+export async function resolvePageSchemaJson(
+  path: string,
+  preferredTypes?: string[]
+): Promise<Record<string, unknown> | null> {
+  try {
+    const res = await apiFetch<{ page?: SeoPageOverride | null }>(
+      `/seo-resolve?path=${encodeURIComponent(path)}`,
+      { revalidate: 0 }
+    );
+    const raw = res.data?.page?.schema_json;
+    if (!raw || !raw.trim()) return null;
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    if (!parsed || typeof parsed !== "object") return null;
+
+    if (Array.isArray(parsed["@graph"])) {
+      const nodes = (parsed["@graph"] as Array<Record<string, unknown>>).filter((node) => {
+        if (!node || typeof node !== "object") return false;
+        const t = node["@type"];
+        const isOrg =
+          t === "EducationalOrganization" ||
+          t === "Organization" ||
+          (Array.isArray(t) && (t.includes("EducationalOrganization") || t.includes("Organization")));
+        if (isOrg) return false;
+        if (preferredTypes && preferredTypes.length > 0) {
+          if (typeof t === "string") return preferredTypes.includes(t);
+          if (Array.isArray(t)) return t.some((x) => preferredTypes.includes(String(x)));
+          return false;
+        }
+        return true;
+      });
+      if (nodes.length === 0) return null;
+      if (nodes.length === 1) {
+        return { "@context": "https://schema.org", ...nodes[0] };
+      }
+      return { "@context": "https://schema.org", "@graph": nodes };
+    }
+
+    if (preferredTypes && preferredTypes.length > 0) {
+      const t = parsed["@type"];
+      const matches =
+        typeof t === "string"
+          ? preferredTypes.includes(t)
+          : Array.isArray(t) && t.some((x) => preferredTypes.includes(String(x)));
+      if (!matches) return null;
+    }
+
+    return parsed;
+  } catch {
+    return null;
+  }
+}
